@@ -632,7 +632,7 @@ Popup {
                   if (!currentPath || currentPath === "")
                     return;
                   if (cameraItem.state == "PhotoPreview") {
-                    if (cameraSettings.geoTagging && positionSource.active) {
+                    if ((cameraSettings.geoTagging || iface.readProjectBoolEntry("qfieldsync", "forceStamping")) && positionSource.active) {
                       QfFileUtils.addImageMetadata(currentPath, currentPosition);
                     }
                     if (cameraSettings.stamping || iface.readProjectBoolEntry("qfieldsync", "forceStamping")) {

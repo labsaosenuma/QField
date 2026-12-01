@@ -60,7 +60,7 @@ QfEditorWidgetBase {
     wrapMode: TextInput.Wrap
     background.visible: enabled || (!isEditable && isEditing)
 
-    text: isNull ? '' : value
+    text: isNull ? '' : (typeof value === 'number' ? String(value) : value)
 
     validator: {
       if (field && field.isNumeric)
@@ -104,7 +104,7 @@ QfEditorWidgetBase {
     font: QfTheme.defaultFont
     color: (!isEditable && isEditing) ? QfTheme.mainTextDisabledColor : QfTheme.mainTextColor
 
-    text: isNull ? '' : value
+    text: isNull ? '' : (typeof value === 'number' ? String(value) : value)
     textFormat: config['UseHtml'] ? TextEdit.RichText : TextEdit.PlainText
 
     onTextChanged: {

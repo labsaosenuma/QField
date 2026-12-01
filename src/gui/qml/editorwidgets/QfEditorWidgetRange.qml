@@ -56,7 +56,7 @@ QfEditorWidgetBase {
       color: (!isEditable && isEditing) ? QfTheme.mainTextDisabledColor : QfTheme.mainTextColor
       suffixText: rangeItem.suffix
 
-      text: isNull ? '' : value
+      text: isNull ? '' : String(value)
 
       validator: doubleValidator
 

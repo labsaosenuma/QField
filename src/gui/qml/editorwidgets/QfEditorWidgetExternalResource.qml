@@ -814,7 +814,7 @@ QfEditorWidgetBase {
 
   function capturePhoto() {
     Qt.inputMethod.hide();
-    if (platformUtilities.capabilities & QfPlatformUtilities.NativeCamera && settings.valueBool("nativeCamera2", true)) {
+    if (platformUtilities.capabilities & QfPlatformUtilities.NativeCamera && settings.valueBool("nativeCamera2", true) && !iface.readProjectBoolEntry("qfieldsync", "forceStamping")) {
       let filepath = getResourceFilePath();
       // Pictures taken by cameras will always be JPG
       filepath = filepath.replace('{extension}', 'JPG');
