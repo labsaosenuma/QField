@@ -64,7 +64,9 @@ QfEditorWidgetBase {
           } else if (isNull) {
             return qsTr("NULL");
           }
-          return rangeItem.suffix ? value + " " + rangeItem.suffix : value;
+          const parsedValue = typeof value === "number" ? value : parseValue(value);
+          const displayValue = !isNaN(parsedValue) ? Number(parsedValue).toLocaleString(Qt.locale()) : '';
+          return rangeItem.suffix ? displayValue + " " + rangeItem.suffix : displayValue;
         }
       }
 
@@ -78,7 +80,15 @@ QfEditorWidgetBase {
         color: (!isEditable && isEditing) ? QfTheme.mainTextDisabledColor : QfTheme.mainTextColor
         suffixText: rangeItem.suffix
 
-        text: isNull ? '' : value
+        text: {
+          if (isNull) {
+            return '';
+          }
+          console.log(Qt.locale().name);
+
+          const parsedValue = typeof value === "number" ? value : parseValue(value);
+          return !isNaN(parsedValue) ? Number(parsedValue).toLocaleString(Qt.locale()) : '';
+        }
 
         validator: doubleValidator
 
@@ -92,7 +102,7 @@ QfEditorWidgetBase {
               valueChangeRequested(text, true);
             }
           } else {
-            const parsedValue = parseFloat(text);
+            const parsedValue = parseValue(text);
             if (!isNaN(parsedValue)) {
               if (Number.isFinite(rangeItem.max) && parsedValue > rangeItem.max) {
                 valueChangeRequested(rangeItem.max, false);
@@ -116,7 +126,7 @@ QfEditorWidgetBase {
 
         function commitValue() {
           if (text !== "") {
-            const parsedValue = parseFloat(text);
+            const parsedValue = parseValue(text);
             if (!isNaN(parsedValue)) {
               let clampedValue = parsedValue;
               if (Number.isFinite(rangeItem.min) && parsedValue < rangeItem.min) {
@@ -202,7 +212,7 @@ QfEditorWidgetBase {
       DoubleValidator {
         id: doubleValidator
 
-        locale: 'C'
+        locale: Qt.locale().name
 
         bottom: rangeItem.min
         top: rangeItem.max
@@ -381,12 +391,13 @@ QfEditorWidgetBase {
 
     onTriggered: {
       let hitBoundary = false;
+      const currentValue = parseValue(widgetStyleLoader.item.currentValue);
       if (increase) {
         increaseValue();
-        hitBoundary = Number.parseFloat(widgetStyleLoader.item.currentValue) >= rangeItem.max;
+        hitBoundary = parsedValue >= rangeItem.max;
       } else {
         decreaseValue();
-        hitBoundary = Number.parseFloat(widgetStyleLoader.item.currentValue) <= rangeItem.min;
+        hitBoundary = parsedValue <= rangeItem.min;
       }
       if (!hitBoundary) {
         if (interval > 50)
@@ -398,7 +409,7 @@ QfEditorWidgetBase {
   }
 
   function decreaseValue() {
-    const currentValue = Number.parseFloat(widgetStyleLoader.item.currentValue);
+    const currentValue = parseValue(widgetStyleLoader.item.currentValue);
     let newValue;
     if (!isNaN(currentValue)) {
       newValue = rangeItem.roundValue(currentValue - rangeItem.step, rangeItem.precision);
@@ -415,7 +426,7 @@ QfEditorWidgetBase {
   }
 
   function increaseValue() {
-    const currentValue = Number.parseFloat(widgetStyleLoader.item.currentValue);
+    const currentValue = parseValue(widgetStyleLoader.item.currentValue);
     let newValue;
     if (!isNaN(currentValue)) {
       newValue = rangeItem.roundValue(currentValue + rangeItem.step, rangeItem.precision);
@@ -429,5 +440,15 @@ QfEditorWidgetBase {
       }
       valueChangeRequested(newValue, false);
     }
+  }
+
+  function parseValue(value) {
+    let parsedValue = 0;
+    try {
+      parsedValue = Number.fromLocaleString(Qt.locale(), value);
+    } catch (error) {
+      parsedValue = parseFloat(value);
+    }
+    return parsedValue;
   }
 }
