@@ -9,7 +9,7 @@
     </message>
     <message>
         <source>Support QField</source>
-        <translation type="vanished">Support QField</translation>
+        <translation type="vanished">Support aosenuma campo</translation>
     </message>
     <message>
         <source>Changelog</source>
@@ -72,12 +72,12 @@
         <translation type="vanished">No transform available between %1 and %2</translation>
     </message>
     <message>
-        <source>This grid is part of the “&lt;i&gt;%1&lt;/i&gt;” package, available for download from &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.</source>
-        <translation type="vanished">This grid is part of the “&lt;i&gt;%1&lt;/i&gt;” package, available for download from &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.</translation>
+        <source>This grid is part of the “&lt;i&gt;%1&lt;/i&gt;” package, available for download from &lt;a href="%2"&gt;%2&lt;/a&gt;.</source>
+        <translation type="vanished">This grid is part of the “&lt;i&gt;%1&lt;/i&gt;” package, available for download from &lt;a href="%2"&gt;%2&lt;/a&gt;.</translation>
     </message>
     <message>
-        <source>This grid is available for download from &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
-        <translation type="vanished">This grid is available for download from &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</translation>
+        <source>This grid is available for download from &lt;a href="%1"&gt;%1&lt;/a&gt;.</source>
+        <translation type="vanished">This grid is available for download from &lt;a href="%1"&gt;%1&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>projection</source>
@@ -88,8 +88,8 @@
         <translation type="vanished">This transformation requires the grid file “%1”, which is not available for use on the system.</translation>
     </message>
     <message>
-        <source>This grid is part of the &lt;i&gt;%1&lt;/i&gt; package, available for download from &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.</source>
-        <translation type="vanished">This grid is part of the &lt;i&gt;%1&lt;/i&gt; package, available for download from &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.</translation>
+        <source>This grid is part of the &lt;i&gt;%1&lt;/i&gt; package, available for download from &lt;a href="%2"&gt;%2&lt;/a&gt;.</source>
+        <translation type="vanished">This grid is part of the &lt;i&gt;%1&lt;/i&gt; package, available for download from &lt;a href="%2"&gt;%2&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>&lt;p&gt;Current transform “&lt;i&gt;%1&lt;/i&gt;” has an accuracy of %2 meters, while the preferred transformation “&lt;i&gt;%3&lt;/i&gt;” has accuracy %4 meters.&lt;/p&gt;</source>
@@ -104,8 +104,8 @@
         <translation type="vanished">&lt;p&gt;The preferred transform between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt; is not available for use on the system.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>No transform is available between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt;.&lt;p style=&quot;color: red&quot;&gt;%3&lt;/p&gt;</source>
-        <translation type="vanished">No transform is available between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt;.&lt;p style=&quot;color: red&quot;&gt;%3&lt;/p&gt;</translation>
+        <source>No transform is available between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt;.&lt;p style="color: red"&gt;%3&lt;/p&gt;</source>
+        <translation type="vanished">No transform is available between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt;.&lt;p style="color: red"&gt;%3&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Cannot use project transform between %1 and %2</source>
@@ -143,7 +143,7 @@
     </message>
     <message>
         <source>You may check the Portable Project section in the QField documentation for more help.</source>
-        <translation type="vanished">You may check the Portable Project section in the QField documentation for more help.</translation>
+        <translation type="vanished">You may check the Portable Project section in the aosenuma campo documentation for more help.</translation>
     </message>
 </context>
 <context>
@@ -412,8 +412,8 @@ Cancel to make a minimal device scan instead.</translation>
 <context>
     <name>Changelog</name>
     <message>
-        <source>What&apos;s new in QField</source>
-        <translation type="vanished">What&apos;s new in QField</translation>
+        <source>What's new in QField</source>
+        <translation type="vanished">What's new in aosenuma campo</translation>
     </message>
     <message>
         <source>Error while fetching changelog, try again later.</source>
@@ -421,15 +421,15 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Support QField</source>
-        <translation type="vanished">Support QField</translation>
+        <translation type="vanished">Support aosenuma campo</translation>
     </message>
     <message>
         <source>Check the latest QField changes on </source>
-        <translation type="vanished">Check the latest QField changes on </translation>
+        <translation type="vanished">Check the latest aosenuma campo changes on </translation>
     </message>
     <message>
         <source>QField releases page</source>
-        <translation type="vanished">QField releases page</translation>
+        <translation type="vanished">aosenuma campo releases page</translation>
     </message>
 </context>
 <context>
@@ -521,23 +521,23 @@ Cancel to make a minimal device scan instead.</translation>
         <translation type="vanished">Expected all array elements to be an object, but the element at #%1 is not</translation>
     </message>
     <message>
-        <source>Expected all array elements to be an object containing a key &quot;%1&quot;, but the element at #%2 is not</source>
-        <translation type="vanished">Expected all array elements to be an object containing a key &quot;%1&quot;, but the element at #%2 is not</translation>
+        <source>Expected all array elements to be an object containing a key "%1", but the element at #%2 is not</source>
+        <translation type="vanished">Expected all array elements to be an object containing a key "%1", but the element at #%2 is not</translation>
     </message>
     <message>
-        <source>Unrecognized status &quot;%1&quot; for $%2</source>
-        <translation type="vanished">Unrecognized status &quot;%1&quot; for $%2</translation>
+        <source>Unrecognized status "%1" for $%2</source>
+        <translation type="vanished">Unrecognized status "%1" for $%2</translation>
     </message>
 </context>
 <context>
     <name>DigitizingLogger</name>
     <message>
-        <source>Default value expression for the digitizing logger&apos;s %2 field has a parser error: %3</source>
-        <translation type="vanished">Default value expression for the digitizing logger&apos;s %2 field has a parser error: %3</translation>
+        <source>Default value expression for the digitizing logger's %2 field has a parser error: %3</source>
+        <translation type="vanished">Default value expression for the digitizing logger's %2 field has a parser error: %3</translation>
     </message>
     <message>
-        <source>Default value expression for the digitizing logger&apos;s %2 field has an evaluation error: %3</source>
-        <translation type="vanished">Default value expression for the digitizing logger&apos;s %2 field has an evaluation error: %3</translation>
+        <source>Default value expression for the digitizing logger's %2 field has an evaluation error: %3</source>
+        <translation type="vanished">Default value expression for the digitizing logger's %2 field has an evaluation error: %3</translation>
     </message>
     <message>
         <source>Digitizing logs layer feature addition failed</source>
@@ -555,8 +555,8 @@ Cancel to make a minimal device scan instead.</translation>
 <context>
     <name>DigitizingToolbar</name>
     <message>
-        <source>Position accuracy doesn&apos;t meet the minimum requirement, vertex not added</source>
-        <translation type="vanished">Position accuracy doesn&apos;t meet the minimum requirement, vertex not added</translation>
+        <source>Position accuracy doesn't meet the minimum requirement, vertex not added</source>
+        <translation type="vanished">Position accuracy doesn't meet the minimum requirement, vertex not added</translation>
     </message>
     <message>
         <source>Cancel digitizing</source>
@@ -730,15 +730,15 @@ Cancel to make a minimal device scan instead.</translation>
     <message numerus="yes">
         <source>Should the %n feature(s) selected really be merge?
 
-The features geometries will be combined into feature &apos;%1&apos;, which will keep its attributes.</source>
+The features geometries will be combined into feature '%1', which will keep its attributes.</source>
         <comment>0</comment>
         <translation type="vanished">
             <numerusform>Should the %n feature(s) selected really be merge?
 
-The features geometries will be combined into feature &apos;%1&apos;, which will keep its attributes.</numerusform>
+The features geometries will be combined into feature '%1', which will keep its attributes.</numerusform>
             <numerusform>Should the %n feature(s) selected really be merge?
 
-The features geometries will be combined into feature &apos;%1&apos;, which will keep its attributes.</numerusform>
+The features geometries will be combined into feature '%1', which will keep its attributes.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -793,8 +793,8 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
 <context>
     <name>FeatureModel</name>
     <message>
-        <source>Value &quot;%1&quot; %4 could not be converted to a compatible value for field %2(%3).</source>
-        <translation type="vanished">Value &quot;%1&quot; %4 could not be converted to a compatible value for field %2(%3).</translation>
+        <source>Value "%1" %4 could not be converted to a compatible value for field %2(%3).</source>
+        <translation type="vanished">Value "%1" %4 could not be converted to a compatible value for field %2(%3).</translation>
     </message>
     <message>
         <source>Cannot update feature</source>
@@ -813,22 +813,22 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="vanished">Default value expression for %1:%2 has evaluation error: %3</translation>
     </message>
     <message>
-        <source>Cannot start editing on layer &quot;%1&quot; to create feature %2</source>
-        <translation type="vanished">Cannot start editing on layer &quot;%1&quot; to create feature %2</translation>
+        <source>Cannot start editing on layer "%1" to create feature %2</source>
+        <translation type="vanished">Cannot start editing on layer "%1" to create feature %2</translation>
     </message>
     <message>
-        <source>Layer &quot;%1&quot; has been commited but the newly created feature %2 could not be fetched</source>
-        <translation type="vanished">Layer &quot;%1&quot; has been commited but the newly created feature %2 could not be fetched</translation>
+        <source>Layer "%1" has been commited but the newly created feature %2 could not be fetched</source>
+        <translation type="vanished">Layer "%1" has been commited but the newly created feature %2 could not be fetched</translation>
     </message>
     <message>
-        <source>Layer &quot;%1&quot; cannot be commited with the newly created feature %2. Reason:
+        <source>Layer "%1" cannot be commited with the newly created feature %2. Reason:
 %3</source>
-        <translation type="vanished">Layer &quot;%1&quot; cannot be commited with the newly created feature %2. Reason:
+        <translation type="vanished">Layer "%1" cannot be commited with the newly created feature %2. Reason:
 %3</translation>
     </message>
     <message>
-        <source>Feature %2 could not be added in layer &quot;%1&quot;</source>
-        <translation type="vanished">Feature %2 could not be added in layer &quot;%1&quot;</translation>
+        <source>Feature %2 could not be added in layer "%1"</source>
+        <translation type="vanished">Feature %2 could not be added in layer "%1"</translation>
     </message>
     <message>
         <source>Could not save changes. Rolling back.</source>
@@ -877,8 +877,8 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="obsolete">The ring crosses existing rings (it is not disjoint)</translation>
     </message>
     <message>
-        <source>The ring doesn&apos;t have any existing ring to fit into</source>
-        <translation type="obsolete">The ring doesn&apos;t have any existing ring to fit into</translation>
+        <source>The ring doesn't have any existing ring to fit into</source>
+        <translation type="obsolete">The ring doesn't have any existing ring to fit into</translation>
     </message>
     <message>
         <source>Unknown error when creating the ring</source>
@@ -908,8 +908,8 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="vanished">The ring crosses existing rings (it is not disjoint)</translation>
     </message>
     <message>
-        <source>The ring doesn&apos;t have any existing ring to fit into</source>
-        <translation type="vanished">The ring doesn&apos;t have any existing ring to fit into</translation>
+        <source>The ring doesn't have any existing ring to fit into</source>
+        <translation type="vanished">The ring doesn't have any existing ring to fit into</translation>
     </message>
     <message>
         <source>Unknown error when creating the ring</source>
@@ -1002,12 +1002,12 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
 <context>
     <name>LayerObserver</name>
     <message>
-        <source>Failed to find a local primary key column in layer &quot;%1&quot;</source>
-        <translation type="vanished">Failed to find a local primary key column in layer &quot;%1&quot;</translation>
+        <source>Failed to find a local primary key column in layer "%1"</source>
+        <translation type="vanished">Failed to find a local primary key column in layer "%1"</translation>
     </message>
     <message>
-        <source>Failed to find a source primary key column in layer &quot;%1&quot;</source>
-        <translation type="vanished">Failed to find a source primary key column in layer &quot;%1&quot;</translation>
+        <source>Failed to find a source primary key column in layer "%1"</source>
+        <translation type="vanished">Failed to find a source primary key column in layer "%1"</translation>
     </message>
 </context>
 <context>
@@ -1085,12 +1085,12 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="vanished">Geometry Locked Layer</translation>
     </message>
     <message>
-        <source>This layer is configured as &quot;Read-Only&quot; which disables adding, deleting and editing features.</source>
-        <translation type="vanished">This layer is configured as &quot;Read-Only&quot; which disables adding, deleting and editing features.</translation>
+        <source>This layer is configured as "Read-Only" which disables adding, deleting and editing features.</source>
+        <translation type="vanished">This layer is configured as "Read-Only" which disables adding, deleting and editing features.</translation>
     </message>
     <message>
-        <source>This layer is configured as &quot;Lock Geometries&quot; which disables adding and deleting features, as well as modifying the geometries of existing features.</source>
-        <translation type="vanished">This layer is configured as &quot;Lock Geometries&quot; which disables adding and deleting features, as well as modifying the geometries of existing features.</translation>
+        <source>This layer is configured as "Lock Geometries" which disables adding and deleting features, as well as modifying the geometries of existing features.</source>
+        <translation type="vanished">This layer is configured as "Lock Geometries" which disables adding and deleting features, as well as modifying the geometries of existing features.</translation>
     </message>
     <message>
         <source>Show visible features list</source>
@@ -1112,15 +1112,15 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="vanished">Cannot start editing</translation>
     </message>
     <message>
-        <source>Cannot commit deletion of feature %2 in layer &quot;%1&quot;. Reason:
+        <source>Cannot commit deletion of feature %2 in layer "%1". Reason:
 %3</source>
-        <translation type="vanished">Cannot commit deletion of feature %2 in layer &quot;%1&quot;. Reason:
+        <translation type="vanished">Cannot commit deletion of feature %2 in layer "%1". Reason:
 %3</translation>
     </message>
     <message>
-        <source>Cannot commit deletion in layer &quot;%1&quot;. Reason:
+        <source>Cannot commit deletion in layer "%1". Reason:
 %3</source>
-        <translation type="vanished">Cannot commit deletion in layer &quot;%1&quot;. Reason:
+        <translation type="vanished">Cannot commit deletion in layer "%1". Reason:
 %3</translation>
     </message>
     <message>
@@ -1136,14 +1136,14 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="vanished">Cannot copy invalid feature</translation>
     </message>
     <message>
-        <source>Cannot add new feature in layer &quot;%1&quot;. Reason:
+        <source>Cannot add new feature in layer "%1". Reason:
 %2</source>
-        <translation type="vanished">Cannot add new feature in layer &quot;%1&quot;. Reason:
+        <translation type="vanished">Cannot add new feature in layer "%1". Reason:
 %2</translation>
     </message>
     <message>
-        <source>Cannot add new feature in layer &quot;%1&quot;.</source>
-        <translation type="vanished">Cannot add new feature in layer &quot;%1&quot;.</translation>
+        <source>Cannot add new feature in layer "%1".</source>
+        <translation type="vanished">Cannot add new feature in layer "%1".</translation>
     </message>
 </context>
 <context>
@@ -1153,12 +1153,12 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="obsolete">This layer is invalid. This might be due to a network issue, a missing file or a misconfiguration of the project.</translation>
     </message>
     <message>
-        <source>This layer is configured as &quot;Read-Only&quot; which disables adding, deleting and editing features.</source>
-        <translation type="obsolete">This layer is configured as &quot;Read-Only&quot; which disables adding, deleting and editing features.</translation>
+        <source>This layer is configured as "Read-Only" which disables adding, deleting and editing features.</source>
+        <translation type="obsolete">This layer is configured as "Read-Only" which disables adding, deleting and editing features.</translation>
     </message>
     <message>
-        <source>This layer is configured as &quot;Lock Geometries&quot; which disables adding and deleting features, as well as modifying the geometries of existing features.</source>
-        <translation type="obsolete">This layer is configured as &quot;Lock Geometries&quot; which disables adding and deleting features, as well as modifying the geometries of existing features.</translation>
+        <source>This layer is configured as "Lock Geometries" which disables adding and deleting features, as well as modifying the geometries of existing features.</source>
+        <translation type="obsolete">This layer is configured as "Lock Geometries" which disables adding and deleting features, as well as modifying the geometries of existing features.</translation>
     </message>
     <message>
         <source>Track on layer %1 stopped</source>
@@ -1169,7 +1169,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>LocalFilesModel</name>
     <message>
         <source>QField files directory</source>
-        <translation type="vanished">QField files directory</translation>
+        <translation type="vanished">aosenuma campo files directory</translation>
     </message>
     <message>
         <source>Imported projects</source>
@@ -1929,49 +1929,49 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Learn more about QFieldCloud</source>
-        <translation type="vanished">Learn more about QFieldCloud</translation>
+        <translation type="vanished">Learn more about aosenuma nube</translation>
     </message>
     <message>
         <source>QFieldCloud</source>
-        <translation type="obsolete">QFieldCloud</translation>
+        <translation type="obsolete">aosenuma nube</translation>
     </message>
 </context>
 <context>
     <name>QFieldCloudPackageLayersFeedback</name>
     <message>
         <source>Problematic QFieldCloud layer packaging</source>
-        <translation type="vanished">Problematic QFieldCloud layer packaging</translation>
+        <translation type="vanished">Problematic aosenuma nube layer packaging</translation>
     </message>
     <message>
         <source>Some layers have not been packaged correctly on QFieldCloud. These layers might be misconfigured or their data source is not accessible from the QFieldCloud server.</source>
-        <translation type="vanished">Some layers have not been packaged correctly on QFieldCloud. These layers might be misconfigured or their data source is not accessible from the QFieldCloud server.</translation>
+        <translation type="vanished">Some layers have not been packaged correctly on aosenuma nube. These layers might be misconfigured or their data source is not accessible from the aosenuma nube server.</translation>
     </message>
     <message>
         <source>QFieldCloud had troubles packaging your project</source>
-        <translation type="vanished">QFieldCloud had troubles packaging your project</translation>
+        <translation type="vanished">aosenuma nube had troubles packaging your project</translation>
     </message>
     <message>
         <source>Some layers have not been packaged correctly on QFieldCloud. These layers might be misconfigured or their data source is not accessible from the QFieldCloud server. Please check the logs of the latest packaging job on the qfield.cloud website.</source>
-        <translation type="vanished">Some layers have not been packaged correctly on QFieldCloud. These layers might be misconfigured or their data source is not accessible from the QFieldCloud server. Please check the logs of the latest packaging job on the qfield.cloud website.</translation>
+        <translation type="vanished">Some layers have not been packaged correctly on aosenuma nube. These layers might be misconfigured or their data source is not accessible from the aosenuma nube server. Please check the logs of the latest packaging job on the qfield.cloud website.</translation>
     </message>
 </context>
 <context>
     <name>QFieldCloudPopup</name>
     <message>
         <source>QFieldCloud</source>
-        <translation type="vanished">QFieldCloud</translation>
+        <translation type="vanished">aosenuma nube</translation>
     </message>
     <message>
         <source>The current project is not stored on QFieldCloud.&lt;br&gt;&lt;br&gt;</source>
-        <translation type="vanished">The current project is not stored on QFieldCloud.&lt;br&gt;&lt;br&gt;</translation>
+        <translation type="vanished">The current project is not stored on aosenuma nube.&lt;br&gt;&lt;br&gt;</translation>
     </message>
     <message>
         <source>Storing projects on QFieldCloud offers seamless synchornization, offline editing, and team management.&lt;br&gt;&lt;br&gt;</source>
-        <translation type="vanished">Storing projects on QFieldCloud offers seamless synchornization, offline editing, and team management.&lt;br&gt;&lt;br&gt;</translation>
+        <translation type="vanished">Storing projects on aosenuma nube offers seamless synchornization, offline editing, and team management.&lt;br&gt;&lt;br&gt;</translation>
     </message>
     <message>
         <source>Learn more about QFieldCloud</source>
-        <translation type="vanished">Learn more about QFieldCloud</translation>
+        <translation type="vanished">Learn more about aosenuma nube</translation>
     </message>
     <message>
         <source>Disconnected from the cloud.</source>
@@ -1987,7 +1987,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>This QFieldCloud project was first downloaded with another cloud account. Please sign in with the original account for this project to use the QFieldCloud functionality.</source>
-        <translation type="vanished">This QFieldCloud project was first downloaded with another cloud account. Please sign in with the original account for this project to use the QFieldCloud functionality.</translation>
+        <translation type="vanished">This aosenuma nube project was first downloaded with another cloud account. Please sign in with the original account for this project to use the aosenuma nube functionality.</translation>
     </message>
     <message>
         <source>Downloading %1%…</source>
@@ -1995,7 +1995,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>QFieldCloud is preparing the latest data just for you. This might take some time, please hold tight…</source>
-        <translation type="vanished">QFieldCloud is preparing the latest data just for you. This might take some time, please hold tight…</translation>
+        <translation type="vanished">aosenuma nube is preparing the latest data just for you. This might take some time, please hold tight…</translation>
     </message>
     <message>
         <source>Uploading %1%…</source>
@@ -2003,7 +2003,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>QFieldCloud is applying the latest uploaded changes. This might take some time, please hold tight…</source>
-        <translation type="vanished">QFieldCloud is applying the latest uploaded changes. This might take some time, please hold tight…</translation>
+        <translation type="vanished">aosenuma nube is applying the latest uploaded changes. This might take some time, please hold tight…</translation>
     </message>
     <message>
         <source>A server error has occured, please try again.</source>
@@ -2034,7 +2034,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Synchronize the whole project with all modified features and download the freshly updated project with all the applied changes from QFieldCloud.</source>
-        <translation type="vanished">Synchronize the whole project with all modified features and download the freshly updated project with all the applied changes from QFieldCloud.</translation>
+        <translation type="vanished">Synchronize the whole project with all modified features and download the freshly updated project with all the applied changes from aosenuma nube.</translation>
     </message>
     <message>
         <source>Push changes</source>
@@ -2198,7 +2198,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source> (see more in the QField error log)…</source>
-        <translation type="obsolete"> (see more in the QField error log)…</translation>
+        <translation type="obsolete"> (see more in the aosenuma campo error log)…</translation>
     </message>
     <message>
         <source>Job creation finished, but the server response is missing required fields: id(string)</source>
@@ -2247,28 +2247,28 @@ While you can still view and use the project, it is strongly recommended to rese
         <translation type="vanished">Export failed</translation>
     </message>
     <message>
-        <source>Packaged layer &apos;%1&apos; is not valid: &apos;%2&apos;</source>
-        <translation type="vanished">Packaged layer &apos;%1&apos; is not valid: &apos;%2&apos;</translation>
+        <source>Packaged layer '%1' is not valid: '%2'</source>
+        <translation type="vanished">Packaged layer '%1' is not valid: '%2'</translation>
     </message>
     <message>
-        <source>Failed to open temporary file for &quot;%1&quot;, reason:
+        <source>Failed to open temporary file for "%1", reason:
 %2</source>
-        <translation type="vanished">Failed to open temporary file for &quot;%1&quot;, reason:
+        <translation type="vanished">Failed to open temporary file for "%1", reason:
 %2</translation>
     </message>
     <message>
-        <source>Failed to upload attachment stored at &quot;%1&quot;, reason:
+        <source>Failed to upload attachment stored at "%1", reason:
 %2</source>
-        <translation type="vanished">Failed to upload attachment stored at &quot;%1&quot;, reason:
+        <translation type="vanished">Failed to upload attachment stored at "%1", reason:
 %2</translation>
     </message>
     <message>
-        <source>Failed to download file &quot;%1&quot;, reason:</source>
-        <translation type="vanished">Failed to download file &quot;%1&quot;, reason:</translation>
+        <source>Failed to download file "%1", reason:</source>
+        <translation type="vanished">Failed to download file "%1", reason:</translation>
     </message>
     <message>
-        <source>Failed to write downloaded file stored at &quot;%1&quot;, fs reason:</source>
-        <translation type="vanished">Failed to write downloaded file stored at &quot;%1&quot;, fs reason:</translation>
+        <source>Failed to write downloaded file stored at "%1", fs reason:</source>
+        <translation type="vanished">Failed to write downloaded file stored at "%1", fs reason:</translation>
     </message>
     <message>
         <source>aborted</source>
@@ -2364,7 +2364,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source> (see more in the QField error log)…</source>
-        <translation type="vanished"> (see more in the QField error log)…</translation>
+        <translation type="vanished"> (see more in the aosenuma campo error log)…</translation>
     </message>
     <message>
         <source>Failed to copy some of the downloaded files on your device. Check your device storage.</source>
@@ -2375,7 +2375,7 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QFieldCloudScreen</name>
     <message>
         <source>QFieldCloud Projects</source>
-        <translation type="vanished">QFieldCloud Projects</translation>
+        <translation type="vanished">aosenuma nube Projects</translation>
     </message>
     <message>
         <source>Disconnected from the cloud.</source>
@@ -2407,7 +2407,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>QFieldCloud is preparing the latest data just for you. This might take some time, please hold tight…</source>
-        <translation type="vanished">QFieldCloud is preparing the latest data just for you. This might take some time, please hold tight…</translation>
+        <translation type="vanished">aosenuma nube is preparing the latest data just for you. This might take some time, please hold tight…</translation>
     </message>
     <message>
         <source>Uploading…</source>
@@ -2498,13 +2498,13 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QFieldCloudService</name>
     <message>
         <source>Uploading %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message numerus="yes">
         <source>%n file(s) remaining</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
 </context>
@@ -2602,15 +2602,15 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QFieldPositioningService</name>
     <message>
         <source>Positioning service running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Latitude %1 | Longitude %2 | Altitude %3 m | Speed %4 m/s | Direction %5°</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Positioning service stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -2644,8 +2644,8 @@ While you can still view and use the project, it is strongly recommended to rese
         <translation type="vanished">Show bookmarks</translation>
     </message>
     <message>
-        <source>When switched on, user&apos;s saved and currently opened project bookmarks will be displayed on the map.</source>
-        <translation type="vanished">When switched on, user&apos;s saved and currently opened project bookmarks will be displayed on the map.</translation>
+        <source>When switched on, user's saved and currently opened project bookmarks will be displayed on the map.</source>
+        <translation type="vanished">When switched on, user's saved and currently opened project bookmarks will be displayed on the map.</translation>
     </message>
     <message>
         <source>Use native camera</source>
@@ -2653,7 +2653,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>If disabled, QField will use a minimalist internal camera instead of the camera app on the device.&lt;br&gt;Tip: Enable this option and install the open camera app to create geo tagged photos.</source>
-        <translation type="vanished">If disabled, QField will use a minimalist internal camera instead of the camera app on the device.&lt;br&gt;Tip: Enable this option and install the open camera app to create geo tagged photos.</translation>
+        <translation type="vanished">If disabled, aosenuma campo will use a minimalist internal camera instead of the camera app on the device.&lt;br&gt;Tip: Enable this option and install the open camera app to create geo tagged photos.</translation>
     </message>
     <message>
         <source>Fast editing mode</source>
@@ -2685,7 +2685,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>If enabled, anonymized metrics will be collected and sent to help improve QField for everyone.</source>
-        <translation type="vanished">If enabled, anonymized metrics will be collected and sent to help improve QField for everyone.</translation>
+        <translation type="vanished">If enabled, anonymized metrics will be collected and sent to help improve aosenuma campo for everyone.</translation>
     </message>
     <message>
         <source>General</source>
@@ -2709,7 +2709,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>To apply the selected user interface language, QField needs to completely shutdown and restart.</source>
-        <translation type="vanished">To apply the selected user interface language, QField needs to completely shutdown and restart.</translation>
+        <translation type="vanished">To apply the selected user interface language, aosenuma campo needs to completely shutdown and restart.</translation>
     </message>
     <message>
         <source>system</source>
@@ -2850,7 +2850,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>QField Settings</source>
-        <translation type="vanished">QField Settings</translation>
+        <translation type="vanished">aosenuma campo Settings</translation>
     </message>
     <message>
         <source>Time of inactivity in seconds before the screen brightness get be dimmed to preserve battery.</source>
@@ -2933,7 +2933,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>QFieldCloud Unknown Error</translation>
+        <translation>aosenuma nube Unknown Error</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -3001,7 +3001,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Please wait while QField installation finalizes.</source>
-        <translation>Please wait while QField installation finalizes.</translation>
+        <translation>Please wait while aosenuma campo installation finalizes.</translation>
     </message>
     <message>
         <source>averaged</source>
@@ -3012,143 +3012,143 @@ Cancel to make a minimal device scan instead.</translation>
         <translation>centroid</translation>
     </message>
     <message>
-        <source>Error zip file does not exist: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Error zip file does not exist: '%1'</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Error zip filename is empty</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Error output dir does not exist: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Error output dir does not exist: '%1'</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Error output dir is not a directory: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Error output dir is not a directory: '%1'</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Error output dir is not writable: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Error output dir is not writable: '%1'</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Skipped file %1 outside of the directory %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to create a subdirectory %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Could not write to %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Error reading file: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Error reading file: '%1'</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Error getting files: &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Error getting files: '%1'</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Error opening zip archive: &apos;%1&apos; (Error code: %2)</source>
-        <translation type="unfinished"></translation>
+        <source>Error opening zip archive: '%1' (Error code: %2)</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Circle #1: radius</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Circle #2: radius</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Candidate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>XYZ Parameters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Distance/Angle from Point</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Circles Intersection</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Point</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Distance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Elevation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Circle #1: point</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Circle #2: point</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>KB</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>MB</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>GB</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>TB</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>B</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cannot delete file (not allowed): %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>File does not exist: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to delete directory: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to delete file: %1 - %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to delete sidecar file: %1 - %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfAbout</name>
     <message>
         <source>Powered by QField</source>
-        <translation type="unfinished"></translation>
+        <translation>Powered by aosenuma campo</translation>
     </message>
     <message>
         <source>Developed by</source>
@@ -3156,15 +3156,15 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>%1 app directories</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>%1 app directory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Support QField</source>
-        <translation type="unfinished">Support QField</translation>
+        <translation type="unfinished">Support aosenuma campo</translation>
     </message>
     <message>
         <source>Documentation</source>
@@ -3208,8 +3208,8 @@ Cancel to make a minimal device scan instead.</translation>
 <context>
     <name>QfActiveLayerFeaturesLocatorFilter</name>
     <message>
-        <source>Limit the search to the field &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Limit the search to the field '%1'</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Open form</source>
@@ -3225,11 +3225,11 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Features from active layer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Returns a list of features from the active layer with matching attributes. Restricting matching to a single attribute is done by identifying its name prefixed with an &apos;@&apos;.</source>
-        <translation type="unfinished"></translation>
+        <source>Returns a list of features from the active layer with matching attributes. Restricting matching to a single attribute is done by identifying its name prefixed with an '@'.</source>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -3243,15 +3243,15 @@ Cancel to make a minimal device scan instead.</translation>
     <name>QfAppAuthRequestHandler</name>
     <message>
         <source>Please enter credentials for database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>at host</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>at service</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -3261,12 +3261,12 @@ Cancel to make a minimal device scan instead.</translation>
         <translation type="unfinished">No transform available between %1 and %2</translation>
     </message>
     <message>
-        <source>This grid is part of the “&lt;i&gt;%1&lt;/i&gt;” package, available for download from &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.</source>
-        <translation type="unfinished">This grid is part of the “&lt;i&gt;%1&lt;/i&gt;” package, available for download from &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.</translation>
+        <source>This grid is part of the “&lt;i&gt;%1&lt;/i&gt;” package, available for download from &lt;a href="%2"&gt;%2&lt;/a&gt;.</source>
+        <translation type="unfinished">This grid is part of the “&lt;i&gt;%1&lt;/i&gt;” package, available for download from &lt;a href="%2"&gt;%2&lt;/a&gt;.</translation>
     </message>
     <message>
-        <source>This grid is available for download from &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
-        <translation type="unfinished">This grid is available for download from &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</translation>
+        <source>This grid is available for download from &lt;a href="%1"&gt;%1&lt;/a&gt;.</source>
+        <translation type="unfinished">This grid is available for download from &lt;a href="%1"&gt;%1&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>projection</source>
@@ -3277,8 +3277,8 @@ Cancel to make a minimal device scan instead.</translation>
         <translation type="unfinished">This transformation requires the grid file “%1”, which is not available for use on the system.</translation>
     </message>
     <message>
-        <source>This grid is part of the &lt;i&gt;%1&lt;/i&gt; package, available for download from &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.</source>
-        <translation type="unfinished">This grid is part of the &lt;i&gt;%1&lt;/i&gt; package, available for download from &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.</translation>
+        <source>This grid is part of the &lt;i&gt;%1&lt;/i&gt; package, available for download from &lt;a href="%2"&gt;%2&lt;/a&gt;.</source>
+        <translation type="unfinished">This grid is part of the &lt;i&gt;%1&lt;/i&gt; package, available for download from &lt;a href="%2"&gt;%2&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>&lt;p&gt;Current transform “&lt;i&gt;%1&lt;/i&gt;” has an accuracy of %2 meters, while the preferred transformation “&lt;i&gt;%3&lt;/i&gt;” has accuracy %4 meters.&lt;/p&gt;</source>
@@ -3293,8 +3293,8 @@ Cancel to make a minimal device scan instead.</translation>
         <translation type="unfinished">&lt;p&gt;The preferred transform between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt; is not available for use on the system.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>No transform is available between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt;.&lt;p style=&quot;color: red&quot;&gt;%3&lt;/p&gt;</source>
-        <translation type="unfinished">No transform is available between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt;.&lt;p style=&quot;color: red&quot;&gt;%3&lt;/p&gt;</translation>
+        <source>No transform is available between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt;.&lt;p style="color: red"&gt;%3&lt;/p&gt;</source>
+        <translation type="unfinished">No transform is available between &lt;i&gt;%1&lt;/i&gt; and &lt;i&gt;%2&lt;/i&gt;.&lt;p style="color: red"&gt;%3&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Cannot use project transform between %1 and %2</source>
@@ -3313,23 +3313,23 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Show zoom controls</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Show bookmarks</source>
         <translation type="unfinished">Show bookmarks</translation>
     </message>
     <message>
-        <source>When switched on, user&apos;s saved and currently opened project bookmarks will be displayed on the map.</source>
-        <translation type="unfinished">When switched on, user&apos;s saved and currently opened project bookmarks will be displayed on the map.</translation>
+        <source>When switched on, user's saved and currently opened project bookmarks will be displayed on the map.</source>
+        <translation type="unfinished">When switched on, user's saved and currently opened project bookmarks will be displayed on the map.</translation>
     </message>
     <message>
         <source>Enable map rotation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When switched on, the map can be rotated by the user.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Show digitizing information</source>
@@ -3341,19 +3341,19 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Use volume keys to digitize</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>If enabled, pressing the device&apos;s volume up key will add a vertex while pressing volume down key will remove the last entered vertex during digitizing sessions.</source>
-        <translation type="unfinished"></translation>
+        <source>If enabled, pressing the device's volume up key will add a vertex while pressing volume down key will remove the last entered vertex during digitizing sessions.</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Allow finger tap on canvas to add vertices</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When enabled, tapping on the map canvas with a finger moves the coordinate cursor while double tapping adds a vertex.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Consider mouse as a touchscreen device</source>
@@ -3361,19 +3361,19 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>When enabled, the mouse will act as if it was a finger. When disabled, the mouse will match the stylus behavior.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Maximize feature form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Open feature form for single feature identification</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When enabled, the feature form will open automatically if only one feature is identified, skipping the feature list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Fixed scale navigation</source>
@@ -3385,27 +3385,27 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Auto-zoom to identified feature(s)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When enabled, the map will automatically zoom to show all identified features, as well as the individual selected feature when the feature form is opened.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Render preview content around visible map canvas</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>If enabled, areas just outside of the visible map canvas extent will be partially rendered to allow preview when zooming and panning.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Enable auto-save mode</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>If enabled, newly-added features are stored as soon as it has having a valid geometry and the constraints are fulfilled and edited atributes are commited immediately.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Use native camera</source>
@@ -3413,7 +3413,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>If enabled, the native camera provided by the operating system will be used.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Send anonymized metrics</source>
@@ -3421,7 +3421,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>If enabled, anonymized metrics will be collected and sent to help improve the user experience for everyone.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>General</source>
@@ -3437,35 +3437,35 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Map Canvas</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map canvas rendering quality:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Best quality</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Lower quality</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Lowest quality</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>A lower quality trades rendering precision in favor of lower memory usage and rendering time.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Digitizing &amp; Editing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>User Interface</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Customize search bar</source>
@@ -3473,7 +3473,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Manage plugins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Dim screen when idling</source>
@@ -3485,43 +3485,43 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Appearance:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Follow system appearance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Light theme</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Dark theme</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Font size:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Tiny</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Large</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Extra-large</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Language:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>system</source>
@@ -3533,47 +3533,47 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Network</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Available authentication configurations:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Clear authentication cache</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Authentication cache cleared</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Enable proxy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>System default</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Host</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>e.g. proxy.example.com</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>e.g. 8888</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Username</source>
@@ -3581,7 +3581,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Optional</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Password</source>
@@ -3589,23 +3589,23 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>URLs excluded from proxy (comma-separated)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>e.g. localhost, 192.168.*</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Configure a network proxy to route QField&apos;s traffic through a proxy server. Useful for corporate networks and VPNs.</source>
-        <translation type="unfinished"></translation>
+        <source>Configure a network proxy to route QField's traffic through a proxy server. Useful for corporate networks and VPNs.</source>
+        <translation>Configure a network proxy to route aosenuma campo's traffic through a proxy server. Useful for corporate networks and VPNs.</translation>
     </message>
     <message>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Positioning Device</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Positioning device in use:</source>
@@ -3637,23 +3637,23 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Enable NTRIP corrections</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NTRIP client disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NTRIP client connecting</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NTRIP client connected</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Please provide valid NTRIP settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Show position information</source>
@@ -3661,23 +3661,23 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Behavior when locked to position:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Follow position only</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Follow position and compass orientation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Follow position and movement direction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When the map canvas is following or locked to position, it can also rotate to match compass orientation or movement direction.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Measure (M) value attached to vertices:</source>
@@ -3685,7 +3685,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Timestamp (seconds since epoch)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Ground speed</source>
@@ -3725,23 +3725,23 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Bad accuracy threshold</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>m</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Excellent accuracy threshold</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Enforce accuracy requirement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When the accuracy indicator is enabled, a badge is attached to the location button and colored &lt;span %1&gt;red&lt;/span&gt; if the accuracy value is worse than &lt;i&gt;bad&lt;/i&gt;, &lt;span %2&gt;yellow&lt;/span&gt; if it falls short of &lt;i&gt;excellent&lt;/i&gt;, or &lt;span %3&gt;green&lt;/span&gt;.&lt;br&gt;&lt;br&gt;In addition, an accuracy restriction mode can be toggled on, which restricts vertex addition when locked to coordinate cursor to positions with an accuracy value worse than the bad threshold.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Enable averaged positioning requirement</source>
@@ -3749,7 +3749,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Minimum positions count</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Automatically end collection when minimum number is met</source>
@@ -3761,7 +3761,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Elevation Adjustment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Antenna height compensation</source>
@@ -3769,11 +3769,11 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Antenna height</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>This value will correct the Z values recorded from the positioning device. If a value of 1.6 is entered, the system will automatically subtract 1.6 from each recorded value. Make sure to insert the effective antenna height, i.e. pole length + antenna phase center offset.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Skip altitude correction</source>
@@ -3793,7 +3793,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Orthometric from device</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Vertical grid shift is used to increase the altitude accuracy.</source>
@@ -3801,11 +3801,11 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Log NMEA sentences from device to file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>%1 Settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -3827,7 +3827,7 @@ Cancel to make a minimal device scan instead.</translation>
     <name>QfAudioClipRecorder</name>
     <message>
         <source>Audio Recorder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -3842,7 +3842,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>You may check the %1Portable Project%2 documentation page for more help.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -3857,11 +3857,11 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>No Bluetooth devices detected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Scanning error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Scanning for paired devices</source>
@@ -3888,7 +3888,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Use Bluetooth Low Energy (BLE)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Bluetooth device name:</source>
@@ -3900,81 +3900,81 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Bluetooth device configuration:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Low Energy (BLE)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Classic (BT)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfBluetoothDeviceModel</name>
     <message>
         <source>Bluetooth permission denied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Bluetooth permission is required to scan for bluetooth devices</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Location permission denied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Location permission is required to scan for bluetooth devices</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfBookmarkList</name>
     <message>
         <source>Bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Bookmark List Menu</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Toggle Bookmark Selection</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Export Selected Bookmark(s)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Export All User Bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Bookmarks exported</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Delete Selected Bookmark(s)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Bookmark Actions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Edit Bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Navigate to bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Copy Bookmark Details</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Bookmark details copied to clipboard</source>
@@ -3982,7 +3982,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Delete Bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Remove bookmark</source>
@@ -3994,41 +3994,41 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Delete bookmark(s)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message numerus="yes">
         <source>Should the %n selected bookmark(s) really be deleted?</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Deleted %n bookmark(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message>
         <source>Orange</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Red</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Blue</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Green</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Untitled bookmark</source>
@@ -4036,14 +4036,14 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>No bookmarks yet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfBookmarkLocatorFilter</name>
     <message>
         <source>Navigate to bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Spatial bookmarks</source>
@@ -4051,7 +4051,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Returns a list of user and currently open project bookmarks with matching names.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4062,11 +4062,11 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Change color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Bookmark details copied to clipboard</source>
@@ -4119,51 +4119,51 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>January</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>February</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>March</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>April</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>May</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>June</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>July</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>August</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>September</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>October</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>November</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>December</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4180,8 +4180,8 @@ Cancel to make a minimal device scan instead.</translation>
 <context>
     <name>QfChangelog</name>
     <message>
-        <source>What&apos;s new in QField</source>
-        <translation type="unfinished">What&apos;s new in QField</translation>
+        <source>What's new in QField</source>
+        <translation type="unfinished">What's new in aosenuma campo</translation>
     </message>
     <message>
         <source>Error while fetching changelog, try again later.</source>
@@ -4189,15 +4189,15 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Support QField</source>
-        <translation type="unfinished">Support QField</translation>
+        <translation type="unfinished">Support aosenuma campo</translation>
     </message>
     <message>
         <source>Check the latest QField changes on </source>
-        <translation type="unfinished">Check the latest QField changes on </translation>
+        <translation type="unfinished">Check the latest aosenuma campo changes on </translation>
     </message>
     <message>
         <source>QField releases page</source>
-        <translation type="unfinished">QField releases page</translation>
+        <translation type="unfinished">aosenuma campo releases page</translation>
     </message>
 </context>
 <context>
@@ -4211,47 +4211,47 @@ Cancel to make a minimal device scan instead.</translation>
     <name>QfClipboardManager</name>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Paste failed: no destination layer provided</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cut operation: source and destination layers are the same, skipping paste.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Paste failed: clipboard feature is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cut failed: could not start editing on source layer %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cut failed: could not delete original feature from source layer %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Paste failed: no compatible features could be created</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Paste failed: could not start editing on layer %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Paste failed: could not add feature to layer %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Paste failed: commitChanges failed on layer %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cut commit failed on source layer %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4265,11 +4265,11 @@ Cancel to make a minimal device scan instead.</translation>
     <name>QfCloudConnection</name>
     <message>
         <source>Authentication provider missing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Password missing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Login error due to unexpected redirect, please retry later</source>
@@ -4322,7 +4322,7 @@ Cancel to make a minimal device scan instead.</translation>
     <name>QfCloudDangerZone</name>
     <message>
         <source>The action below is irreversible and permanently affects your local data. Proceed with caution.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Reset project</source>
@@ -4330,7 +4330,7 @@ Cancel to make a minimal device scan instead.</translation>
     </message>
     <message>
         <source>Discard local changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The local copy of this cloud project has been corrupted. Resetting the project will re-download the cloud version and will remove any local changes, make sure those were copied first if needed.
@@ -4342,66 +4342,66 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Removes all your local edits that have not yet been uploaded.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfCloudDeltaHistory</name>
     <message>
         <source>Upload History</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Fetching upload history…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No changes have been uploaded yet!</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Uploaded by %1 on %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Applied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Pending</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Busy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Conflict</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Not applied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Unpermitted</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Unknown</source>
@@ -4417,7 +4417,7 @@ While you can still view and use the project, it is strongly recommended to rese
     <message>
         <source>%1Server URL
 (Leave empty to use the default server)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Username or email</source>
@@ -4441,15 +4441,15 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>or</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Sign in using %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Visit the %1settings page%2 to manage your account.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>New user?</source>
@@ -4465,37 +4465,37 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Learn more about QFieldCloud</source>
-        <translation type="unfinished">Learn more about QFieldCloud</translation>
+        <translation type="unfinished">Learn more about aosenuma nube</translation>
     </message>
 </context>
 <context>
     <name>QfCloudPackageLayersFeedback</name>
     <message>
         <source>Some layers have not been packaged correctly. These layers might be misconfigured or their data source is not accessible from the QFieldCloud server.</source>
-        <translation type="unfinished"></translation>
+        <translation>Some layers have not been packaged correctly. These layers might be misconfigured or their data source is not accessible from the aosenuma nube server.</translation>
     </message>
     <message>
         <source>Please check the detailed feedback below and the latest packaging job logs on the QFieldCloud website.</source>
-        <translation type="unfinished"></translation>
+        <translation>Please check the detailed feedback below and the latest packaging job logs on the aosenuma nube website.</translation>
     </message>
 </context>
 <context>
     <name>QfCloudPendingChanges</name>
     <message>
         <source>added</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>edited</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>deleted</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Empty</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NULL</source>
@@ -4503,85 +4503,85 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>%1: %2 to %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>%1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message numerus="yes">
         <source>%n change(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message>
         <source>Geometry modified</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfCloudPopup</name>
     <message>
         <source>Danger Zone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QFieldCloud</source>
-        <translation type="unfinished">QFieldCloud</translation>
+        <translation type="unfinished">aosenuma nube</translation>
     </message>
     <message>
         <source>This QFieldCloud project was first downloaded with another cloud account. Please sign in with the original account for this project to use the QFieldCloud functionality.</source>
-        <translation type="unfinished">This QFieldCloud project was first downloaded with another cloud account. Please sign in with the original account for this project to use the QFieldCloud functionality.</translation>
+        <translation type="unfinished">This aosenuma nube project was first downloaded with another cloud account. Please sign in with the original account for this project to use the aosenuma nube functionality.</translation>
     </message>
     <message>
         <source>QFieldCloud is packaging the latest data just for you; this might take some time, please hold tight</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube is packaging the latest data just for you; this might take some time, please hold tight</translation>
     </message>
     <message>
         <source>Downloading, %1% of %2 fetched</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Downloading, %1% fetched</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Reaching out to QFieldCloud to download project</source>
-        <translation type="unfinished"></translation>
+        <translation>Reaching out to aosenuma nube to download project</translation>
     </message>
     <message>
         <source>Pushing changes, %1%…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QFieldCloud is applying the latest pushed changes. This might take some time, please hold tight…</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube is applying the latest pushed changes. This might take some time, please hold tight…</translation>
     </message>
     <message>
         <source>Cloudify project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Uploading the current project to QFieldCloud.</source>
-        <translation type="unfinished"></translation>
+        <translation>Uploading the current project to aosenuma nube.</translation>
     </message>
     <message>
         <source>The current project is not stored on QFieldCloud. Storing projects on QFieldCloud offers seamless synchronization, offline editing, and team management.</source>
-        <translation type="unfinished"></translation>
+        <translation>The current project is not stored on aosenuma nube. Storing projects on aosenuma nube offers seamless synchronization, offline editing, and team management.</translation>
     </message>
     <message>
         <source>Learn more about QFieldCloud</source>
-        <translation type="unfinished">Learn more about QFieldCloud</translation>
+        <translation type="unfinished">Learn more about aosenuma nube</translation>
     </message>
     <message>
         <source>Cloudifying %1%</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cloudifying</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The locally stored cloud project has been corrupted</source>
@@ -4589,54 +4589,54 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Upload local changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Sends your edits and attachments to the cloud without downloading project updates. Fast and low on data.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No changes uploaded yet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Last uploaded just now</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Last uploaded %1 minutes ago</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Last uploaded today at %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Last uploaded on %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message numerus="yes">
         <source>Auto-upload every %n minute(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message>
         <source>The current project does not allow for auto-upload to be turned off</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Synchronize project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Uploads your edits, then downloads the latest project from QFieldCloud so everything is up to date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Uploads your edits, then downloads the latest project from aosenuma nube so everything is up to date.</translation>
     </message>
     <message>
         <source>Last synchronized just now</source>
@@ -4648,7 +4648,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Last synchronized today at %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Last synchronized on %1</source>
@@ -4660,30 +4660,30 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Upload history</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Danger zone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Uploading %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message numerus="yes">
         <source>%n file(s) remaining</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message>
         <source>Discard local changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Should local changes be discarded?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Reset cloud project</source>
@@ -4699,63 +4699,63 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>This project has an updated project file on the cloud, you are advised to synchronize.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>This project has updated data on the cloud, you should synchronize.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project %1 cannot be packaged as your available storage is full.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upgrade storage</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Project %1 cannot be packaged as the project owner&apos;s available storage is full.</source>
-        <translation type="unfinished"></translation>
+        <source>Project %1 cannot be packaged as the project owner's available storage is full.</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Local changes discarded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to discard changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No changes to discard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Used %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Local changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message numerus="yes">
         <source>%n addition(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>%n edit(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>%n deletion(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
 </context>
@@ -4769,15 +4769,15 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>File system error. Failed to write attachment to temporary location `%1`.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>File system error. Failed to open attachment for writing on temporary `%1`.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Network error. Failed to download attachment `%1`.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Packaging job finished unsuccessfully for `%1`. %2</source>
@@ -4805,11 +4805,11 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>File system error. Failed to write to partial file `%1`.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>File system error. Failed to open partial file `%1`.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Network error. Failed to download file `%1`.</source>
@@ -4829,7 +4829,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source> (see more in the QField error log)…</source>
-        <translation type="unfinished"> (see more in the QField error log)…</translation>
+        <translation type="unfinished"> (see more in the aosenuma campo error log)…</translation>
     </message>
     <message>
         <source>Job creation finished, but the server response is missing required fields: id(string)</source>
@@ -4857,42 +4857,42 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Network error. Failed to upload file `%1`.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>One or more files could not be uploaded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfCloudProjectDetails</name>
     <message>
         <source>Using %1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Storage size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Owner</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Creation date</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Latest update date</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>This QR code can be scanned for users with the appropriate access to download and open this project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Synchronizing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Synchronize</source>
@@ -4900,19 +4900,19 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Upload local changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QFieldCloud is packaging project, hold tight</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube is packaging project, hold tight</translation>
     </message>
     <message>
         <source>Downloading project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Download project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Downloading project %1</source>
@@ -4920,58 +4920,58 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Open project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Clone project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Creating project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Create project from template</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfCloudProjectFilter</name>
     <message>
         <source>Predefined Filters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Criteria</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Title or description contains</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Owner is</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Include public projects</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>My own</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Owned by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Include public templates</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4982,22 +4982,22 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project creation requires a name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cloud project could not be created.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfCloudScreen</name>
     <message>
         <source>QFieldCloud Projects</source>
-        <translation type="obsolete">QFieldCloud Projects</translation>
+        <translation type="obsolete">aosenuma nube Projects</translation>
     </message>
     <message>
         <source>Disconnected from the cloud.</source>
@@ -5017,23 +5017,23 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Search for projects</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QFieldCloud is packaging the latest data just for you; this might take some time, please hold tight</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube is packaging the latest data just for you; this might take some time, please hold tight</translation>
     </message>
     <message>
         <source>Downloading, %1% of %2 fetched</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Downloading, %1% fetched</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Reaching out to QFieldCloud to download project</source>
-        <translation type="unfinished"></translation>
+        <translation>Reaching out to aosenuma nube to download project</translation>
     </message>
     <message>
         <source>Uploading…</source>
@@ -5049,27 +5049,27 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Refreshing projects list...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Searching for projects...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No cloud projects found.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Try to %1include public projects%2 and see what the community has to offer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Try to %1include public projects%2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>To get started, %1read the documentation%2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Refresh projects list</source>
@@ -5085,15 +5085,15 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Settings page</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Show invalid projects</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project Actions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Open Project</source>
@@ -5105,11 +5105,11 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Upload local changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Clone Project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Remove Stored Project</source>
@@ -5117,27 +5117,27 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>View Project Details</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>View Project Folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Are you sure you want to remove `%1`?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QFieldCloud project details fetching failed</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube project details fetching failed</translation>
     </message>
     <message>
         <source>Project cloning failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project creation failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Refreshing projects list</source>
@@ -5145,98 +5145,98 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Templates</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project Creation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Enter your project name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Allowed characters: 0-9A-Za-z_-</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QFieldCloud</source>
-        <translation type="unfinished">QFieldCloud</translation>
+        <translation type="unfinished">aosenuma nube</translation>
     </message>
     <message>
         <source>Search for templates</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Refreshing templates list...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Searching for templates...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No templates found.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Try to %1include public templates%2 and see what the community has to offer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Try to %1include public templates%2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Refresh templates list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Creating project…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Preparing project…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project created but downloading failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The newly-created project could not be prepared.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Downloading project…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Enter your project description</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfCloudStatus</name>
     <message>
         <source>QFieldCloud server is not reachable</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube server is not reachable</translation>
     </message>
     <message>
         <source>The server at %1 could not be reached. Please check your internet connection.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QFieldCloud is under maintenance</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube is under maintenance</translation>
     </message>
     <message>
         <source>QFieldCloud service is degraded</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube service is degraded</translation>
     </message>
     <message>
         <source>There is an ongoing incident</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -5250,12 +5250,12 @@ While you can still view and use the project, it is strongly recommended to rese
         <translation type="unfinished">A network error has occured, please try again.</translation>
     </message>
     <message>
-        <source>The project owner&apos;s available storage is full.</source>
-        <translation type="unfinished"></translation>
+        <source>The project owner's available storage is full.</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
-        <translation type="unfinished"></translation>
+        <source>The project owner's subscription plan is insufficient.</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Expected the json document to be an array of delta status</source>
@@ -5266,64 +5266,64 @@ While you can still view and use the project, it is strongly recommended to rese
         <translation type="unfinished">Expected all array elements to be an object, but the element at #%1 is not</translation>
     </message>
     <message>
-        <source>Expected all array elements to be an object containing a key &quot;%1&quot;, but the element at #%2 is not</source>
-        <translation type="unfinished">Expected all array elements to be an object containing a key &quot;%1&quot;, but the element at #%2 is not</translation>
+        <source>Expected all array elements to be an object containing a key "%1", but the element at #%2 is not</source>
+        <translation type="unfinished">Expected all array elements to be an object containing a key "%1", but the element at #%2 is not</translation>
     </message>
     <message>
-        <source>Unrecognized status &quot;%1&quot; for $%2</source>
-        <translation type="unfinished">Unrecognized status &quot;%1&quot; for $%2</translation>
+        <source>Unrecognized status "%1" for $%2</source>
+        <translation type="unfinished">Unrecognized status "%1" for $%2</translation>
     </message>
     <message numerus="yes">
         <source>%n feature(s) created</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>%n feature(s) edited</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>%n feature(s) deleted</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message>
         <source>%1 in layer %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The project folder could not be found.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The project folder contains more than one project file, move the project into a folder of its own and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The project folder does not contain a valid project file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The project folder does not contain a project file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfCodeReader</name>
     <message>
         <source>No readable code found in the selected image</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NFC text tag detected</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Code Reader</source>
@@ -5331,45 +5331,45 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Center your device on a code</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfCogoParameterAngle</name>
     <message>
         <source>deg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfCogoParameterPoint</name>
     <message>
         <source>latitude</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>longitude</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>elevation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>easting [X]</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>northing [Y]</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>elevation [Z]</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Point Feature Picker</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -5380,7 +5380,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Project Information</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map Theme</source>
@@ -5388,23 +5388,23 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Legend</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Collapse All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Return home</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The project is read-only.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -5415,30 +5415,30 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfDigitizingLogger</name>
     <message>
-        <source>Default value expression for the digitizing logger&apos;s %2 field has a parser error: %3</source>
-        <translation type="unfinished">Default value expression for the digitizing logger&apos;s %2 field has a parser error: %3</translation>
+        <source>Default value expression for the digitizing logger's %2 field has a parser error: %3</source>
+        <translation type="unfinished">Default value expression for the digitizing logger's %2 field has a parser error: %3</translation>
     </message>
     <message>
-        <source>Default value expression for the digitizing logger&apos;s %2 field has an evaluation error: %3</source>
-        <translation type="unfinished">Default value expression for the digitizing logger&apos;s %2 field has an evaluation error: %3</translation>
+        <source>Default value expression for the digitizing logger's %2 field has an evaluation error: %3</source>
+        <translation type="unfinished">Default value expression for the digitizing logger's %2 field has an evaluation error: %3</translation>
     </message>
     <message>
         <source>Digitizing logs layer feature addition failed</source>
@@ -5468,15 +5468,15 @@ While you can still view and use the project, it is strongly recommended to rese
         <translation type="unfinished">Should the digitized geometry be discarded?</translation>
     </message>
     <message>
-        <source>Position accuracy doesn&apos;t meet the minimum requirement, vertex not added</source>
-        <translation type="unfinished">Position accuracy doesn&apos;t meet the minimum requirement, vertex not added</translation>
+        <source>Position accuracy doesn't meet the minimum requirement, vertex not added</source>
+        <translation type="unfinished">Position accuracy doesn't meet the minimum requirement, vertex not added</translation>
     </message>
 </context>
 <context>
     <name>QfDrawingTemplateModel</name>
     <message>
         <source>Blank</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -5490,7 +5490,7 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfEditorWidgetBinary</name>
     <message>
         <source>(Blob)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -5505,7 +5505,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Empty</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NULL</source>
@@ -5526,16 +5526,16 @@ While you can still view and use the project, it is strongly recommended to rese
 <context>
     <name>QfEditorWidgetExternalResource</name>
     <message>
-        <source>The external storage&apos;s authentication configuration ID is missing, please insure it is imported into %1</source>
-        <translation type="unfinished"></translation>
+        <source>The external storage's authentication configuration ID is missing, please insure it is imported into %1</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Learn more</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Empty</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NULL</source>
@@ -5551,38 +5551,38 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>QFieldCloud on-demand attachment error: </source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube on-demand attachment error: </translation>
     </message>
     <message>
         <source>Take a photo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Take a video</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Record an audio clip</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Attach a gallery item</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Attach a file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Draw a sketch</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfEditorWidgetRange</name>
     <message>
         <source>Empty</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NULL</source>
@@ -5593,7 +5593,7 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfEditorWidgetTextEdit</name>
     <message>
         <source>Empty</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NULL</source>
@@ -5616,19 +5616,19 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfEgenioussReceiver</name>
     <message>
         <source>Received data is too short to process</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Invalid start byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Received data is too short to contain the payload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to parse JSON</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Could not find the remote host</source>
@@ -5644,35 +5644,35 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>TCP receiver error (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Is the app running? HTTP request failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Egeniouss service is not ready.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Last fix</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Heading</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Roll</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Pitch</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Heading sigma</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -5690,15 +5690,15 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfExpressionCalculatorLocatorFilter</name>
     <message>
         <source>Copy “%1” to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Calculator</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Returns the value of an expression typed in the search bar.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -5712,27 +5712,27 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfFeatureForm</name>
     <message>
         <source>Previous page</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Next page</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Hard constraints not satisfied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The last entered value for this field will be remembered and reused when creating new features</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The last entered value for this field will not be reused when creating new features</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Value applied</source>
@@ -5748,11 +5748,11 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Soft constraints were not satisified</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Feature addition disabled</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Unable to save changes</source>
@@ -5772,15 +5772,15 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Feature Form Menu</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Remember All Reusable Values</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Forget All Reusable Values</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cancel editing</source>
@@ -5796,117 +5796,117 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>You are about to cancel the feature setup, proceed?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfFeatureHistory</name>
     <message>
-        <source>Failed to undo created features in layer &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to undo created features in layer "%1"</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Failed to undo deleted features in layer &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to undo deleted features in layer "%1"</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Failed to undo update features in layer &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to undo update features in layer "%1"</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Failed to commit undo feature modification in layer &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to commit undo feature modification in layer "%1"</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Failed to rollback undo feature modifications in layer &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to rollback undo feature modifications in layer "%1"</source>
+        <translation type="unfinished" />
     </message>
     <message numerus="yes">
         <source>Undo creation of %n feature(s) on layer %1.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Undo creation of %n feature(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Undo deletion of %n feature(s) on layer %1.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Undo deletion of %n feature(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Undo modifications on %n feature(s) on layer %1.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Undo modifications on %n feature(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Redo creation of %n feature(s) on layer %1</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Redo creation of %n feature(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Redo deletion of %n feature(s) on layer %1</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Redo deletion of %n feature(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Redo modifications on %n feature(s) on layer %1</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message numerus="yes">
         <source>Redo modifications on %n feature(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
 </context>
@@ -5918,7 +5918,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Processing Algorithms</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Changes saved</source>
@@ -5963,15 +5963,15 @@ While you can still view and use the project, it is strongly recommended to rese
     <message numerus="yes">
         <source>Should the %n feature(s) selected really be merge?
 
-The features geometries will be combined into feature &apos;%1&apos;, which will keep its attributes.</source>
+The features geometries will be combined into feature '%1', which will keep its attributes.</source>
         <comment>0</comment>
         <translation type="unfinished">
             <numerusform>Should the %n feature(s) selected really be merge?
 
-The features geometries will be combined into feature &apos;%1&apos;, which will keep its attributes.</numerusform>
+The features geometries will be combined into feature '%1', which will keep its attributes.</numerusform>
             <numerusform>Should the %n feature(s) selected really be merge?
 
-The features geometries will be combined into feature &apos;%1&apos;, which will keep its attributes.</numerusform>
+The features geometries will be combined into feature '%1', which will keep its attributes.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -5990,19 +5990,19 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Transfer Feature Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Select a feature below from which attributes will be transfered onto the currently opened feature.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Feature attributes transferred</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No feature attributes were transferred</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Delete feature(s)</source>
@@ -6034,8 +6034,8 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
 <context>
     <name>QfFeatureModel</name>
     <message>
-        <source>Value &quot;%1&quot; %4 could not be converted to a compatible value for field %2(%3).</source>
-        <translation type="unfinished">Value &quot;%1&quot; %4 could not be converted to a compatible value for field %2(%3).</translation>
+        <source>Value "%1" %4 could not be converted to a compatible value for field %2(%3).</source>
+        <translation type="unfinished">Value "%1" %4 could not be converted to a compatible value for field %2(%3).</translation>
     </message>
     <message>
         <source>Default value expression for %1:%2 has parser error: %3</source>
@@ -6054,22 +6054,22 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="unfinished">Feature %1 could not be fetched after commit</translation>
     </message>
     <message>
-        <source>Cannot start editing on layer &quot;%1&quot; to create feature %2</source>
-        <translation type="unfinished">Cannot start editing on layer &quot;%1&quot; to create feature %2</translation>
+        <source>Cannot start editing on layer "%1" to create feature %2</source>
+        <translation type="unfinished">Cannot start editing on layer "%1" to create feature %2</translation>
     </message>
     <message>
-        <source>Layer &quot;%1&quot; has been commited but the newly created feature %2 could not be fetched</source>
-        <translation type="unfinished">Layer &quot;%1&quot; has been commited but the newly created feature %2 could not be fetched</translation>
+        <source>Layer "%1" has been commited but the newly created feature %2 could not be fetched</source>
+        <translation type="unfinished">Layer "%1" has been commited but the newly created feature %2 could not be fetched</translation>
     </message>
     <message>
-        <source>Layer &quot;%1&quot; cannot be commited with the newly created feature %2. Reason:
+        <source>Layer "%1" cannot be commited with the newly created feature %2. Reason:
 %3</source>
-        <translation type="unfinished">Layer &quot;%1&quot; cannot be commited with the newly created feature %2. Reason:
+        <translation type="unfinished">Layer "%1" cannot be commited with the newly created feature %2. Reason:
 %3</translation>
     </message>
     <message>
-        <source>Feature %2 could not be added in layer &quot;%1&quot;</source>
-        <translation type="unfinished">Feature %2 could not be added in layer &quot;%1&quot;</translation>
+        <source>Feature %2 could not be added in layer "%1"</source>
+        <translation type="unfinished">Feature %2 could not be added in layer "%1"</translation>
     </message>
     <message>
         <source>Could not save changes. Rolling back.</source>
@@ -6100,18 +6100,18 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Returns a list of features accross all searchable layers with matching display name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfFileDeviceChooser</name>
     <message>
         <source>File path</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Interval (in milliseconds)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -6125,11 +6125,11 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfGeometryEditorErase</name>
     <message>
         <source>The geometry could not be modified into multiple parts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The geometry could not be modified</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -6147,8 +6147,8 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="unfinished">The ring crosses existing rings (it is not disjoint)</translation>
     </message>
     <message>
-        <source>The ring doesn&apos;t have any existing ring to fit into</source>
-        <translation type="unfinished">The ring doesn&apos;t have any existing ring to fit into</translation>
+        <source>The ring doesn't have any existing ring to fit into</source>
+        <translation type="unfinished">The ring doesn't have any existing ring to fit into</translation>
     </message>
     <message>
         <source>Unknown error when creating the ring</source>
@@ -6200,7 +6200,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Erase Tool</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Fill Ring Tool</source>
@@ -6227,40 +6227,40 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Returns a point from a pair of X and Y coordinates - or WGS84 latitude and longitude - typed in the search bar.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfGuide</name>
     <message>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfHelpLocatorFilter</name>
     <message>
         <source>QField Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma campo Documentation</translation>
     </message>
     <message>
         <source>Returns QField documentation pages matching terms.</source>
-        <translation type="unfinished"></translation>
+        <translation>Returns aosenuma campo documentation pages matching terms.</translation>
     </message>
 </context>
 <context>
     <name>QfInformationDrawer</name>
     <message>
         <source>Navigation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Positioning</source>
@@ -6268,29 +6268,29 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>NTRIP</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Sensors</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Elevation profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfInformationPopup</name>
     <message>
         <source>Author</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfLayerLoginDialog</name>
     <message>
         <source>Credentials Details</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Username</source>
@@ -6302,18 +6302,18 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Submit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfLayerObserver</name>
     <message>
-        <source>Failed to find a local primary key column in layer &quot;%1&quot;</source>
-        <translation type="unfinished">Failed to find a local primary key column in layer &quot;%1&quot;</translation>
+        <source>Failed to find a local primary key column in layer "%1"</source>
+        <translation type="unfinished">Failed to find a local primary key column in layer "%1"</translation>
     </message>
     <message>
-        <source>Failed to find a source primary key column in layer &quot;%1&quot;</source>
-        <translation type="unfinished">Failed to find a source primary key column in layer &quot;%1&quot;</translation>
+        <source>Failed to find a source primary key column in layer "%1"</source>
+        <translation type="unfinished">Failed to find a source primary key column in layer "%1"</translation>
     </message>
 </context>
 <context>
@@ -6376,31 +6376,31 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Tracking on layer %1 stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Read-only layer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>feature addition</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>attribute editing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>geometry editing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>feature deletion</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Disabled layer permissions: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Show Features Menu</source>
@@ -6422,15 +6422,15 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="unfinished">Cannot start editing</translation>
     </message>
     <message>
-        <source>Cannot commit deletion of feature %2 in layer &quot;%1&quot;. Reason:
+        <source>Cannot commit deletion of feature %2 in layer "%1". Reason:
 %3</source>
-        <translation type="unfinished">Cannot commit deletion of feature %2 in layer &quot;%1&quot;. Reason:
+        <translation type="unfinished">Cannot commit deletion of feature %2 in layer "%1". Reason:
 %3</translation>
     </message>
     <message>
-        <source>Cannot commit deletion in layer &quot;%1&quot;. Reason:
+        <source>Cannot commit deletion in layer "%1". Reason:
 %3</source>
-        <translation type="unfinished">Cannot commit deletion in layer &quot;%1&quot;. Reason:
+        <translation type="unfinished">Cannot commit deletion in layer "%1". Reason:
 %3</translation>
     </message>
     <message>
@@ -6446,61 +6446,61 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="unfinished">Cannot copy invalid feature</translation>
     </message>
     <message>
-        <source>Cannot add new feature in layer &quot;%1&quot;. Reason:
+        <source>Cannot add new feature in layer "%1". Reason:
 %2</source>
-        <translation type="unfinished">Cannot add new feature in layer &quot;%1&quot;. Reason:
+        <translation type="unfinished">Cannot add new feature in layer "%1". Reason:
 %2</translation>
     </message>
     <message>
-        <source>Cannot add feature in layer &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Cannot add feature in layer "%1"</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Cannot commit new feature in layer &quot;%1&quot;. Reason:
+        <source>Cannot commit new feature in layer "%1". Reason:
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfLegend</name>
     <message>
         <source>Tracking active on this layer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Tracking on layer %1 stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>This layer is invalid. This might be due to a network issue, a missing file or a misconfiguration of the project.</source>
         <translation type="unfinished">This layer is invalid. This might be due to a network issue, a missing file or a misconfiguration of the project.</translation>
     </message>
     <message>
-        <source>This layer is configured as &quot;Read-Only&quot; which disables adding, deleting and editing features.</source>
-        <translation type="unfinished">This layer is configured as &quot;Read-Only&quot; which disables adding, deleting and editing features.</translation>
+        <source>This layer is configured as "Read-Only" which disables adding, deleting and editing features.</source>
+        <translation type="unfinished">This layer is configured as "Read-Only" which disables adding, deleting and editing features.</translation>
     </message>
     <message>
         <source>The permissions configuration of this layer disables feature addition.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfLocalFilesModel</name>
     <message>
         <source>Home</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QField files directory</source>
-        <translation type="unfinished">QField files directory</translation>
+        <translation type="unfinished">aosenuma campo files directory</translation>
     </message>
     <message>
         <source>Created projects</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Imported projects</source>
@@ -6526,26 +6526,26 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfLocatorItem</name>
     <message>
         <source>To search features within the active layer, select a vector layer through the legend.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Activate a vector layer in the legend first to use this functionality</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfLocatorSettings</name>
     <message>
         <source>Search Bar Settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When disabled, this locator filter can still be used by typing the prefix %1 in the search bar.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Enable %1 locator by default</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -6560,7 +6560,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Log runtime profiler</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Clear message log</source>
@@ -6576,34 +6576,34 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>This will send a log of your current session to the development team. You only need to do this when you are asked for it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Type optional details</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Include cloud user details</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Your application log is being sent…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfMeterBar</name>
     <message>
         <source>Storage</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Tap to upgrade storage</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Tap to manage storage</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -6657,7 +6657,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Process Selected Feature(s)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Feature Menu</source>
@@ -6665,23 +6665,23 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Feature cut into clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Feature copied to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Feature attributes updated from clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No feature attributes were updated from clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Feature set as navigation destination</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Zoom to Feature</source>
@@ -6693,7 +6693,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Process Feature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Move Feature</source>
@@ -6705,11 +6705,11 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Rotate Feature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Update Attributes from Feature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Delete Feature</source>
@@ -6767,19 +6767,19 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfNtripSourceTableFetcher</name>
     <message>
         <source>Unexpected response from NTRIP caster</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Disconnected before receiving source table</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No mountpoints found in NTRIP source table</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NTRIP source table fetch error: </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -6823,27 +6823,27 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfPlatformUtilities</name>
     <message>
         <source>Select ZIP Archive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>ZIP Archives (*.zip)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Select Destination Folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Removal Confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The dataset will be deleted, proceed with removal?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The project folder will be deleted, proceed with removal?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to save file resource</source>
@@ -6890,113 +6890,113 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="unfinished">Raster Datasets</translation>
     </message>
     <message>
-        <source>Could not move the sidecar file &apos;%1&apos; alongside &apos;%2&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Could not move the sidecar file '%1' alongside '%2'</source>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfPluginItem</name>
     <message>
         <source>Authored by %1%2%3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Uninstall version %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Uninstall plugin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfPluginManager</name>
     <message>
         <source>The requested plugin URL is present in the available plugins list, please install via its download button</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The downloaded zip file could not be decompressed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The downloaded zip file does not contain the required main.qml plugin file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Can&apos;t save the downloaded file</source>
-        <translation type="unfinished"></translation>
+        <source>Can't save the downloaded file</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Download file is not an zipped plugin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Network error</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfPluginManagerSettings</name>
     <message>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Local Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Available Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Search for plugin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Fetching available plugins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No plugins have been installed yet, switch to the %1available plugins%3 tab to try some right away.&lt;br&gt;&lt;br&gt;For more information, %2read the documentation%3.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Install plugin from URL</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The currently opened project has loaded a project plugin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Deny permission</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Plugins management menu</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Clear remembered permissions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>The author details shown above are self-reported by the plugin and not independently verified. Please make sure you trust the plugin&apos;s origin.</source>
-        <translation type="unfinished"></translation>
+        <source>The author details shown above are self-reported by the plugin and not independently verified. Please make sure you trust the plugin's origin.</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Type a URL below to download and install a plugin:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Are you sure you want to uninstall `%1`?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Installing %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7010,11 +7010,11 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfPositioningDeviceSettings</name>
     <message>
         <source>Egeniouss</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Bluetooth BT + BLE (NMEA)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Serial port (NMEA)</source>
@@ -7022,7 +7022,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Logs file (NMEA)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Positioning Device Settings</source>
@@ -7030,7 +7030,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Connection type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Name</source>
@@ -7038,11 +7038,11 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source> (leave empty to auto-fill)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Connection details</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>TCP (NMEA)</source>
@@ -7093,19 +7093,19 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>grid</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>ortho.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>ant.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>%1/s</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7119,31 +7119,31 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfPositioningNtripSettings</name>
     <message>
         <source>NTRIP Settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Host</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NTRIP Revision 1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NTRIP Revision 2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NTRIP SSL/TLS</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Username</source>
@@ -7155,23 +7155,23 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Mount point</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Identifier:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Data format:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Distance:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Forward position to NTRIP caster</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7186,27 +7186,27 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Audio proximity feedback</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Rotate view</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Rotation source</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Compass</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Movement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Precision</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7220,23 +7220,23 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfProcessingAlgorithmForm</name>
     <message>
         <source>General Parameters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Advanced Parameters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>There are no general parameters attached to this algorithm.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Algorithm description</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7247,62 +7247,62 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>All Algorithms</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfProcessingParameterArea</name>
     <message>
         <source>square degrees</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>&lt;unknown&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sqr. meters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sqr. kilometers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sqr. feet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sqr. yards</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sqr. miles</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>hectares</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>acres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sqr. nautical miles</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sqr. centimeters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sqr. millimeters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sqr. inches</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7320,213 +7320,213 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfProcessingParameterDistance</name>
     <message>
         <source>degrees</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>&lt;unknown&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>meters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>kilometers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>feet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>yards</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>miles</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>nautical miles</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>centimeters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>millimeters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>inches</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfProjectCreationScreen</name>
     <message>
         <source>Create a new project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>This page will guide you through the creation of a simple project through simple configuration toggles. For more advanced needs, we advise you to create projects in QGIS using QFieldSync.</source>
-        <translation type="unfinished"></translation>
+        <translation>This page will guide you through the creation of a simple project through simple configuration toggles. For more advanced needs, we advise you to create projects in QGIS using aosenuma campoSync.</translation>
     </message>
     <message>
         <source>New project name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Select your basemap</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Choose a basemap for your project. Pick from the available options or provide your own custom URL.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Colorful</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Darkgray</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Lightgray</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Blank</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Custom basemap URL</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Take notes?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Quickly capture notes with date, time, and comments. Optionally, attach multimedia items such as images and videos to enrich your notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Take image and video attachments</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Allow notes on lines and polygons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Track your position?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Record your location every second, along with date and time, to keep a precise track of your movements.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Begin tracking automatically</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Backup &amp; collaborate?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QFieldCloud allows to synchronize and merge the data collected by your team in %1. From small individual projects to large data collection campaigns. </source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube allows to synchronize and merge the data collected by your team in %1. From small individual projects to large data collection campaigns. </translation>
     </message>
     <message>
         <source>Learn more about QFieldCloud here</source>
-        <translation type="unfinished"></translation>
+        <translation>Learn more about aosenuma nube here</translation>
     </message>
     <message>
         <source>Automatically upload changes on a regular interval</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Create Project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>My Project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfProjectUtils</name>
     <message>
         <source>Created Project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Point</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Line</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Polygon</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Note attachments</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Media</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Time</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Marker color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Title</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Tracks</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Track color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Basemap</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Attachments</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7544,7 +7544,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfRelationCombobox</name>
     <message>
         <source>Empty</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>NULL</source>
@@ -7560,8 +7560,8 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <message numerus="yes">
         <source>%n feature(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message>
@@ -7570,7 +7570,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Unlink Feature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Delete Feature</source>
@@ -7590,15 +7590,15 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Child Menu</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Open Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Copy Feature Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Print Atlas Feature to PDF</source>
@@ -7622,11 +7622,11 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Cannot add child feature: insure the parent feature meets all constraints and can be saved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cannot add child feature: attribute value linking parent and children is not set</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7640,7 +7640,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfSearchBar</name>
     <message>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7703,8 +7703,8 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="obsolete">Show bookmarks</translation>
     </message>
     <message>
-        <source>When switched on, user&apos;s saved and currently opened project bookmarks will be displayed on the map.</source>
-        <translation type="obsolete">When switched on, user&apos;s saved and currently opened project bookmarks will be displayed on the map.</translation>
+        <source>When switched on, user's saved and currently opened project bookmarks will be displayed on the map.</source>
+        <translation type="obsolete">When switched on, user's saved and currently opened project bookmarks will be displayed on the map.</translation>
     </message>
     <message>
         <source>Show digitizing information</source>
@@ -7887,18 +7887,18 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfSketcher</name>
     <message>
         <source>Select drawing template</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfTcpDeviceChooser</name>
     <message>
         <source>IP address</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7917,7 +7917,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>TCP receiver error (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -7957,75 +7957,75 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfTrackerSettings</name>
     <message>
         <source>Tracking</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Requirement Settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Time requirement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Minimum time</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>sec</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When enabled, vertex additions will occur when the time between the last and new vertex meets a configured mimimum value.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Distance requirement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Minimum distance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When enabled, vertex additions will occur when the distance between the last and new vertex meets a configured mimimum value.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Sensor data requirement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When enabled, vertex additions will occur when sensors have captured new data.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Wait for all active requirements</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When enabled, vertices will only be recorded when all active requirements are met. When disabled, individual requirement met will trigger vertex additions.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>General Settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Erroneous distance safeguard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Maximum tolerated distance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>When enabled, vertex addition will not occur when the distance between the last and new vertex is greater than a configured maximum value.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Measure (M) value attached to vertices:</source>
@@ -8037,7 +8037,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Timestamp (seconds since epoch)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Ground speed</source>
@@ -8068,8 +8068,8 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <translation type="unfinished">VDOP</translation>
     </message>
     <message>
-        <source>To active the measurement functionality, make sure the vector layer&apos;s geometry type used for the tracking session has an M dimension.</source>
-        <translation type="unfinished">To active the measurement functionality, make sure the vector layer&apos;s geometry type used for the tracking session has an M dimension.</translation>
+        <source>To active the measurement functionality, make sure the vector layer's geometry type used for the tracking session has an M dimension.</source>
+        <translation type="unfinished">To active the measurement functionality, make sure the vector layer's geometry type used for the tracking session has an M dimension.</translation>
     </message>
     <message>
         <source>Start tracking</source>
@@ -8077,22 +8077,22 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Resume tracking</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Track on layer %1 resumed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfUdpDeviceChooser</name>
     <message>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -8118,11 +8118,11 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfVariableEditor</name>
     <message>
         <source>Global variables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project variables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Enter value</source>
@@ -8137,74 +8137,74 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfWebdavConnection</name>
     <message>
         <source>Failed to download file %1 due to network error (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to upload file %1 due to network error (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upload finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No local paths provided.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>WebDAV is busy.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Not a WebDAV imported project.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>WebDAV config is missing required fields.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No stored password available.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Selected items belong to different WebDAV projects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Nothing to upload.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No local changes detected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upload cancelled.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upload skipped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upload is locked by another process.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to read WebDAV config file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Invalid WebDAV config JSON.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QfWelcomeScreen</name>
     <message>
-        <source>We&apos;re sorry to hear that. Click on the button below to comment or seek support.</source>
-        <translation type="unfinished">We&apos;re sorry to hear that. Click on the button below to comment or seek support.</translation>
+        <source>We're sorry to hear that. Click on the button below to comment or seek support.</source>
+        <translation type="unfinished">We're sorry to hear that. Click on the button below to comment or seek support.</translation>
     </message>
     <message>
         <source>Reach out</source>
@@ -8212,11 +8212,11 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Hey there, how do you like your experience with %1 so far?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>That&apos;s great! We&apos;d love for you to click on the button below and leave a review.</source>
-        <translation type="unfinished"></translation>
+        <source>That's great! We'd love for you to click on the button below and leave a review.</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Rate us</source>
@@ -8228,7 +8228,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>To improve stability for everyone, %1 collects and sends anonymized metrics.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>I agree</source>
@@ -8241,21 +8241,22 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <message>
         <source>QFieldCloud
 projects</source>
-        <translation type="unfinished"></translation>
+        <translation>aosenuma nube
+projects</translation>
     </message>
     <message>
         <source>Local projects and
  datasets</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Create new
 project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Recently Opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Last session</source>
@@ -8263,66 +8264,66 @@ project</source>
     </message>
     <message>
         <source>Default project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Base map</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Recent Project Actions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Individual datasets base map</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Remove from recently opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Load default project on launch</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Load last opened project on launch</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Return to map</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>First time using this application? Try the sample projects listed below.</source>
-        <translation type="unfinished"></translation>
+        <translation>Open “aosenuma nube” to download your project.</translation>
     </message>
     <message>
         <source>Local changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Pending changes are present, do you want to upload them now or keep them pending and close the cloud project and app?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Don&apos;t show this again</source>
-        <translation type="unfinished"></translation>
+        <source>Don't show this again</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upload now</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
     <name>QgisMobileapp</name>
     <message>
-        <source>Project file &quot;%1&quot; does not exist</source>
-        <translation type="vanished">Project file &quot;%1&quot; does not exist</translation>
+        <source>Project file "%1" does not exist</source>
+        <translation type="vanished">Project file "%1" does not exist</translation>
     </message>
     <message>
         <source>No project file currently opened</source>
@@ -8338,35 +8339,35 @@ project</source>
     </message>
     <message>
         <source>Project Plugin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Could not load font: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Can&apos;t load project, file &quot;%1&quot; does not exist</source>
-        <translation type="unfinished"></translation>
+        <source>Can't load project, file "%1" does not exist</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Can&apos;t read project, file &quot;%1&quot; does not exist</source>
-        <translation type="unfinished"></translation>
+        <source>Can't read project, file "%1" does not exist</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map printed on %1 using QField</source>
-        <translation type="unfinished"></translation>
+        <translation>Map printed on %1 using aosenuma campo</translation>
     </message>
     <message>
         <source>Could not load resource font: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Borderless mode activated, use the top left and botom right corner to move and resize the window</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Finish or dimiss the digitizing feature before toggling to browse mode</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>You are now in browse mode</source>
@@ -8390,7 +8391,7 @@ project</source>
     </message>
     <message>
         <source>Replaying collected positions, hold on</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Activating positioning service</source>
@@ -8398,20 +8399,20 @@ project</source>
     </message>
     <message>
         <source>Failed to load 3D view</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Loading terrain...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Long press on your location marker to show actions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Tap on your location marker
 to show actions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Coordinate cursor unlocked</source>
@@ -8419,23 +8420,23 @@ to show actions</source>
     </message>
     <message>
         <source>Coordinate cursor locked to location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map canvas unlocked</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map canvas locked to location and compass orientation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map canvas locked to location and movement direction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map canvas locked to location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>My location</source>
@@ -8447,7 +8448,7 @@ to show actions</source>
     </message>
     <message>
         <source>meters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>N/A</source>
@@ -8460,48 +8461,48 @@ to show actions</source>
     <message numerus="yes">
         <source>Tracking active on %n layer(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message>
         <source>Stop all</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message numerus="yes">
         <source>Tracking on %n layer(s) stopped</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform />
+            <numerusform />
         </translation>
     </message>
     <message>
         <source>No compatible layers available to launch tracking</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Learn more</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Long press on the destination marker to show actions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Position has trespassed into ‘%1’</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Position outside areas after leaving ‘%1’</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Position entered into ‘%1’</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Position left from ‘%1’</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Lon</source>
@@ -8537,7 +8538,7 @@ to show actions</source>
     </message>
     <message>
         <source>Close 3D view</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Stop editing</source>
@@ -8549,19 +8550,19 @@ to show actions</source>
     </message>
     <message>
         <source>COGO digitizing turned on</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>COGO digitizing turned off</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Snapping turned on</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Snapping turned off</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Topological editing turned on</source>
@@ -8581,43 +8582,43 @@ to show actions</source>
     </message>
     <message>
         <source>Snap to %1° angle turned on</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Snap to common angle turned off</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Relative angle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Snapping to every</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>%1°</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Snapping tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Narrow</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Large</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Snapping tolerance set to %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Waiting for location</source>
@@ -8625,35 +8626,35 @@ to show actions</source>
     </message>
     <message>
         <source>Map canvas follows location and compass orientation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map canvas follows location and movement direction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map canvas follows location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to create feature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to create feature due to feature addition permission disabled</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to save feature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Enable positioning service to get points at your location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Positioning service has not yet received a valid location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Printing...</source>
@@ -8665,27 +8666,27 @@ to show actions</source>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Sensors</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>No sensor available</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Plugin Manager</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Settings</source>
@@ -8701,23 +8702,23 @@ to show actions</source>
     </message>
     <message>
         <source>About %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Select sensor below</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Sensor error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Disconnecting sensor &apos;%1&apos;...</source>
-        <translation type="unfinished"></translation>
+        <source>Disconnecting sensor '%1'...</source>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Connecting sensor &apos;%1&apos;...</source>
-        <translation type="unfinished"></translation>
+        <source>Connecting sensor '%1'...</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Print</source>
@@ -8725,7 +8726,7 @@ to show actions</source>
     </message>
     <message>
         <source>Select layout below</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map Canvas Options</source>
@@ -8749,27 +8750,27 @@ to show actions</source>
     </message>
     <message>
         <source>Enable Map Rotation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Feature:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Open Feature Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cut Feature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Copy Feature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Duplicate Feature</source>
@@ -8781,19 +8782,19 @@ to show actions</source>
     </message>
     <message>
         <source>Feature duplication not available</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Paste Into Layer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Feature pasted successfully</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Failed to paste feature into layer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Navigation Options</source>
@@ -8817,7 +8818,7 @@ to show actions</source>
     </message>
     <message>
         <source>Enable NTRIP Corrections</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Positioning Settings</source>
@@ -8829,11 +8830,11 @@ to show actions</source>
     </message>
     <message>
         <source>Lock Coordinate Cursor to Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Lock Map Canvas to Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Add Bookmark at Location</source>
@@ -8849,23 +8850,23 @@ to show actions</source>
     </message>
     <message>
         <source>Editing of multipart geometry is not supported yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Map canvas lock paused</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Unlock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Importing %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Import URL failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Loading %1</source>
@@ -8885,47 +8886,47 @@ to show actions</source>
     </message>
     <message>
         <source>Project %1 cannot be packaged as your available storage is full.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upgrade storage</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Project %1 cannot be packaged as the project owner&apos;s available storage is full.</source>
-        <translation type="unfinished"></translation>
+        <source>Project %1 cannot be packaged as the project owner's available storage is full.</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project %1 cannot be downloaded as your subscription plan is insufficient.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upgrade plan</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
-        <source>Project %1 cannot be downloaded as the project owner&apos;s subscription plan is insufficient.</source>
-        <translation type="unfinished"></translation>
+        <source>Project %1 cannot be downloaded as the project owner's subscription plan is insufficient.</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project %1 failed to download</source>
         <translation type="unfinished">Project %1 failed to download</translation>
     </message>
     <message>
-        <source>Project %1 successfully downloaded, it&apos;s now available to open</source>
-        <translation type="unfinished">Project %1 successfully downloaded, it&apos;s now available to open</translation>
+        <source>Project %1 successfully downloaded, it's now available to open</source>
+        <translation type="unfinished">Project %1 successfully downloaded, it's now available to open</translation>
     </message>
     <message>
         <source>Changes failed to reach QFieldCloud: %1</source>
-        <translation type="unfinished">Changes failed to reach QFieldCloud: %1</translation>
+        <translation type="unfinished">Changes failed to reach aosenuma nube: %1</translation>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation type="unfinished">Changes successfully pushed to QFieldCloud</translation>
+        <translation type="unfinished">Changes successfully pushed to aosenuma nube</translation>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Press back again to close project and app</source>
@@ -8933,51 +8934,51 @@ to show actions</source>
     </message>
     <message>
         <source>Import Confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Do you want to import &lt;b&gt;%1&lt;/b&gt; from &lt;b&gt;%2&lt;/b&gt; into %3?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source> Project Plugin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Plugin Permission</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Do you grant permission to activate the plugin?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Do you grant permission to activate `%1`?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Remember my choice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Cancel algorithm operation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>You are about to dismiss the ongoing algorithm operation, proceed?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Project plugin loaded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Dashboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>This button opens the dashboard. With the dashboard you can interact with the legend and map theme, or start digitizing by activating the editing mode. Long-pressing the button gives you immediate access to the main menu.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Positioning</source>
@@ -8985,95 +8986,95 @@ to show actions</source>
     </message>
     <message>
         <source>This button toggles the positioning system. When enabled, a position marker will appear top of the map. Long-pressing the button will open the positioning menu where additional functionalities can be explored.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The search bar provides you with a quick way to find features within your project, jump to a typed latitude and longitude point, and much more.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Digitizing toggle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Switch between browse and digitize modes. Browse mode focuses on delivering the best experience viewing the map and its features, while digitize mode enables you to create features and edit geometries.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Legend</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>The legend shows map layers and allows you to toggle visibility and opacity properties by &lt;b&gt;long-pressing on a layer to open a properties popup&lt;/b&gt;. The popup offers additional functionalities such as zooming to layer extent and displaying features contained within vector layers.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Measurement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Toggle the measurement tool to calculate distances and areas on the map.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Export the map canvas to PDF using configured project print and atlas layouts.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>QFieldCloud</source>
-        <translation type="unfinished">QFieldCloud</translation>
+        <translation type="unfinished">aosenuma nube</translation>
     </message>
     <message>
         <source>Upload local changes, synchronize or discard changes to and from QFieldCloud when a cloud project is opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Upload local changes, synchronize or discard changes to and from aosenuma nube when a cloud project is opened.</translation>
     </message>
     <message>
         <source>Project folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Open the project folder to access project files, data sources, and related documents. Useful for managing project resources, manually uploading data to QFieldCloud, and sharing datasets, attachments, and layouts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Open the project folder to access project files, data sources, and related documents. Useful for managing project resources, manually uploading data to aosenuma nube, and sharing datasets, attachments, and layouts.</translation>
     </message>
     <message>
         <source>Pending changes are present. Upload these now or press back again to keep them pending and close the cloud project and app.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Upload local changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Local changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>This project has pending changes which have not been uploaded yet. Tap the blue cloud button to open the cloud project panel and send them to QFieldCloud.</source>
-        <translation type="unfinished"></translation>
+        <translation>This project has pending changes which have not been uploaded yet. Tap the blue cloud button to open the cloud project panel and send them to aosenuma nube.</translation>
     </message>
     <message>
         <source>This cloud project has pending changes which have not been uploaded yet. Open the dashboard using this button, then tap the blue cloud icon to send them to QFieldCloud.</source>
-        <translation type="unfinished"></translation>
+        <translation>This cloud project has pending changes which have not been uploaded yet. Open the dashboard using this button, then tap the blue cloud icon to send them to aosenuma nube.</translation>
     </message>
     <message>
         <source>Printing %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Print failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Printed and placed in your project layouts folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
     <message>
         <source>Open folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -9120,7 +9121,7 @@ to show actions</source>
     </message>
     <message>
         <source> + IMU</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -9336,7 +9337,7 @@ to show actions</source>
     <name>SystemLoader</name>
     <message>
         <source>Preparing QField, this is a one time operation that might take some time</source>
-        <translation type="vanished">Preparing QField, this is a one time operation that might take some time</translation>
+        <translation type="vanished">Preparing aosenuma campo, this is a one time operation that might take some time</translation>
     </message>
 </context>
 <context>
@@ -9477,8 +9478,8 @@ to show actions</source>
         <translation type="obsolete">VDOP</translation>
     </message>
     <message>
-        <source>To active the measurement functionality, make sure the vector layer&apos;s geometry type used for the tracking session has an M dimension.</source>
-        <translation type="obsolete">To active the measurement functionality, make sure the vector layer&apos;s geometry type used for the tracking session has an M dimension.</translation>
+        <source>To active the measurement functionality, make sure the vector layer's geometry type used for the tracking session has an M dimension.</source>
+        <translation type="obsolete">To active the measurement functionality, make sure the vector layer's geometry type used for the tracking session has an M dimension.</translation>
     </message>
     <message>
         <source>Start tracking</source>
@@ -9576,8 +9577,8 @@ to show actions</source>
         <translation type="vanished">VDOP</translation>
     </message>
     <message>
-        <source>To active the measurement functionality, make sure the vector layer&apos;s geometry type used for the tracking session has an M dimension.</source>
-        <translation type="vanished">To active the measurement functionality, make sure the vector layer&apos;s geometry type used for the tracking session has an M dimension.</translation>
+        <source>To active the measurement functionality, make sure the vector layer's geometry type used for the tracking session has an M dimension.</source>
+        <translation type="vanished">To active the measurement functionality, make sure the vector layer's geometry type used for the tracking session has an M dimension.</translation>
     </message>
 </context>
 <context>
@@ -9647,8 +9648,8 @@ to show actions</source>
         <translation type="obsolete">VDOP</translation>
     </message>
     <message>
-        <source>To active the measurement functionality, make sure the vector layer&apos;s geometry type used for the tracking session has an M dimension.</source>
-        <translation type="obsolete">To active the measurement functionality, make sure the vector layer&apos;s geometry type used for the tracking session has an M dimension.</translation>
+        <source>To active the measurement functionality, make sure the vector layer's geometry type used for the tracking session has an M dimension.</source>
+        <translation type="obsolete">To active the measurement functionality, make sure the vector layer's geometry type used for the tracking session has an M dimension.</translation>
     </message>
     <message>
         <source>Start tracking</source>
@@ -9744,8 +9745,8 @@ to show actions</source>
 <context>
     <name>WelcomeScreen</name>
     <message>
-        <source>We&apos;re sorry to hear that. Click on the button below to comment or seek support.</source>
-        <translation type="vanished">We&apos;re sorry to hear that. Click on the button below to comment or seek support.</translation>
+        <source>We're sorry to hear that. Click on the button below to comment or seek support.</source>
+        <translation type="vanished">We're sorry to hear that. Click on the button below to comment or seek support.</translation>
     </message>
     <message>
         <source>Reach out</source>
@@ -9753,11 +9754,11 @@ to show actions</source>
     </message>
     <message>
         <source>Hey there, how do you like your experience with QField so far?</source>
-        <translation type="vanished">Hey there, how do you like your experience with QField so far?</translation>
+        <translation type="vanished">Hey there, how do you like your experience with aosenuma campo so far?</translation>
     </message>
     <message>
-        <source>That&apos;s great! We&apos;d love for you to click on the button below and leave a comment on the store.</source>
-        <translation type="vanished">That&apos;s great! We&apos;d love for you to click on the button below and leave a comment on the store.</translation>
+        <source>That's great! We'd love for you to click on the button below and leave a comment on the store.</source>
+        <translation type="vanished">That's great! We'd love for you to click on the button below and leave a comment on the store.</translation>
     </message>
     <message>
         <source>Rate us</source>
@@ -9769,7 +9770,7 @@ to show actions</source>
     </message>
     <message>
         <source>To improve stability for everyone, QField collects and sends anonymized metrics.</source>
-        <translation type="vanished">To improve stability for everyone, QField collects and sends anonymized metrics.</translation>
+        <translation type="vanished">To improve stability for everyone, aosenuma campo collects and sends anonymized metrics.</translation>
     </message>
     <message>
         <source>I agree</source>
@@ -9781,7 +9782,7 @@ to show actions</source>
     </message>
     <message>
         <source>QFieldCloud projects</source>
-        <translation type="vanished">QFieldCloud projects</translation>
+        <translation type="vanished">aosenuma nube projects</translation>
     </message>
     <message>
         <source>Open local file</source>
@@ -9809,11 +9810,11 @@ to show actions</source>
     </message>
     <message>
         <source>Welcome to QField. First time using this application? Try out sample projects listed in the list below.</source>
-        <translation type="vanished">Welcome to QField. First time using this application? Try out sample projects listed in the list below.</translation>
+        <translation type="vanished">Welcome to aosenuma campo. First time using this application? Try out sample projects listed in the list below.</translation>
     </message>
     <message>
         <source>Welcome back to QField.</source>
-        <translation type="vanished">Welcome back to QField.</translation>
+        <translation type="vanished">Welcome back to aosenuma campo.</translation>
     </message>
 </context>
 <context>
@@ -10014,7 +10015,7 @@ to show actions</source>
     </message>
     <message>
         <source>About QField</source>
-        <translation type="vanished">About QField</translation>
+        <translation type="vanished">About aosenuma campo</translation>
     </message>
     <message>
         <source>Select template below</source>
@@ -10026,7 +10027,7 @@ to show actions</source>
     </message>
     <message>
         <source>QField has no permissions to use positioning.</source>
-        <translation type="vanished">QField has no permissions to use positioning.</translation>
+        <translation type="vanished">aosenuma campo has no permissions to use positioning.</translation>
     </message>
     <message>
         <source>Map Canvas Options</source>
@@ -10217,16 +10218,16 @@ to show actions</source>
         <translation type="vanished">Project %1 failed to download</translation>
     </message>
     <message>
-        <source>Project %1 successfully downloaded, it&apos;s now available to open</source>
-        <translation type="vanished">Project %1 successfully downloaded, it&apos;s now available to open</translation>
+        <source>Project %1 successfully downloaded, it's now available to open</source>
+        <translation type="vanished">Project %1 successfully downloaded, it's now available to open</translation>
     </message>
     <message>
         <source>Changes failed to reach QFieldCloud: %1</source>
-        <translation type="vanished">Changes failed to reach QFieldCloud: %1</translation>
+        <translation type="vanished">Changes failed to reach aosenuma nube: %1</translation>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation type="vanished">Changes successfully pushed to QFieldCloud</translation>
+        <translation type="vanished">Changes successfully pushed to aosenuma nube</translation>
     </message>
     <message>
         <source>Press back again to close project and app</source>
@@ -10282,7 +10283,7 @@ to show actions</source>
     </message>
     <message>
         <source>QFieldCloud</source>
-        <translation type="obsolete">QFieldCloud</translation>
+        <translation type="obsolete">aosenuma nube</translation>
     </message>
 </context>
 <context>
@@ -10320,4 +10321,4 @@ to show actions</source>
         <translation type="vanished">Failed to delete referencing feature</translation>
     </message>
 </context>
-</TS>
+<context><name>aosenuma nubeLogin</name><message><source>Learn more about QFieldCloud</source><translation>Learn more about aosenuma nube</translation></message><message><source>QFieldCloud</source><translation>aosenuma nube</translation></message></context><context><name>aosenuma nubePackageLayersFeedback</name><message><source>Some layers have not been packaged correctly on QFieldCloud. These layers might be misconfigured or their data source is not accessible from the QFieldCloud server.</source><translation>Some layers have not been packaged correctly on aosenuma nube. These layers might be misconfigured or their data source is not accessible from the aosenuma nube server.</translation></message><message><source>QFieldCloud had troubles packaging your project</source><translation>aosenuma nube had troubles packaging your project</translation></message><message><source>Some layers have not been packaged correctly on QFieldCloud. These layers might be misconfigured or their data source is not accessible from the QFieldCloud server. Please check the logs of the latest packaging job on the qfield.cloud website.</source><translation>Some layers have not been packaged correctly on aosenuma nube. These layers might be misconfigured or their data source is not accessible from the aosenuma nube server. Please check the logs of the latest packaging job on the qfield.cloud website.</translation></message></context><context><name>aosenuma nubeProjectsModel</name><message><source> (see more in the QField error log)…</source><translation> (see more in the aosenuma campo error log)…</translation></message></context><context><name>QfLocalDataPickerScreen</name><message><source>Push to QFieldCloud</source><translation>Push to aosenuma nube</translation></message><message><source>Push file(s) to QFieldCloud</source><translation>Push file(s) to aosenuma nube</translation></message><message><source>Please select one or more files to push to QFieldCloud.</source><translation>Please select one or more files to push to aosenuma nube.</translation></message><message><source>‘%1’ is being uploaded to QFieldCloud</source><translation>‘%1’ is being uploaded to aosenuma nube</translation></message><message><source>Items being uploaded to QFieldCloud</source><translation>Items being uploaded to aosenuma nube</translation></message></context></TS>

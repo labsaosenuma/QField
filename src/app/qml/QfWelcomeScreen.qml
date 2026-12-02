@@ -534,7 +534,7 @@ Page {
               width: welcomeActionsContainer.itemWidth
               iconSource: QfTheme.getThemeVectorIcon("ic_cloud_active_24dp")
               iconColor: QfTheme.cloudColor
-              label: qsTr("QFieldCloud\nprojects")
+              label: "aosenuma nube"
               onClicked: showQFieldCloudScreen()
             }
 

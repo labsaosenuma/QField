@@ -26,7 +26,7 @@ Page {
   rightPadding: mainWindow.sceneRightMargin
 
   header: QfPageHeader {
-    title: qsTr("QFieldCloud")
+    title: "aosenuma nube"
 
     showBackButton: true
     showApplyButton: false

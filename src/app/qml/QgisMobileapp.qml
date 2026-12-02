@@ -461,8 +461,45 @@ ApplicationWindow {
       // Qt bug weirdly returns an empty list on first invokation to source, call twice to insure we've got the actual list
       list = positionSource.getBackgroundPositionInformation();
       trackingModel.replayPositionInformationList(list, positionSource.coordinateTransformer);
+      // aosenuma: once replayed these positions live in the track; drop the file so they are never replayed twice
+      positionSource.clearBackgroundPositionInformation();
       mapCanvasMap.unfreeze('trackerreplay');
       busyOverlay.state = "hidden";
+    }
+  }
+
+  // aosenuma: if the app was closed or killed while tracking in the background, the positions the service kept
+  // collecting are still on disk. Once the project's tracker is running again, replay them into it instead of
+  // losing that stretch of the track.
+  Timer {
+    id: orphanedReplayTimer
+
+    property int attempts: 0
+
+    interval: 5000
+    repeat: false
+    onTriggered: {
+      if (positionSource.backgroundMode) {
+        return;
+      }
+      const list = positionSource.orphanedBackgroundPositionInformation();
+      if (list.length === 0) {
+        positionSource.clearBackgroundPositionInformation();
+        return;
+      }
+      if (trackingModel.activeCount === 0) {
+        attempts += 1;
+        if (attempts < 12) {
+          restart();
+        }
+        return;
+      }
+      mapCanvasMap.freeze('trackerreplay');
+      trackingModel.suspendUntilReplay();
+      trackingModel.replayPositionInformationList(list, positionSource.coordinateTransformer);
+      positionSource.clearBackgroundPositionInformation();
+      mapCanvasMap.unfreeze('trackerreplay');
+      displayToast(qsTr('Recovered %1 position(s) collected while the app was closed').arg(list.length), 'info');
     }
   }
 
@@ -1101,6 +1138,8 @@ ApplicationWindow {
           if (!positionSource.active) {
             positioningSettings.positioningActivated = true;
           }
+          orphanedReplayTimer.attempts = 0;
+          orphanedReplayTimer.restart();
         }
       }
 

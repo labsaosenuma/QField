@@ -338,6 +338,16 @@ class QfPositioning : public QObject
     Q_INVOKABLE QList<QfGnssPositionInformation> getBackgroundPositionInformation() const;
 
     /**
+     * aosenuma: positions collected in background mode which were never replayed into a track because
+     * the app was closed (or killed by the system) before coming back to the foreground. Read straight
+     * from the file the positioning service appends to; empty when there is none.
+     */
+    Q_INVOKABLE QList<QfGnssPositionInformation> orphanedBackgroundPositionInformation() const;
+
+    //! aosenuma: removes the collected background positions once they have been replayed into a track.
+    Q_INVOKABLE void clearBackgroundPositionInformation() const;
+
+    /**
      * Returns the threshold above which accuracy is considered bad.
      */
     double badAccuracyThreshold() const { return mBadAccuracyThreshold; }

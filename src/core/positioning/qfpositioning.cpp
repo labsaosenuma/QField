@@ -24,6 +24,7 @@
 #include "qfserialportreceiver.h"
 #endif
 
+#include <QDataStream>
 #include <QFile>
 #include <QGuiApplication>
 #include <QPermissions>
@@ -596,6 +597,32 @@ QList<QfGnssPositionInformation> QfPositioning::getBackgroundPositionInformation
   }
 
   return positionInformationList;
+}
+
+QList<QfGnssPositionInformation> QfPositioning::orphanedBackgroundPositionInformation() const
+{
+  QList<QfGnssPositionInformation> positionInformationList;
+  QFile file( QStringLiteral( "%1.information" ).arg( QfPositioningSource::backgroundFilePath ) );
+  if ( file.exists() && file.open( QFile::ReadOnly ) )
+  {
+    QDataStream stream( &file );
+    while ( !stream.atEnd() && stream.status() == QDataStream::Ok )
+    {
+      QfGnssPositionInformation positionInformation;
+      stream >> positionInformation;
+      if ( stream.status() == QDataStream::Ok )
+      {
+        positionInformationList << positionInformation;
+      }
+    }
+    file.close();
+  }
+  return positionInformationList;
+}
+
+void QfPositioning::clearBackgroundPositionInformation() const
+{
+  QFile::remove( QStringLiteral( "%1.information" ).arg( QfPositioningSource::backgroundFilePath ) );
 }
 
 void QfPositioning::onElevationCorrectionModeChanged()

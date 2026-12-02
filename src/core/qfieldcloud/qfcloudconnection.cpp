@@ -45,7 +45,8 @@ QfCloudConnection::QfCloudConnection()
 {
   if ( mUrl == defaultUrl() && mServerInformation.signupUrl.isEmpty() )
   {
-    mServerInformation.signupUrl = QStringLiteral( "https://app.qfield.cloud/accounts/signup/" );
+    // aosenuma: el registro está cerrado; las cuentas las da de alta el equipo.
+    mServerInformation.signupUrl = QString();
   }
 
   if ( !QgsApplication::authManager()->availableAuthMethodConfigs().contains( mProviderConfigId ) )
@@ -209,7 +210,8 @@ void QfCloudConnection::setUrl( const QString &url )
 
 QString QfCloudConnection::defaultUrl()
 {
-  return QStringLiteral( "https://app.qfield.cloud" );
+  // aosenuma: el servidor propio es el predeterminado; la brigada no escribe direcciones.
+  return QStringLiteral( "https://campo.aosenumapm.com" );
 }
 
 QStringList QfCloudConnection::urls() const
