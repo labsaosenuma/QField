@@ -61,10 +61,12 @@ void QfPositioning::setupSource()
   QString nodeUrl;
   if ( mServiceMode && ( QfPlatformUtilities::instance()->capabilities() & QfPlatformUtilities::PositioningService ) )
   {
+    mSourceInServiceMode = true;
     nodeUrl = QfPlatformUtilities::instance()->startPositioningService();
   }
   else
   {
+    mSourceInServiceMode = false;
     QfPlatformUtilities::instance()->stopPositioningService();
 
     if ( mHost.hostUrl().isEmpty() )
@@ -183,6 +185,18 @@ void QfPositioning::onActiveChanged()
 
   mProperties["active"] = mPositioningSourceReplica->property( "active" );
   emit activeChanged();
+
+  // aosenuma: upstream ignored a service mode change that arrived while the source was not yet active (project reload
+  // with tracking on), leaving tracking without the background service. Catch up once positioning is active.
+  if ( mProperties["active"].toBool() && mSourceInServiceMode != mServiceMode && ( QfPlatformUtilities::instance()->capabilities() & QfPlatformUtilities::PositioningService ) )
+  {
+    QTimer::singleShot( 0, this, [this]() {
+      if ( mSourceInServiceMode != mServiceMode && active() )
+      {
+        setupSource();
+      }
+    } );
+  }
 }
 
 bool QfPositioning::active() const
@@ -474,6 +488,8 @@ void QfPositioning::setServiceMode( bool enabled )
 
   mServiceMode = enabled;
 
+  // aosenuma: when active() is still false here (right after a project reload the source is being rebuilt), the switch
+  // is not lost: onActiveChanged() does it as soon as positioning is back on.
   if ( ( QfPlatformUtilities::instance()->capabilities() & QfPlatformUtilities::PositioningService ) && active() )
   {
     setupSource();

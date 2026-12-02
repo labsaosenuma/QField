@@ -448,6 +448,7 @@ class QfPositioning : public QObject
     bool mBluetoothPermissionChecked = false;
 
     bool mServiceMode = false;
+    bool mSourceInServiceMode = false;
     bool mBackgroundMode = false;
 
     bool mAveragedPosition = false;
