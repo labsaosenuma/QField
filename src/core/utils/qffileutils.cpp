@@ -20,6 +20,7 @@
 #include "qfgnsspositioninformation.h"
 #include "qgsmessagelog.h"
 
+#include <QDateTime>
 #include <QDebug>
 #include <QDir>
 #include <QDirIterator>
@@ -398,6 +399,13 @@ void QfFileUtils::addImageMetadata( const QString &imagePath, const QfGnssPositi
   metadata["Exif.GPSInfo.GPSTimeStamp"] = positionInformation.utcDateTime().time();
 
   metadata["Exif.GPSInfo.GPSSatellites"] = QString::number( positionInformation.satellitesUsed() ).rightJustified( 2, '0' );
+
+  // aosenuma: la fecha de la toma según el reloj del teléfono. Antes solo quedaba la del GPS, que es la de la
+  // última posición recibida: sin señal reciente, la foto parecía tomada minutos u horas antes.
+  const QDateTime ahora = QDateTime::currentDateTime();
+  const int desfase = ahora.offsetFromUtc();
+  metadata["Exif.Photo.DateTimeOriginal"] = ahora.toString( QStringLiteral( "yyyy:MM:dd HH:mm:ss" ) );
+  metadata["Exif.Photo.OffsetTimeOriginal"] = QStringLiteral( "%1%2:%3" ).arg( desfase < 0 ? QLatin1Char( '-' ) : QLatin1Char( '+' ) ).arg( std::abs( desfase ) / 3600, 2, 10, QLatin1Char( '0' ) ).arg( ( std::abs( desfase ) % 3600 ) / 60, 2, 10, QLatin1Char( '0' ) );
 
   metadata["Exif.Image.Make"] = QStringLiteral( "QField" );
   metadata["Xmp.tiff.Make"] = QStringLiteral( "QField" );

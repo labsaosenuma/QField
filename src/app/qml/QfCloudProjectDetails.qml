@@ -19,11 +19,54 @@ ColumnLayout {
 
   readonly property bool isTemplate: cloudProject != undefined && cloudProject.type === QfCloudProject.ProjectType.Template
 
+  // aosenuma: al refrescar la lista el modelo destruye y vuelve a crear los proyectos; la ficha se quedaba
+  // con uno destruido y «Descargar proyecto» no hacía nada. Se guarda el identificador para retomarlo.
+  property string cloudProjectId: ""
+
+  function retomarProyecto() {
+    if (cloudProjectId !== "" && !cloudProject && projectsSwipeView.currentIndex === 1) {
+      const proyecto = cloudProjectsModel.findProject(cloudProjectId);
+      if (proyecto) {
+        cloudProject = proyecto;
+      }
+    }
+  }
+
+  Connections {
+    target: cloudProjectsModel
+
+    function onModelReset() {
+      retomarProyecto();
+    }
+
+    function onRowsInserted() {
+      retomarProyecto();
+    }
+
+    function onIsRefreshingChanged() {
+      if (cloudProjectsModel.isRefreshing) {
+        return;
+      }
+      retomarProyecto();
+      if (!cloudProject && cloudProjectId !== "") {
+        // el proyecto ya no viene en la lista: se regresa a ella
+        cloudProjectId = "";
+        projectsSwipeView.currentIndex = 0;
+      }
+    }
+  }
+
   onCloudProjectChanged: {
     if (cloudProject != undefined) {
+      cloudProjectId = cloudProject.id;
       cloudProject.downloadThumbnail();
       updateStorageMeter();
     } else {
+      if (cloudProjectId !== "" && cloudProjectsModel.isRefreshing && projectsSwipeView.currentIndex === 1) {
+        // la lista se está refrescando: se espera al proyecto nuevo en vez de cerrar la ficha
+        return;
+      }
+      cloudProjectId = "";
       detailsStorageMeter.visible = false;
       detailsStorageMeter.value = 0;
       projectsSwipeView.currentIndex = 0;
@@ -372,6 +415,7 @@ ColumnLayout {
     enabled: (projectDetails.isTemplate && !cloudProjectsModel.isCreating) || (cloudProject != undefined && cloudProject.status !== QfCloudProject.ProjectStatus.Downloading)
 
     onClicked: {
+      retomarProyecto();
       if (cloudProject == undefined) {
         return;
       }
