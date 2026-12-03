@@ -1595,6 +1595,11 @@ void QfCloudProject::push( bool shouldDownloadUpdates )
     return;
   }
 
+  // aosenuma: la bandera se apaga con un XOR al terminar cada subida. Si mientras subía llegó otro cambio (el
+  // recorrido en curso se actualiza solo), quedaba apagada con cambios pendientes y «Subir» no hacía nada, sin
+  // avisar, hasta que se agregara otro registro. Se vuelve a calcular con lo que de verdad hay pendiente.
+  refreshModification();
+
   if ( !( mModification & LocalModification ) )
   {
     return;
