@@ -336,6 +336,9 @@
       <meta-data android:name="android.app.background_running" android:value="true"/>
     </service>
 
+    <!-- aosenuma: sin android:process a proposito, vive en el proceso principal para que Android no lo cierre mientras se graba un recorrido -->
+    <service android:name="ch.opengis.@APP_PACKAGE_NAME@.QFieldKeepAliveService" android:foregroundServiceType="location" android:exported="false"/>
+
     <service android:process=":qt" android:name="ch.opengis.@APP_PACKAGE_NAME@.QFieldPositioningService" android:foregroundServiceType="location">
       <meta-data android:name="android.app.arguments" android:value="--positioningservice"/>
       <meta-data android:name="android.app.lib_name" android:value="@string/lib_name"/>
