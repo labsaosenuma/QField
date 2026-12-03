@@ -106,6 +106,26 @@ void QfPositioning::setupSource()
   connect( mPositioningSourceReplica.data(), SIGNAL( ntripBytesReceivedChanged() ), this, SIGNAL( ntripBytesReceivedChanged() ) );
   connect( mPositioningSourceReplica.data(), SIGNAL( ntripLastBytesReceivedUtcDateTimeChanged() ), this, SIGNAL( ntripLastBytesReceivedUtcDateTimeChanged() ) );
 
+  // aosenuma: si Android cierra el proceso del servicio (pasa por falta de memoria aunque esté en primer plano),
+  // lo vuelve a levantar vacío y nadie le pide posición: el recorrido se detenía sin avisar. Al perder la
+  // fuente se arma todo de nuevo, lo que arranca el servicio y le devuelve sus propiedades, incluida «active».
+  if ( mSourceInServiceMode )
+  {
+    connect( mPositioningSourceReplica.data(), &QRemoteObjectReplica::stateChanged, this, [this]( QRemoteObjectReplica::State state, QRemoteObjectReplica::State oldState ) {
+      if ( oldState != QRemoteObjectReplica::Valid || state == QRemoteObjectReplica::Valid )
+      {
+        return;
+      }
+      QTimer::singleShot( 3000, this, [this]() {
+        if ( mSourceInServiceMode && mPositioningSourceReplica && mPositioningSourceReplica->state() != QRemoteObjectReplica::Valid )
+        {
+          qInfo() << "Positioning service lost, restarting it";
+          setupSource();
+        }
+      } );
+    } );
+  }
+
   connect( this, SIGNAL( triggerConnectDevice() ), mPositioningSourceReplica.data(), SLOT( triggerConnectDevice() ) );
   connect( this, SIGNAL( triggerDisconnectDevice() ), mPositioningSourceReplica.data(), SLOT( triggerDisconnectDevice() ) );
 
