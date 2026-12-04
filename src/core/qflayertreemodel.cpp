@@ -1015,11 +1015,27 @@ QVariant QfFlatLayerTreeModelBase::data( const QModelIndex &index, int role ) co
           connect( layer, &QgsVectorLayer::symbolFeatureCountMapChanged, this, &QfFlatLayerTreeModelBase::featureCountChanged, Qt::UniqueConnection );
           layer->countSymbolFeatures();
         }
-        // aosenuma: right after a project is downloaded the symbol counter can answer 0 for a layer that has
-        // features, and the features list then refuses to open. The provider's own count settles it.
-        if ( count <= 0 && layer->featureCount() > 0 )
+        // aosenuma: on a downloaded cloud project both the symbol counter and the provider can answer 0 for a
+        // layer that has features (seen on device, not on desktop). When they say there is nothing, the features
+        // are counted by reading them, without geometry or attributes and up to a limit: field layers are small.
+        if ( count <= 0 )
         {
-          return QVariant::fromValue<long>( layer->featureCount() );
+          if ( layer->featureCount() > 0 )
+          {
+            return QVariant::fromValue<long>( layer->featureCount() );
+          }
+          long counted = 0;
+          QgsFeatureRequest request;
+          request.setFlags( Qgis::FeatureRequestFlag::NoGeometry );
+          request.setNoAttributes();
+          request.setLimit( 10000 );
+          QgsFeatureIterator it = layer->getFeatures( request );
+          QgsFeature feature;
+          while ( it.nextFeature( feature ) )
+          {
+            counted++;
+          }
+          return QVariant::fromValue<long>( counted );
         }
         return QVariant::fromValue<long>( count );
       }

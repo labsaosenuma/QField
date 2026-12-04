@@ -372,9 +372,7 @@ QfPopup {
       leftPadding: QfTheme.menuItemLeftPadding
 
       onTriggered: {
-        if (parseInt(layerTree.data(index, QfFlatLayerTreeModel.FeatureCount)) === 0) {
-          displayToast(qsTr("The layer has no features"));
-        } else {
+        {
           var vl = layerTree.data(index, QfFlatLayerTreeModel.VectorLayerPointer);
           var filter = layerTree.data(index, QfFlatLayerTreeModel.FilterExpression);
           featureListForm.model.setFeatures(vl, filter, mapCanvas.mapSettings.visibleExtent);
