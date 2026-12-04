@@ -571,17 +571,19 @@ Popup {
                     return '';
                   }
                   const uploadedAt = cloudProjectsModel.currentProject.lastLocalPushDeltas;
+                  // aosenuma: the records can be up while a photograph is still waiting; say so. Re-read with the clock.
+                  const pending = popup.currentDateTime && QfCloudUtils.hasPendingAttachments(cloudConnection.username) ? ' · ' + qsTr('Faltan fotografías por subir') : '';
                   const timeDeltaMinutes = parseInt(Math.max(popup.currentDateTime - uploadedAt, 0) / (60 * 1000));
                   if (isNaN(timeDeltaMinutes)) {
-                    return qsTr('No changes uploaded yet');
+                    return qsTr('No changes uploaded yet') + pending;
                   } else if (timeDeltaMinutes < 1) {
-                    return qsTr('Last uploaded just now');
+                    return qsTr('Last uploaded just now') + pending;
                   } else if (timeDeltaMinutes < 60) {
-                    return qsTr('Last uploaded %1 minutes ago').arg(timeDeltaMinutes);
+                    return qsTr('Last uploaded %1 minutes ago').arg(timeDeltaMinutes) + pending;
                   } else if (uploadedAt.toLocaleDateString() === popup.currentDateTime.toLocaleDateString()) {
-                    return qsTr('Last uploaded today at %1').arg(uploadedAt.toLocaleTimeString(Qt.locale(), Locale.ShortFormat));
+                    return qsTr('Last uploaded today at %1').arg(uploadedAt.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)) + pending;
                   }
-                  return qsTr('Last uploaded on %1').arg(uploadedAt.toLocaleString(Qt.locale(), Locale.ShortFormat));
+                  return qsTr('Last uploaded on %1').arg(uploadedAt.toLocaleString(Qt.locale(), Locale.ShortFormat)) + pending;
                 }
 
                 QfButton {
@@ -723,6 +725,10 @@ Popup {
               onTriggered: {
                 if (cloudProjectGrid.canUpload) {
                   projectPush(false);
+                } else if (QfCloudUtils.hasPendingAttachments(cloudConnection.username)) {
+                  // aosenuma: attachments give up after a few failed tries and were only retried with the next
+                  // push; with nothing new to push, a photograph could wait for hours. Retry on every tick.
+                  platformUtilities.uploadPendingAttachments(cloudConnection);
                 }
               }
             }
