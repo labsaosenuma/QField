@@ -1015,6 +1015,12 @@ QVariant QfFlatLayerTreeModelBase::data( const QModelIndex &index, int role ) co
           connect( layer, &QgsVectorLayer::symbolFeatureCountMapChanged, this, &QfFlatLayerTreeModelBase::featureCountChanged, Qt::UniqueConnection );
           layer->countSymbolFeatures();
         }
+        // aosenuma: right after a project is downloaded the symbol counter can answer 0 for a layer that has
+        // features, and the features list then refuses to open. The provider's own count settles it.
+        if ( count <= 0 && layer->featureCount() > 0 )
+        {
+          return QVariant::fromValue<long>( layer->featureCount() );
+        }
         return QVariant::fromValue<long>( count );
       }
       return QVariant::fromValue<long>( layer->featureCount() );
