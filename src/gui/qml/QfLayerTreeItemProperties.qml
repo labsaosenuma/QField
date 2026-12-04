@@ -258,9 +258,9 @@ QfPopup {
           icon.source: QfTheme.getThemeVectorIcon('ic_list_black_24dp')
 
           onClicked: {
-            if (parseInt(layerTree.data(index, QfFlatLayerTreeModel.FeatureCount)) === 0) {
-              displayToast(qsTr("The layer has no features"));
-            } else {
+            // aosenuma: the count can read 0 right after a project download although the layer has features,
+            // so the list is opened anyway; an empty layer just shows an empty list.
+            {
               var vl = layerTree.data(index, QfFlatLayerTreeModel.VectorLayerPointer);
               var filter = layerTree.data(index, QfFlatLayerTreeModel.FilterExpression);
               featureListForm.model.setFeatures(vl, filter);
