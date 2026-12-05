@@ -3,7 +3,17 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key>
-    <string>English</string>
+    <string>es</string>
+    <!-- aosenuma: sin esto iOS le dice a la app que el telefono esta en ingles -->
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>es</string>
+        <string>en</string>
+    </array>
+    <key>CFBundleAllowMixedLocalizations</key>
+    <true/>
+    <key>CFBundleDisplayName</key>
+    <string>aosenuma campo</string>
 
     <!-- Executable Name -->
     <key>CFBundleExecutable</key>
@@ -59,10 +69,10 @@
     <string>${MACOSX_BUNDLE_BUNDLE_VERSION}</string>
 
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>Needed to overlay device location on top of the map canvas as well as providing positioning details and navigation.</string>
+    <string>Para mostrar tu posición en el mapa y guardar dónde se toma cada registro.</string>
 
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>Needed to provide tracking functionality.</string>
+    <string>Para grabar el recorrido del sitio aunque la pantalla esté apagada.</string>
 
     <key>UIBackgroundModes</key>
     <array>
@@ -71,25 +81,25 @@
 
     <!-- Peripherals -->
     <key>NSCameraUsageDescription</key>
-    <string>Need to access your camera to capture pictures.</string>
+    <string>Para tomar las fotografías de cada registro.</string>
 
     <key>NSMicrophoneUsageDescription</key>
-    <string>Need to access your microphone to record audio attachments.</string>
+    <string>Para grabar notas de voz y adjuntarlas a un registro.</string>
 
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>Need to access your picture library to attach pictures and videos attachments</string>
+    <string>Para adjuntar a un registro fotografías y videos que ya están en el teléfono.</string>
 
     <key>NSBluetoothPeripheralUsageDescription</key>
-    <string>Bluetooth access needed to connect an external GNSS device.</string>
+    <string>Para conectar un receptor GPS externo por Bluetooth.</string>
 
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>Bluetooth access needed to connect an external GNSS device.</string>
+    <string>Para conectar un receptor GPS externo por Bluetooth.</string>
 
     <key>NFCReaderUsageDescription</key>
-    <string>NFC access needed to read text from tags.</string>
+    <string>Para leer el texto de etiquetas NFC.</string>
 
     <key>NSLocalNetworkUsageDescription</key>
-    <string>Local network access needed to connect to an external GNSS via NMEA streams.</string>
+    <string>Para conectar un receptor GPS externo por la red local.</string>
 
     <key>CSResourcesFileMapped</key>
     <true/>
