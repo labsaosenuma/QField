@@ -5244,7 +5244,9 @@ ApplicationWindow {
       }
 
       function onShowLoginBrowser(url) {
-        if (qfieldAuthRequestHandler.isProjectLoading) {
+        // aosenuma: en Android el proveedor se abre dentro de la app. Con el navegador de fuera la app pasa a segundo
+        // plano, Android detiene su bucle de eventos y nadie escucha la vuelta del proveedor (localhost:7070).
+        if (qfieldAuthRequestHandler.isProjectLoading || Qt.platform.os === "android") {
           browserPopup.url = url;
           browserPopup.fullscreen = false;
           browserPopup.clearCookiesOnOpen = true;
