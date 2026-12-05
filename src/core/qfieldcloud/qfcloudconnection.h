@@ -294,6 +294,8 @@ class QfCloudConnection : public QObject
 
     QMap<QString, QfAuthenticationProvider> mAvailableProviders;
     bool mIsFetchingAvailableProviders = false;
+    //! aosenuma: rechazos seguidos del servidor a la sesión del proveedor
+    int mSsoRejections = 0;
     QString mProvider;
     QString mProviderConfigId;
 

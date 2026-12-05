@@ -2453,6 +2453,75 @@ ApplicationWindow {
         }
       }
 
+      // aosenuma: pastilla de estado de subida, a la vista sin abrir ningún menú. Solo aparece cuando hay algo
+      // que atender: cambios o fotografías sin subir, una subida que falló, o un proyecto más nuevo en el servidor.
+      Item {
+        id: estadoDeSubida
+        height: menuButton.height
+        width: pastilla.width
+        visible: texto !== ''
+
+        property bool fallo: false
+        property bool fotosPendientes: false
+        readonly property int pendientes: cloudProjectsModel.layerObserver.deltaFileWrapper ? cloudProjectsModel.layerObserver.deltaFileWrapper.count : 0
+        readonly property bool desactualizado: cloudProjectsModel.currentProject ? cloudProjectsModel.currentProject.isProjectOutdated : false
+        readonly property string texto: {
+          if (!cloudProjectsModel.currentProject) {
+            return '';
+          }
+          if (desactualizado) {
+            return 'Proyecto nuevo · toca para sincronizar';
+          }
+          if (pendientes > 0) {
+            return (fallo ? 'No subió · ' : '') + pendientes + ' por subir';
+          }
+          if (fotosPendientes) {
+            return 'Fotografías por subir';
+          }
+          return '';
+        }
+
+        function revisarFotos() {
+          fotosPendientes = cloudConnection.username !== '' && QfCloudUtils.hasPendingAttachments(cloudConnection.username);
+        }
+
+        onPendientesChanged: {
+          if (pendientes === 0) {
+            fallo = false;
+          }
+        }
+
+        Timer {
+          interval: 20000
+          repeat: true
+          running: cloudProjectsModel.currentProject !== null && cloudProjectsModel.currentProject !== undefined
+          triggeredOnStart: true
+          onTriggered: estadoDeSubida.revisarFotos()
+        }
+
+        Rectangle {
+          id: pastilla
+          anchors.verticalCenter: parent.verticalCenter
+          height: etiqueta.implicitHeight + 12
+          width: etiqueta.implicitWidth + 24
+          radius: height / 2
+          color: estadoDeSubida.desactualizado ? QfTheme.mainColor : estadoDeSubida.fallo ? QfTheme.errorColor : QfTheme.toolButtonBackgroundColor
+
+          Text {
+            id: etiqueta
+            anchors.centerIn: parent
+            text: estadoDeSubida.texto
+            font: QfTheme.tipFont
+            color: QfTheme.toolButtonColor
+          }
+
+          MouseArea {
+            anchors.fill: parent
+            onClicked: qfieldCloudPopup.show()
+          }
+        }
+      }
+
       QfActionButton {
         id: closeMeasureTool
         visible: stateMachine.state === 'measure'
@@ -5359,7 +5428,11 @@ ApplicationWindow {
 
     onLoginFailed: function (reason) {
       qfieldCloudStatus.refresh();
-      displayToast(reason);
+      // aosenuma: los reintentos automáticos no llenan la pantalla de avisos
+      if (!reintentoDeSesion.propio) {
+        displayToast(reason);
+      }
+      reintentoDeSesion.propio = false;
     }
 
     onIsReachableChanged: {
@@ -5368,6 +5441,25 @@ ApplicationWindow {
         if (cloudProjectId) {
           cloudConnection.login();
         }
+      }
+    }
+  }
+
+  // aosenuma: si la sesión se cayó por la red, se vuelve a entrar sola cada minuto mientras haya un proyecto de
+  // la nube abierto y una sesión guardada. Sin esto la subida automática se quedaba parada hasta que alguien
+  // abriera la pantalla de la nube.
+  Timer {
+    id: reintentoDeSesion
+    property bool propio: false
+    interval: 60000
+    repeat: true
+    // Con proveedor (Google) solo se reintenta si su sesión sigue guardada: sin ella, entrar abre el navegador, y
+    // eso lo decide la persona, no un reloj.
+    running: cloudConnection.status === QfCloudConnection.Disconnected && (cloudConnection.provider !== '' ? cloudConnection.hasProviderConfiguration : cloudConnection.hasToken)
+    onTriggered: {
+      if (QfCloudUtils.getProjectId(qgisProject.fileName)) {
+        propio = true;
+        cloudConnection.login();
       }
     }
   }
@@ -5409,6 +5501,8 @@ ApplicationWindow {
     }
 
     onPushFinished: (projectId, isDownloadingProject, hasError, errorString) => {
+      estadoDeSubida.fallo = hasError;
+      estadoDeSubida.revisarFotos();
       if (hasError) {
         qfieldCloudStatus.refresh();
         displayToast(qsTr("Changes failed to reach QFieldCloud: %1").arg(errorString), 'error');

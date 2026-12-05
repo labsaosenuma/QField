@@ -313,12 +313,8 @@ QList<QfAuthenticationProvider> QfCloudConnection::availableProviders() const
 
 void QfCloudConnection::getServerInformation()
 {
-  if ( !mAvailableProviders.isEmpty() )
-  {
-    mAvailableProviders.clear();
-    emit availableProvidersChanged();
-  }
-
+  // aosenuma: la lista de proveedores (el botón de Google) no se borra antes de preguntar. Sin señal la pregunta
+  // falla y la pantalla se quedaba solo con usuario y contraseña, que las cuentas de Google no tienen.
   mIsFetchingAvailableProviders = true;
   emit isFetchingAvailableProvidersChanged();
 
@@ -346,8 +342,21 @@ void QfCloudConnection::getServerInformation()
         return;
       }
 
+      // aosenuma: sin respuesta del servidor se usan los proveedores de la última vez que sí respondió
+      if ( mAvailableProviders.isEmpty() )
+      {
+        const QVariantList recordados = QSettings().value( QStringLiteral( "/QFieldCloud/authProviders/%1" ).arg( mUrl ) ).toList();
+        for ( const QVariant &provider : recordados )
+        {
+          const QVariantMap providerDetails = provider.toMap();
+          const QString providerId = providerDetails.value( QStringLiteral( "id" ) ).toString();
+          mAvailableProviders[providerId] = QfAuthenticationProvider( providerId, providerDetails.value( QStringLiteral( "name" ) ).toString(), providerDetails );
+        }
+      }
+
       mIsFetchingAvailableProviders = false;
       emit isFetchingAvailableProvidersChanged();
+      emit availableProvidersChanged();
       return;
     }
 
@@ -362,6 +371,8 @@ void QfCloudConnection::getServerInformation()
     }
 
     const QVariantList providers = payload.value( QStringLiteral( "auth_providers" ) ).toList();
+    mAvailableProviders.clear();
+    QSettings().setValue( QStringLiteral( "/QFieldCloud/authProviders/%1" ).arg( mUrl ), providers );
     for ( const QVariant &provider : providers )
     {
       const QVariantMap providerDetails = provider.toMap();
@@ -493,8 +504,14 @@ void QfCloudConnection::login( const QString &password )
           emit loginFailed( message );
         }
 
-        if ( !mProvider.isEmpty() && !mProviderConfigId.isEmpty() )
+        // aosenuma: la sesión del proveedor (Google) solo se descarta cuando el servidor la rechaza (400/401) dos
+        // veces seguidas. Antes cualquier fallo la borraba, también una red caída o lenta: bastaba un mal rato de
+        // señal para que el teléfono pidiera la cuenta otra vez, cosa que sin señal no se puede hacer.
+        const bool rechazada = httpCode == 400 || httpCode == 401;
+        mSsoRejections = rechazada ? mSsoRejections + 1 : 0;
+        if ( !mProvider.isEmpty() && !mProviderConfigId.isEmpty() && rechazada && mSsoRejections >= 2 )
         {
+          mSsoRejections = 0;
           QgsApplication::authManager()->removeAuthenticationConfig( mProviderConfigId );
           mProviderConfigId.clear();
           QSettings().remove( "/QFieldCloud/providerConfigId" );
@@ -541,6 +558,7 @@ void QfCloudConnection::login( const QString &password )
 
     saveCookies();
 
+    mSsoRejections = 0;
     setStatus( ConnectionStatus::LoggedIn );
   } );
 }
