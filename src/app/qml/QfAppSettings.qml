@@ -24,6 +24,7 @@ Page {
   property alias numericalDigitizingInformation: registry.numericalDigitizingInformation
   property alias showBookmarks: registry.showBookmarks
   property alias nativeCamera2: registry.nativeCamera2
+  property alias aosenumaOriginalPhotos: registry.aosenumaOriginalPhotos
   property alias digitizingVolumeKeys: registry.digitizingVolumeKeys
   property alias autoSave: registry.autoSave
   property alias fingerTapDigitizing: registry.fingerTapDigitizing
@@ -129,6 +130,9 @@ Page {
     property bool numericalDigitizingInformation: false
     property bool showBookmarks: true
     property bool nativeCamera2: false
+    // aosenuma: el usuario decide la calidad de subida de las fotografías. Apagado (por omisión) la app las
+    // aligera; encendido se guardan tal como salen de la cámara. Lo lee QfFileUtils con esta misma clave.
+    property bool aosenumaOriginalPhotos: false
     property bool digitizingVolumeKeys: platformUtilities.capabilities & QfPlatformUtilities.VolumeKeys
     property bool autoSave: false
     property bool fingerTapDigitizing: false
@@ -283,6 +287,13 @@ Page {
       title: qsTr("Use native camera")
       description: qsTr("If enabled, the native camera provided by the operating system will be used.")
       settingAlias: "nativeCamera2"
+      isVisible: true
+    }
+    ListElement {
+      // aosenuma: la calidad de subida de las fotografías la decide el usuario.
+      title: qsTr("Fotografías en calidad original")
+      description: qsTr("Apagado: la app aligera cada fotografía para que suba rápido. Encendido: se guarda y se sube tal como sale de la cámara; ocupa más datos y tarda más.")
+      settingAlias: "aosenumaOriginalPhotos"
       isVisible: true
     }
     ListElement {

@@ -30,6 +30,7 @@
 #include <QMimeDatabase>
 #include <QPainter>
 #include <QPainterPath>
+#include <QSettings>
 #include <QStandardPaths>
 #include <qgis.h>
 #include <qgsapplication.h>
@@ -341,9 +342,22 @@ QString QfFileUtils::fileEtag( const QString &fileName, int partSize )
   return QString();
 }
 
+// aosenuma: el interruptor «Fotografías en calidad original» de los ajustes (QfAppSettings.qml guarda esta
+// misma clave). Apagado, la app aligera la fotografía; encendido, se conserva como sale de la cámara.
+static bool aosenumaOriginalPhotos()
+{
+  return QSettings().value( QStringLiteral( "aosenumaOriginalPhotos" ), false ).toBool();
+}
+
 void QfFileUtils::restrictImageSize( const QString &imagePath, int maximumWidthHeight )
 {
   if ( !QFileInfo::exists( imagePath ) )
+  {
+    return;
+  }
+
+  // aosenuma: en calidad original no se aplica el lado máximo del proyecto (ni su recompresión).
+  if ( aosenumaOriginalPhotos() )
   {
     return;
   }
@@ -532,7 +546,9 @@ void QfFileUtils::addImageStamp( const QString &imagePath, const QString &text, 
     const double textHeight = QgsTextRenderer::textHeight( context, format, text.split( QStringLiteral( "\n" ) ), Qgis::TextLayoutMode::Rectangle, nullptr, Qgis::TextRendererFlag::WrapLines, img.width() - 20 );
     QgsTextRenderer::drawText( QRectF( 10, img.height() - textHeight - 20, img.width() - 20, img.height() - 20 ), 0, horizontalAlignment, text.split( QStringLiteral( "\n" ) ), context, format, true, Qgis::TextVerticalAlignment::Top, Qgis::TextRendererFlag::WrapLines );
 
-    img.save( imagePath, nullptr, 90 );
+    // aosenuma: el sello obliga a codificar de nuevo; en calidad original se usa la más alta que ya usa la
+    // app al reescribir una fotografía (95, la del normalizador de orientación).
+    img.save( imagePath, nullptr, aosenumaOriginalPhotos() ? 95 : 90 );
 
     for ( const QString &key : metadata.keys() )
     {

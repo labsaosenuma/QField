@@ -5313,9 +5313,10 @@ ApplicationWindow {
       }
 
       function onShowLoginBrowser(url) {
-        // aosenuma: en Android el proveedor se abre dentro de la app. Con el navegador de fuera la app pasa a segundo
-        // plano, Android detiene su bucle de eventos y nadie escucha la vuelta del proveedor (localhost:7070).
-        if (qfieldAuthRequestHandler.isProjectLoading || Qt.platform.os === "android") {
+        // aosenuma: en el teléfono el proveedor se abre dentro de la app. Con el navegador de fuera la app pasa a segundo
+        // plano, el sistema detiene su bucle de eventos y nadie escucha la vuelta del proveedor (localhost:7070); en
+        // iOS, además, el navegador de fuera ni siquiera llega a abrirse y la entrada se queda cargando.
+        if (qfieldAuthRequestHandler.isProjectLoading || Qt.platform.os === "android" || Qt.platform.os === "ios") {
           browserPopup.url = url;
           browserPopup.fullscreen = false;
           browserPopup.clearCookiesOnOpen = true;
