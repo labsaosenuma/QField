@@ -721,7 +721,7 @@ QfEditorWidgetBase {
         const filepath = QfStringUtils.replaceFilenameTags(getResourceFilePath(), path);
         platformUtilities.renameFile(path, prefixToRelativePath + filepath);
         if (!QfFileUtils.mimeTypeName(path).startsWith("video/")) {
-          const maximumWidhtHeight = iface.readProjectNumEntry("qfieldsync", "maximumImageWidthHeight", 0);
+          const maximumWidhtHeight = iface.readProjectNumEntry("qfieldsync", "maximumImageWidthHeight", 2560) // aosenuma: si el proyecto no fija un lado máximo, 2560 px;
           if (maximumWidhtHeight > 0) {
             QfFileUtils.restrictImageSize(prefixToRelativePath + filepath, maximumWidhtHeight);
           }
@@ -739,7 +739,7 @@ QfEditorWidgetBase {
     target: __resourceSource
     function onResourceReceived(path) {
       if (path) {
-        const maximumWidhtHeight = iface.readProjectNumEntry("qfieldsync", "maximumImageWidthHeight", 0);
+        const maximumWidhtHeight = iface.readProjectNumEntry("qfieldsync", "maximumImageWidthHeight", 2560) // aosenuma: si el proyecto no fija un lado máximo, 2560 px;
         if (maximumWidhtHeight > 0) {
           QfFileUtils.restrictImageSize(prefixToRelativePath + path, maximumWidhtHeight);
         }
