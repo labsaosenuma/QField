@@ -1355,6 +1355,14 @@ bool QfCloudProjectsFilterModel::filterAcceptsRow( int source_row, const QModelI
     return false;
   }
 
+  // aosenuma: la app solo muestra los proyectos de aosenuma labs, que son de la cuenta «admin_campo» (no hay
+  // organización). El servidor ya limita la lista a los proyectos donde la persona colabora: la brigada ve el del
+  // piloto y quien prueba ve también su copia de pruebas. Esto deja fuera los públicos y los de cualquier otra cuenta.
+  if ( project->owner().compare( QStringLiteral( "admin_campo" ), Qt::CaseInsensitive ) != 0 )
+  {
+    return false;
+  }
+
   if ( mShowLocalOnly && project->localPath().isEmpty() )
   {
     return false;

@@ -75,7 +75,8 @@ Page {
         Layout.leftMargin: 68
         visible: !connectionSettings.visible
         boundsBehavior: Flickable.StopAtBounds
-        model: cloudProjectsModel.hasTemplates && !filterModel.showLocalOnly ? [qsTr("Projects"), qsTr("Templates")] : [qsTr("Projects")]
+        // aosenuma: sin pestaña de plantillas; en campo no se crean proyectos.
+        model: [qsTr("Projects")]
 
         Material.accent: cloudProjectsModel.hasTemplates ? QfTheme.mainColor : QfTheme.mainTextColor
         highlight: Item {
@@ -661,21 +662,11 @@ Page {
               } else if (table.model.isSearching) {
                 labelText = isTemplate ? qsTr("Searching for templates...") : qsTr("Searching for projects...");
               } else if (searchBar.searchTerm.trim() !== "") {
-                labelText = isTemplate ? qsTr("No templates found.") : qsTr("No cloud projects found.");
-                const parameters = projectFilter.getQueryParametersFromString(searchBar.searchTerm);
-                if (parameters["includePublic"] === false) {
-                  labelText += "\n\n";
-                  if (cloudConnection.url == cloudConnection.defaultUrl) {
-                    labelText += isTemplate ? qsTr("Try to %1include public templates%2 and see what the community has to offer.").arg("<a href=\"#includePublic\">").arg("</a>") : qsTr("Try to %1include public projects%2 and see what the community has to offer.").arg("<a href=\"#includePublic\">").arg("</a>");
-                  } else {
-                    labelText += isTemplate ? qsTr("Try to %1include public templates%2.").arg("<a href=\"#includePublic\">").arg("</a>") : qsTr("Try to %1include public projects%2.").arg("<a href=\"#includePublic\">").arg("</a>");
-                  }
-                }
-              } else {
+                // aosenuma: sin sugerir proyectos públicos; la app solo muestra los de aosenuma labs.
                 labelText = qsTr("No cloud projects found.");
-                if (Qt.platform !== "ios") {
-                  labelText += "\n\n" + qsTr("To get started, %1read the documentation%2.").arg("<a href=\"https://docs.qfield.org/get-started/tutorials/get-started-qfc/\">").arg("</a>");
-                }
+              } else {
+                // aosenuma: en vez de mandar a la documentación de QField, se dice qué hacer.
+                labelText = "Tu cuenta todavía no tiene el proyecto de campo de aosenuma labs.\n\nPide al equipo de aosenuma que te agregue como colaborador y vuelve a cargar la lista.";
               }
               return labelText;
             }
@@ -892,6 +883,8 @@ Page {
 
     MenuItem {
       id: cloneProject
+      // aosenuma: clonar crearía otro proyecto en el servidor; en campo solo se usa el de aosenuma labs.
+      visible: false
 
       font: QfTheme.defaultFont
       width: parent.width

@@ -225,8 +225,9 @@ ApplicationWindow {
     }
   }
 
+  // aosenuma: sin atajo para abrir archivos locales; solo se usa el proyecto de aosenuma labs de la nube.
   Shortcut {
-    enabled: keyHandler.focus || welcomeScreen.focus
+    enabled: false
     sequence: "Ctrl+O"
     onActivated: {
       welcomeScreen.showLocalDataPicker();

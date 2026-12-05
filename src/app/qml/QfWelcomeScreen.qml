@@ -548,10 +548,13 @@ Page {
               onClicked: showQFieldCloudScreen()
             }
 
+            // aosenuma: solo se trabaja con el proyecto de aosenuma labs que baja de la nube. Se esconden «Proyectos
+            // locales» (abre o importa cualquier archivo) y «Crear proyecto»; con ancho 0 no dejan hueco en la fila.
             QfWelcomeAction {
               id: welcomeActionLocalProjects
               objectName: "welcomeActionLocalProjects"
-              width: welcomeActionsContainer.itemWidth
+              visible: false
+              width: visible ? welcomeActionsContainer.itemWidth : 0
               iconSource: QfTheme.getThemeVectorIcon("ic_folder_open_black_24dp")
               iconColor: QfTheme.mainColor
               label: qsTr("Local projects and\n datasets")
@@ -564,7 +567,8 @@ Page {
             QfWelcomeAction {
               id: welcomeActionNewProject
               objectName: "welcomeActionNewProject"
-              width: welcomeActionsContainer.itemWidth
+              visible: false
+              width: visible ? welcomeActionsContainer.itemWidth : 0
               iconSource: QfTheme.getThemeVectorIcon("ic_add_white_24dp")
               iconColor: QfTheme.mainColor
               label: qsTr("Create new\nproject")

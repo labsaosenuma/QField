@@ -125,8 +125,9 @@ else()
   set(WITH_SENTRY 0)
 endif()
 
+# aosenuma: sin proyectos de ejemplo; la app solo trae el proyecto de aosenuma labs desde la nube.
 set(WITH_SAMPLE_PROJECTS
-    ON
+    OFF
     CACHE BOOL "Enable sample projects")
 
 if (WITH_SAMPLE_PROJECTS AND WITH_APP)
