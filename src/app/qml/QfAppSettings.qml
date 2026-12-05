@@ -137,6 +137,18 @@ Page {
     property bool enableMapRotation: true
     property double quality: 1.0
     property bool previewJobsEnabled: true
+    // aosenuma: on 4 GB phones the system kills the app for low memory. Every drawn layer keeps a
+    // full-screen image, plus eight half-size previews around the view; a lighter canvas is applied
+    // once (the user can still raise it in the settings).
+    property bool aosenumaLightCanvasApplied: false
+
+    Component.onCompleted: {
+      if (!aosenumaLightCanvasApplied) {
+        quality = 0.75;
+        previewJobsEnabled = false;
+        aosenumaLightCanvasApplied = true;
+      }
+    }
 
     property bool snapToCommonAngleIsEnabled: false
     property bool snapToCommonAngleIsRelative: true

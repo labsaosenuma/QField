@@ -327,6 +327,8 @@ QgisMobileapp::QgisMobileapp( QgsApplication *app, QObject *parent )
 
   // Set GDAL option to fix loading of datasets within ZIP containers
   CPLSetConfigOption( "CPL_ZIP_ENCODING", "UTF-8" );
+  // aosenuma: GDAL's block cache defaults to 5% of the RAM; cap it so the offline base image cannot grow it.
+  CPLSetConfigOption( "GDAL_CACHEMAX", "32" );
 
   connect( QgsApplication::instance(), &QGuiApplication::applicationStateChanged, this, []( Qt::ApplicationState state ) {
     switch ( state )

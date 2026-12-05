@@ -17,6 +17,7 @@ echo "Package name ${APP_PACKAGE_NAME}"
 cmake -S "${SOURCE_DIR}" \
 	-B "${CMAKE_BUILD_DIR}" \
 	-G Ninja \
+	-D CMAKE_BUILD_TYPE="${CMAKE_BUILD_TYPE:-Release}" \
 	-D VCPKG_TARGET_TRIPLET="${triplet}" \
 	-D ANDROID_NDK_VERSION="${ANDROID_NDK_VERSION}" \
 	-D ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT}" \
