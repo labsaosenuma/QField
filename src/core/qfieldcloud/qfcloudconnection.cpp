@@ -919,8 +919,19 @@ void QfCloudConnection::setAuthenticationDetails( QNetworkRequest &request )
       configMap["redirectHost"] = QString( "localhost" );
       configMap["redirectPort"] = 7070;
       configMap["refreshTokenUrl"] = providerDetails.value( "refresh_token_url" ).toString();
-      configMap["requestTimeout"] = 30;
+      // aosenuma: quien entra en el teléfono tarda en escribir su cuenta; con 30 la app dejaba de escuchar la vuelta del
+      // proveedor antes de que terminara y el navegador acababa en «conexión rechazada» (localhost:7070).
+      configMap["requestTimeout"] = 120; // la espera real es cinco veces esto: 10 minutos
       configMap["requestUrl"] = providerDetails.value( "request_url" ).toString();
+      // aosenuma: Google sólo entrega un token de renovación si se le pide acceso sin conexión; sin él la sesión caduca
+      // en una hora y la app vuelve a pedir la cuenta a media jornada.
+      if ( providerDetails.value( "request_url" ).toString().contains( QStringLiteral( "accounts.google.com" ) ) )
+      {
+        QVariantMap queryPairs;
+        queryPairs["access_type"] = QStringLiteral( "offline" );
+        queryPairs["prompt"] = QStringLiteral( "consent" );
+        configMap["queryPairs"] = queryPairs;
+      }
       configMap["scope"] = providerDetails.value( "scope" ).toString();
       configMap["tokenUrl"] = providerDetails.value( "token_url" ).toString();
       configMap["version"] = 1;
