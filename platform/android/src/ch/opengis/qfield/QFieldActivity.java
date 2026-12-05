@@ -170,6 +170,31 @@ public class QFieldActivity extends QtActivity {
                     }
                 }
             });
+
+        pedirExencionDeBateria();
+    }
+
+    /**
+     * aosenuma: sin esta exencion el telefono duerme o congela la app con la
+     * pantalla apagada y lo capturado no sube (ni se graba el recorrido) hasta
+     * que alguien la vuelve a abrir. Se pide en cada arranque mientras falte;
+     * el dialogo es el del sistema y el usuario puede negarlo.
+     */
+    private void pedirExencionDeBateria() {
+        try {
+            android.os.PowerManager energia =
+                (android.os.PowerManager)getSystemService(Context.POWER_SERVICE);
+            if (energia == null ||
+                energia.isIgnoringBatteryOptimizations(getPackageName())) {
+                return;
+            }
+            Intent pedir = new Intent(
+                Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                Uri.parse("package:" + getPackageName()));
+            startActivity(pedir);
+        } catch (Exception e) {
+            Log.w("QField", "No se pudo pedir la exencion de bateria: " + e);
+        }
     }
 
     @Override
