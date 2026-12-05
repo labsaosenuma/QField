@@ -300,7 +300,9 @@
                     application still try to draw after
                     "applicationStateChanged(Qt::ApplicationSuspended)"
                     signal is sent! -->
-      <meta-data android:name="android.app.background_running" android:value="false"/>
+      <!-- aosenuma: true para que la subida automatica siga con la pantalla apagada o la app en segundo
+           plano (con false Qt detiene el ciclo de eventos y lo capturado espera a que alguien abra la app). -->
+      <meta-data android:name="android.app.background_running" android:value="true"/>
       <!-- Background running -->
     </activity>
 
