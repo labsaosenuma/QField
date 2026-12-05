@@ -84,7 +84,9 @@ bool QfScreenDimmer::eventFilter( QObject *obj, QEvent *event )
     {
       QfPlatformUtilities::instance()->restoreBrightness();
       mDimmed = false;
-      return true;
+      // aosenuma: the touch that wakes the dimmed screen used to be swallowed, so the first tap on a
+      // button after a minute of idle did nothing (and the rest of that touch arrived orphaned).
+      // Restore the brightness and let the event through.
     }
   }
 

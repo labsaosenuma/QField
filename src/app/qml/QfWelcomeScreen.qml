@@ -32,6 +32,16 @@ Page {
     property string baseMapProject: ''
     property string defaultProject: ''
     property bool loadProjectOnLaunch: false
+    // aosenuma: when the phone kills the app in the field (low memory), reopening must land on the
+    // project, not on this screen. Turned on once; the user can still switch it off below.
+    property bool aosenumaReopenApplied: false
+
+    Component.onCompleted: {
+      if (!aosenumaReopenApplied) {
+        loadProjectOnLaunch = true;
+        aosenumaReopenApplied = true;
+      }
+    }
   }
 
   Rectangle {
