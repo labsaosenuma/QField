@@ -172,7 +172,9 @@ int main( int argc, char **argv )
   // Read settings, use a dummy app to get access to QSettings
   QCoreApplication *dummyApp = new QCoreApplication( argc, argv );
   const QSettings settings;
-  const QString customLanguage = settings.value( "/customLanguage", QString() ).toString();
+  // aosenuma: la app siempre va en español de México, sin importar el idioma del teléfono ni uno elegido antes.
+  // «es_MX» carga la traducción «es» (no hay una propia de México) y da los formatos de México, como el punto decimal.
+  const QString customLanguage = QStringLiteral( "es_MX" );
 
   QfPlatformUtilities *platformUtils = QfPlatformUtilities::instance();
   platformUtils->initSystem();

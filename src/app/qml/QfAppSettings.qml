@@ -795,7 +795,9 @@ Page {
                 }
               }
 
+              // aosenuma: el idioma está fijo en español (ver main.cpp); no se ofrece cambiarlo.
               Label {
+                visible: false
                 Layout.fillWidth: true
                 text: qsTr("Language:")
                 font: QfTheme.defaultFont
@@ -806,6 +808,7 @@ Page {
 
               QfComboBox {
                 id: languageComboBox
+                visible: false
                 enabled: true
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
@@ -842,6 +845,7 @@ Page {
               }
 
               Label {
+                visible: false
                 text: qsTr("Found a missing or incomplete language? %1Join the translator community.%2").arg('<a href="https://explore.transifex.com/opengisch/qfield-for-qgis/">').arg('</a>')
                 font: QfTheme.tipFont
                 color: QfTheme.secondaryTextColor
