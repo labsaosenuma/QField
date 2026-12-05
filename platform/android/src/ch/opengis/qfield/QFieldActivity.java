@@ -172,6 +172,17 @@ public class QFieldActivity extends QtActivity {
             });
 
         pedirExencionDeBateria();
+        QFieldLatido.alArrancar(this);
+    }
+
+    @Override
+    protected void onDestroy() {
+        // aosenuma: solo un cierre a proposito cancela el aviso; si el sistema
+        // mata el proceso esto no corre y la alarma pendiente avisa.
+        if (isFinishing()) {
+            QFieldLatido.alCerrar(this);
+        }
+        super.onDestroy();
     }
 
     /**
