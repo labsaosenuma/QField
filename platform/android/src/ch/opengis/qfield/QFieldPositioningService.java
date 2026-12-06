@@ -62,7 +62,7 @@ public class QFieldPositioningService extends QtService {
         Intent intent = new Intent(context, QFieldPositioningService.class);
         context.startForegroundService(intent);
         // aosenuma: protege tambien al proceso principal (ver QFieldKeepAliveService)
-        QFieldKeepAliveService.start(context);
+        QFieldKeepAliveService.retener(context, "posicion");
     }
 
     public static void stopQFieldPositioningService(Context context) {
@@ -73,7 +73,7 @@ public class QFieldPositioningService extends QtService {
             getInstance().cancelNotification();
         }
         context.stopService(intent);
-        QFieldKeepAliveService.stop(context);
+        QFieldKeepAliveService.soltar(context, "posicion");
     }
 
     public static void triggerShowNotification(String message,

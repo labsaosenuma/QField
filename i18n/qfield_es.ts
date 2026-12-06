@@ -4621,7 +4621,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message numerus="yes">
         <source>Auto-upload every %n minute(s)</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>Subida automática cada %n minuto</numerusform><numerusform>Subida automática cada %n minutos</numerusform><numerusform>Subida automática cada %n minutos</numerusform></translation>
     </message>
     <message>
         <source>The current project does not allow for auto-upload to be turned off</source>

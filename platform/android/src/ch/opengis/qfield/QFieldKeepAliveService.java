@@ -30,6 +30,24 @@ public class QFieldKeepAliveService extends Service {
     private static final String CHANNEL_ID = "qfield_service_03";
     private static final int NOTIFICATION_ID = 103;
 
+    // Quien pide la proteccion: "posicion" (el recorrido) o "selector" (la app
+    // abrio el selector de archivos, la galeria o la camara del telefono; en
+    // equipos de 4 GB Android cerraba la app en cuanto se abria, y lo capturado
+    // en el formulario se perdia). El servicio vive mientras quede alguno.
+    private static final java.util.Set<String> motivos = new java.util.HashSet<>();
+
+    public static synchronized void retener(Context context, String motivo) {
+        motivos.add(motivo);
+        start(context);
+    }
+
+    public static synchronized void soltar(Context context, String motivo) {
+        motivos.remove(motivo);
+        if (motivos.isEmpty()) {
+            stop(context);
+        }
+    }
+
     public static void start(Context context) {
         try {
             context.startForegroundService(

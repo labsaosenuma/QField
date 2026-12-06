@@ -948,6 +948,7 @@ public class QFieldActivity extends QtActivity {
                           "Camera temporary file uri: " + fileURI.toString());
                     intent.putExtra(MediaStore.EXTRA_OUTPUT, fileURI);
                     Log.d("QField", "Camera intent starting");
+                    QFieldKeepAliveService.retener(this, "selector"); // aosenuma
                     startActivityForResult(intent, CAMERA_RESOURCE);
                 }
             } catch (IOException e) {
@@ -978,6 +979,7 @@ public class QFieldActivity extends QtActivity {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         }
         Log.d("QField", "Gallery intent starting");
+        QFieldKeepAliveService.retener(this, "selector"); // aosenuma
         startActivityForResult(intent, GALLERY_RESOURCE);
         return;
     }
@@ -995,6 +997,7 @@ public class QFieldActivity extends QtActivity {
         intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false);
         intent.setType(mimeType);
         Log.d("QField", "File picker intent starting");
+        QFieldKeepAliveService.retener(this, "selector"); // aosenuma
         startActivityForResult(intent, FILE_PICKER_RESOURCE);
         return;
     }
@@ -1389,6 +1392,10 @@ public class QFieldActivity extends QtActivity {
 
     protected void onActivityResult(int requestCode, int resultCode,
                                     Intent data) {
+        if (requestCode == CAMERA_RESOURCE || requestCode == GALLERY_RESOURCE ||
+            requestCode == FILE_PICKER_RESOURCE) {
+            QFieldKeepAliveService.soltar(this, "selector"); // aosenuma
+        }
         if (requestCode == CAMERA_RESOURCE) {
             if (resultCode == RESULT_OK && resourceTempFilePath != null) {
                 File file = new File(resourceTempFilePath);
