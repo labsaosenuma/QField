@@ -3960,11 +3960,11 @@ Cancelar para hacer una búsqueda mínima de dispositivos en su lugar.</translat
     </message>
     <message numerus="yes">
         <source>Should the %n selected bookmark(s) really be deleted?</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>¿Borrar el marcador seleccionado?</numerusform><numerusform>¿Borrar los %n marcadores seleccionados?</numerusform><numerusform>¿Borrar los %n marcadores seleccionados?</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>Deleted %n bookmark(s)</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>%n marcador borrado</numerusform><numerusform>%n marcadores borrados</numerusform><numerusform>%n marcadores borrados</numerusform></translation>
     </message>
     <message>
         <source>Orange</source>
@@ -4514,7 +4514,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message numerus="yes">
         <source>%n change(s)</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>%n cambio</numerusform><numerusform>%n cambios</numerusform><numerusform>%n cambios</numerusform></translation>
     </message>
     <message>
         <source>Geometry modified</source>
@@ -4733,15 +4733,15 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message numerus="yes">
         <source>%n addition(s)</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>%n registro nuevo</numerusform><numerusform>%n registros nuevos</numerusform><numerusform>%n registros nuevos</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n edit(s)</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>%n cambio</numerusform><numerusform>%n cambios</numerusform><numerusform>%n cambios</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n deletion(s)</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>%n borrado</numerusform><numerusform>%n borrados</numerusform><numerusform>%n borrados</numerusform></translation>
     </message>
 </context>
 <context>
@@ -5260,15 +5260,15 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message numerus="yes">
         <source>%n feature(s) created</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>%n registro creado</numerusform><numerusform>%n registros creados</numerusform><numerusform>%n registros creados</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n feature(s) edited</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>%n registro editado</numerusform><numerusform>%n registros editados</numerusform><numerusform>%n registros editados</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n feature(s) deleted</source>
-        <translation type="unfinished"><numerusform /><numerusform /><numerusform /></translation>
+        <translation><numerusform>%n registro borrado</numerusform><numerusform>%n registros borrados</numerusform><numerusform>%n registros borrados</numerusform></translation>
     </message>
     <message>
         <source>%1 in layer %2</source>

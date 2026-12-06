@@ -27,6 +27,14 @@ Popup {
 
   onAboutToShow: currentDateTime = new Date()
 
+  // aosenuma: con el panel abierto, «hace un momento» y «Faltan fotografías por subir» se quedaban como al abrirlo.
+  Timer {
+    interval: 15000
+    repeat: true
+    running: popup.visible
+    onTriggered: popup.currentDateTime = new Date()
+  }
+
   onAboutToHide: {
     pendingAction = "";
     pendingCreationTitle = "";
