@@ -790,8 +790,15 @@ QfEditorWidgetBase {
     }
   }
 
-  function attachFile() {
+  // aosenuma: al cerrarse la camara, la galeria o la grabadora el foco volvia al ultimo campo de texto que se toco y
+  // el teclado se abria solo, tapando el formulario. Antes de abrirlas el foco se deja en este campo, que no escribe.
+  function soltarTeclado() {
+    forceActiveFocus();
     Qt.inputMethod.hide();
+  }
+
+  function attachFile() {
+    soltarTeclado();
     platformUtilities.requestStoragePermission();
     const filepath = getResourceFilePath();
     if (documentViewer == QfEditorWidgetExternalResource.DocumentAudio) {
@@ -802,7 +809,7 @@ QfEditorWidgetBase {
   }
 
   function attachGallery() {
-    Qt.inputMethod.hide();
+    soltarTeclado();
     platformUtilities.requestStoragePermission();
     const filepath = getResourceFilePath();
     if (documentViewer == QfEditorWidgetExternalResource.DocumentVideo) {
@@ -813,7 +820,7 @@ QfEditorWidgetBase {
   }
 
   function capturePhoto() {
-    Qt.inputMethod.hide();
+    soltarTeclado();
     if (platformUtilities.capabilities & QfPlatformUtilities.NativeCamera && settings.valueBool("nativeCamera2", true) && !iface.readProjectBoolEntry("qfieldsync", "forceStamping")) {
       let filepath = getResourceFilePath();
       // Pictures taken by cameras will always be JPG
@@ -827,7 +834,7 @@ QfEditorWidgetBase {
   }
 
   function captureVideo() {
-    Qt.inputMethod.hide();
+    soltarTeclado();
     if (platformUtilities.capabilities & QfPlatformUtilities.NativeCamera && settings.valueBool("nativeCamera2", true)) {
       let filepath = getResourceFilePath();
       // Video taken by cameras will always be MP4
@@ -841,7 +848,7 @@ QfEditorWidgetBase {
   }
 
   function captureAudio() {
-    Qt.inputMethod.hide();
+    soltarTeclado();
     audioRecorderLoader.active = true;
   }
 
