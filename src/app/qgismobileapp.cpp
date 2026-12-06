@@ -491,8 +491,8 @@ void QgisMobileapp::onAfterFirstRendering()
         }
         else
         {
-          const QString lastProjectFilePath = settings.value( QStringLiteral( "QField/lastProjectFilePath" ), QString() ).toString();
-          if ( !lastProjectFilePath.isEmpty() && QFileInfo::exists( lastProjectFilePath ) )
+          const QString lastProjectFilePath = QfFileUtils::lastProjectFilePath();
+          if ( !lastProjectFilePath.isEmpty() )
           {
             loadProjectFile( lastProjectFilePath );
           }

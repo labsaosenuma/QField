@@ -41,6 +41,12 @@ class QFIELD_CORE_EXPORT QfFileUtils : public QObject
     ~QfFileUtils() = default;
 
     //! Returns the mimetype of a filepath as string
+    /**
+     * aosenuma: ruta del ultimo proyecto abierto, o vacia si ya no existe. En iOS la carpeta de datos de la app
+     * cambia de nombre al reinstalar o restaurar; la ruta guardada se vuelve a anclar a la carpeta actual.
+     */
+    static QString lastProjectFilePath();
+
     Q_INVOKABLE static QString mimeTypeName( const QString &filePath );
     //! Returns TRUE if the provided mimetype is a supported image
     Q_INVOKABLE static bool isImageMimeTypeSupported( const QString &mimeType );

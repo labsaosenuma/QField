@@ -30,6 +30,7 @@
 #include <QMimeDatabase>
 #include <QPainter>
 #include <QPainterPath>
+#include <QRegularExpression>
 #include <QSettings>
 #include <QStandardPaths>
 #include <qgis.h>
@@ -1047,4 +1048,28 @@ QVariantMap QfFileUtils::deleteFiles( const QStringList &filePaths )
   }
 
   return results;
+}
+
+QString QfFileUtils::lastProjectFilePath()
+{
+  QSettings settings;
+  const QString saved = settings.value( QStringLiteral( "QField/lastProjectFilePath" ), QString() ).toString();
+  if ( saved.isEmpty() || QFileInfo::exists( saved ) )
+  {
+    return saved;
+  }
+
+  // aosenuma: .../Containers/Data/Application/<UUID>/Documents/... -> misma ruta bajo la carpeta actual de la app
+  static const QRegularExpression container( QStringLiteral( "/Containers/Data/Application/[0-9A-Fa-f-]{36}(/.+)$" ) );
+  const QRegularExpressionMatch match = container.match( saved );
+  if ( match.hasMatch() )
+  {
+    const QString moved = QDir::homePath() + match.captured( 1 );
+    if ( QFileInfo::exists( moved ) )
+    {
+      settings.setValue( QStringLiteral( "QField/lastProjectFilePath" ), moved );
+      return moved;
+    }
+  }
+  return QString();
 }

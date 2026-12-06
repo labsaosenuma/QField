@@ -200,8 +200,7 @@ bool QfAppInterface::hasProjectOnLaunch() const
   {
     if ( QSettings().value( "/QField/loadProjectOnLaunch", true ).toBool() )
     {
-      const QString lastProjectFilePath = QSettings().value( QStringLiteral( "QField/lastProjectFilePath" ), QString() ).toString();
-      if ( !lastProjectFilePath.isEmpty() && QFileInfo::exists( lastProjectFilePath ) )
+      if ( !QfFileUtils::lastProjectFilePath().isEmpty() )
       {
         return true;
       }
