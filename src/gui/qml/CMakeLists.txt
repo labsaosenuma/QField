@@ -60,6 +60,7 @@ set(QFIELD_GUI_QML_FILES
     QfPositioningInformationView.qml
     QfPositioningNtripSettings.qml
     QfPositioningPreciseView.qml
+    QfPreguntasCampoSeccion.qml
     QfProcessingAlgorithmForm.qml
     QfProcessingAlgorithmPreview.qml
     QfProcessingAlgorithmsList.qml

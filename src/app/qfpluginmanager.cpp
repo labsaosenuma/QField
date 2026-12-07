@@ -19,6 +19,7 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
@@ -544,6 +545,13 @@ QString QfPluginManager::findProjectPlugin( const QString &projectPath )
   {
     if ( QFileInfo::exists( possiblePluginPath ) )
     {
+      // aosenuma: el complemento de «preguntas y notas de campo» es para la QField oficial; esta app ya lo trae
+      // integrado en el formulario, así que se ignora sin pedir permiso.
+      QFile archivo( possiblePluginPath );
+      if ( archivo.open( QIODevice::ReadOnly ) && archivo.read( 2048 ).contains( "aosenuma:preguntas-de-campo-oficial" ) )
+      {
+        return QString();
+      }
       return possiblePluginPath;
     }
   }

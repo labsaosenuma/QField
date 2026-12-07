@@ -236,6 +236,17 @@ Page {
                 objectName: "fieldRepeater"
                 delegate: fieldItem
               }
+
+              // aosenuma: preguntas y notas agregadas en campo, al final de la última pestaña.
+              Loader {
+                width: content.width
+                active: preguntasCampo.disponible && (!form.model.hasTabs || contentIndex === tabRow.count - 1)
+                sourceComponent: QfPreguntasCampoSeccion {
+                  width: content.width
+                  estado: preguntasCampo
+                  editable: form.state === 'Add' || form.state === 'Edit'
+                }
+              }
             }
           }
         }
@@ -990,6 +1001,12 @@ Page {
     if (!model.constraintsHardValid) {
       return false;
     }
+    // aosenuma: las preguntas de campo obligatorias detienen el guardado, como las del formulario.
+    const faltan = preguntasCampo.faltantes();
+    if (faltan.length > 0) {
+      displayToast(qsTr("Falta responder: %1").arg(faltan.join(", ")), 'error');
+      return false;
+    }
     aboutToSave();
     master.ignoreChanges = true;
     let isSuccess = false;
@@ -1016,8 +1033,122 @@ Page {
     if (!isSuccess && !errorPushed) {
       displayToast(qsTr('Unable to save changes'), 'error');
     }
+    if (isSuccess && !preguntasCampo.persistir()) {
+      displayToast(qsTr("El registro se guardó, pero no las preguntas ni las notas de campo"), 'error');
+    }
     return isSuccess;
   }
+
+  /**
+   * aosenuma: lo agregado en campo para el registro abierto (ver QfPreguntasCampo). Se carga al cambiar de registro,
+   * no al cambiar un valor, para no perder lo contestado antes de guardar.
+   */
+  QtObject {
+    id: preguntasCampo
+
+    property bool disponible: false
+    property var lista: []
+    property var respuestas: ({})
+    property var notasGuardadas: []
+    property var notasNuevas: []
+    property string registro: ''
+    property string capa: ''
+    readonly property string usuario: cloudConnection && cloudConnection.username ? cloudConnection.username : ''
+
+    function capaActual() {
+      return form.model && form.model.featureModel ? form.model.featureModel.currentLayer : null;
+    }
+
+    function cargar(siempre) {
+      const capaAbierta = capaActual();
+      const listo = !!qgisProject && !!capaAbierta && QfPreguntasCampo.disponible(qgisProject, capaAbierta);
+      const clave = listo ? QfPreguntasCampo.claveDeCapa(capaAbierta) : '';
+      const nuevo = listo ? QfPreguntasCampo.registroDe(capaAbierta, form.model.featureModel.feature) : '';
+      if (!siempre && listo === disponible && clave === capa && nuevo === registro)
+        return;
+      disponible = listo;
+      capa = clave;
+      registro = nuevo;
+      if (!listo) {
+        lista = [];
+        respuestas = {};
+        notasGuardadas = [];
+        notasNuevas = [];
+        return;
+      }
+      lista = QfPreguntasCampo.preguntas(qgisProject, capaAbierta, usuario);
+      const guardado = QfPreguntasCampo.guardado(qgisProject, registro);
+      respuestas = Object.assign({}, guardado.respuestas);
+      notasGuardadas = guardado.notas;
+      notasNuevas = [];
+    }
+
+    function responder(id, valor) {
+      const r = Object.assign({}, respuestas);
+      r[id] = valor;
+      respuestas = r;
+    }
+
+    function agregarNota(texto) {
+      notasNuevas = notasNuevas.concat([texto]);
+    }
+
+    function quitarNota(i) {
+      const n = notasNuevas.slice();
+      n.splice(i, 1);
+      notasNuevas = n;
+    }
+
+    function crear(etiqueta, opciones, obligatoria, alcance) {
+      const capaAbierta = capaActual();
+      const id = QfPreguntasCampo.crearPregunta(qgisProject, capaAbierta, etiqueta, opciones, obligatoria, alcance, usuario);
+      if (id === '')
+        return false;
+      lista = QfPreguntasCampo.preguntas(qgisProject, capaAbierta, usuario);
+      return true;
+    }
+
+    function faltantes() {
+      if (!disponible)
+        return [];
+      return lista.filter(p => p.obligatoria && (respuestas[p.id] || '') === '').map(p => p.etiqueta);
+    }
+
+    function persistir() {
+      if (!disponible)
+        return true;
+      const capaAbierta = capaActual();
+      registro = QfPreguntasCampo.registroDe(capaAbierta, form.model.featureModel.feature);
+      const etiquetas = {};
+      const valores = {};
+      for (const p of lista) {
+        etiquetas[p.id] = p.etiqueta;
+        if (p.id in respuestas)
+          valores[p.id] = respuestas[p.id] || '';
+      }
+      if (registro === '')
+        return Object.keys(valores).every(k => valores[k] === '') && notasNuevas.length === 0;
+      const bien = QfPreguntasCampo.guardar(qgisProject, capaAbierta, registro, valores, etiquetas, notasNuevas, usuario);
+      if (bien)
+        cargar(true);
+      return bien;
+    }
+  }
+
+  Connections {
+    target: form.model ? form.model.featureModel : null
+
+    function onFeatureChanged() {
+      preguntasCampo.cargar(false);
+    }
+
+    function onCurrentLayerChanged() {
+      preguntasCampo.cargar(false);
+    }
+  }
+
+  onStateChanged: preguntasCampo.cargar(false)
+  Component.onCompleted: preguntasCampo.cargar(false)
 
   function cancel() {
     if (form.state === 'Add' && featureCreated) {

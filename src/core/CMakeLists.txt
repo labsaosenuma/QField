@@ -15,6 +15,7 @@ set(QFIELD_CORE_SRCS
     utils/qfprocessingutils.cpp
     utils/qfprojectutils.cpp
     utils/qfcloudutils.cpp
+    utils/qfpreguntascampo.cpp
     utils/qfrelationutils.cpp
     utils/qfsnappingutils.cpp
     utils/qfstringutils.cpp
@@ -132,6 +133,7 @@ set(QFIELD_CORE_HDRS
     utils/qfprocessingutils.h
     utils/qfprojectutils.h
     utils/qfcloudutils.h
+    utils/qfpreguntascampo.h
     utils/qfrelationutils.h
     utils/qfsnappingutils.h
     utils/qfstringutils.h

@@ -99,6 +99,7 @@
 #include "utils/qfpositioningutils.h"
 #include "utils/qfprocessingutils.h"
 #include "utils/qfprojectutils.h"
+#include "utils/qfpreguntascampo.h"
 #include "utils/qfrelationutils.h"
 #include "utils/qfsnappingutils.h"
 #include "utils/qfstringutils.h"
@@ -226,6 +227,7 @@ namespace QfCore
     REGISTER_SINGLETON( "org.qfield.core", QfProcessingUtils, "QfProcessingUtils" );
     REGISTER_SINGLETON( "org.qfield.core", QfProjectUtils, "QfProjectUtils" );
     REGISTER_SINGLETON( "org.qfield.core", QfCloudUtils, "QfCloudUtils" );
+    REGISTER_SINGLETON( "org.qfield.core", QfPreguntasCampo, "QfPreguntasCampo" );
     REGISTER_SINGLETON( "org.qfield.core", QfRelationUtils, "QfRelationUtils" );
     REGISTER_SINGLETON( "org.qfield.core", QfStringUtils, "QfStringUtils" );
     REGISTER_SINGLETON( "org.qfield.core", QfUrlUtils, "QfUrlUtils" );
