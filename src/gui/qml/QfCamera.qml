@@ -54,6 +54,15 @@ Popup {
   signal finished(string path)
   signal canceled
 
+  // aosenuma: enciende el posicionamiento si está apagado y lo avisa. TRUE si lo encendió.
+  function encenderUbicacion() {
+    if (typeof positioningSettings === 'undefined' || !positioningSettings || positioningSettings.positioningActivated)
+      return false;
+    positioningSettings.positioningActivated = true;
+    displayToast(qsTr("Se encendió la ubicación (GPS): las fotos la necesitan"));
+    return true;
+  }
+
   x: 0
   y: 0
   width: mainWindow.width
@@ -85,6 +94,10 @@ Popup {
     userMirror = false;
 
     captureLoaderActivated = false;
+
+    // aosenuma: el geoetiquetado va siempre encendido y la cámara necesita la ubicación; si está apagada, se enciende.
+    cameraSettings.geoTagging = true;
+    encenderUbicacion();
 
     if (cameraPermission.status === Qt.PermissionStatus.Undetermined) {
       cameraPermission.request();
@@ -632,8 +645,12 @@ Popup {
                   if (!currentPath || currentPath === "")
                     return;
                   if (cameraItem.state == "PhotoPreview") {
-                    if ((cameraSettings.geoTagging || iface.readProjectBoolEntry("qfieldsync", "forceStamping")) && positionSource.active) {
+                    // aosenuma: geoetiquetado siempre encendido; si no hubo posición al tomarla, se avisa.
+                    if (positionSource.active) {
                       QfFileUtils.addImageMetadata(currentPath, currentPosition);
+                    }
+                    if (!positionSource.active || !currentPosition.latitudeValid || !currentPosition.longitudeValid) {
+                      displayToast(qsTr("La foto se guardó sin ubicación: enciende el GPS"), 'warning');
                     }
                     if (cameraSettings.stamping || iface.readProjectBoolEntry("qfieldsync", "forceStamping")) {
                       stampExpressionEvaluator.expressionText = iface.readProjectEntry("qfieldsync", "stampingDetailsTemplate", stampExpressionEvaluator.defaultTextTemplate);
@@ -1032,13 +1049,14 @@ Popup {
         padding: 2
 
         iconSource: positionSource.active ? QfTheme.getThemeVectorIcon("ic_geotag_white_24dp") : QfTheme.getThemeVectorIcon("ic_geotag_missing_white_24dp")
-        iconColor: cameraSettings.geoTagging ? QfTheme.mainColor : QfTheme.toolButtonColor
+        iconColor: QfTheme.mainColor
         bgcolor: QfTheme.toolButtonBackgroundSemiOpaqueColor
         round: true
 
+        // aosenuma: no se apaga; tocarlo solo lo recuerda y enciende la ubicación si hace falta.
         onClicked: {
-          cameraSettings.geoTagging = !cameraSettings.geoTagging;
-          displayToast(cameraSettings.geoTagging ? qsTr("Geotagging enabled") : qsTr("Geotagging disabled"));
+          if (!cameraItem.encenderUbicacion())
+            displayToast(positionSource.active ? qsTr("El geoetiquetado va siempre encendido en esta app") : qsTr("El geoetiquetado va siempre encendido, pero falta la señal de GPS"));
         }
       }
 

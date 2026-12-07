@@ -16,6 +16,7 @@
 #ifndef QFPREGUNTASCAMPO_H
 #define QFPREGUNTASCAMPO_H
 
+#include "qfgnsspositioninformation.h"
 #include "qfield_core_export.h"
 
 #include <QObject>
@@ -64,10 +65,17 @@ class QFIELD_CORE_EXPORT QfPreguntasCampo : public QObject
     static Q_INVOKABLE QVariantList preguntas( QgsProject *project, QgsVectorLayer *layer, const QString &usuario );
 
     /**
-     * Lo guardado para un registro: `respuestas` (mapa del id de la pregunta a su valor) y `notas` (lista de mapas con
-     * `texto`, `autor` y `hora`, en orden).
+     * Lo guardado para un registro: `respuestas` (mapa del id de la pregunta a su valor), `notas` (lista de mapas con
+     * `texto`, `autor` y `hora`, en orden) y `ubicaciones` (lista de mapas con `valor`, `pregunta`, `autor` y `hora`).
      */
     static Q_INVOKABLE QVariantMap guardado( QgsProject *project, const QString &registro );
+
+    /**
+     * La ubicación del teléfono lista para guardarse: un mapa con `valor` («lat, lon ±precisión m», WGS84 con 7
+     * decimales), `hora` (la del fix, en hora local con desfase) y `pregunta` («Ubicación marcada» si la marcó la
+     * persona, «Ubicación al crear el registro» si no). Vacío si la posición no es válida o tiene más de diez minutos.
+     */
+    static Q_INVOKABLE QVariantMap ubicacion( const QfGnssPositionInformation &posicion, bool marcada );
 
     /**
      * Crea una pregunta para la capa y la guarda de una vez, para que suba aunque se cancele el formulario.
@@ -76,10 +84,11 @@ class QFIELD_CORE_EXPORT QfPreguntasCampo : public QObject
     static Q_INVOKABLE QString crearPregunta( QgsProject *project, QgsVectorLayer *layer, const QString &etiqueta, const QStringList &opciones, bool obligatoria, const QString &alcance, const QString &usuario );
 
     /**
-     * Guarda las respuestas (id de la pregunta → valor; un valor vacío borra la respuesta) y agrega las notas nuevas
-     * de un registro. Devuelve FALSE si algo no se pudo guardar.
+     * Guarda las respuestas (id de la pregunta → valor; un valor vacío borra la respuesta) y agrega las notas y las
+     * ubicaciones nuevas de un registro (cada ubicación: `valor`, `pregunta` y `hora`, como las da ubicacion()).
+     * Devuelve FALSE si algo no se pudo guardar.
      */
-    static Q_INVOKABLE bool guardar( QgsProject *project, QgsVectorLayer *layer, const QString &registro, const QVariantMap &respuestas, const QVariantMap &etiquetas, const QStringList &notas, const QString &usuario );
+    static Q_INVOKABLE bool guardar( QgsProject *project, QgsVectorLayer *layer, const QString &registro, const QVariantMap &respuestas, const QVariantMap &etiquetas, const QStringList &notas, const QVariantList &ubicaciones, const QString &usuario );
 
     //! Nombres de las dos tablas en el proyecto del servidor.
     static const QString CAPA_PREGUNTAS;

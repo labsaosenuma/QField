@@ -20,6 +20,7 @@
 #include <QJsonDocument>
 #include <QUuid>
 #include <algorithm>
+#include <cmath>
 #include <qgsexpression.h>
 #include <qgsfeatureiterator.h>
 #include <qgsfeaturerequest.h>
@@ -47,12 +48,21 @@ namespace
     return nullptr;
   }
 
-  //! La hora del teléfono con su desfase, p. ej. 2026-12-07T11:30:00-06:00.
-  QString ahora()
+  //! Un momento en la hora del teléfono con su desfase, p. ej. 2026-12-07T11:30:00-06:00.
+  QString horaLocal( const QDateTime &momento )
   {
-    const QDateTime local = QDateTime::currentDateTime();
+    const QDateTime local = momento.toLocalTime();
     return local.toOffsetFromUtc( local.offsetFromUtc() ).toString( Qt::ISODate );
   }
+
+  QString ahora()
+  {
+    return horaLocal( QDateTime::currentDateTime() );
+  }
+
+  //! Las filas de respuestas_campo que no son respuesta a una pregunta.
+  bool esNota( const QString &tipo ) { return tipo == QLatin1String( "nota" ); }
+  bool esUbicacion( const QString &tipo ) { return tipo == QLatin1String( "ubicacion" ); }
 
   QString texto( const QgsFeature &f, const QString &campo )
   {
@@ -175,6 +185,7 @@ QVariantMap QfPreguntasCampo::guardado( QgsProject *project, const QString &regi
 {
   QVariantMap respuestas;
   QVariantList notas;
+  QVariantList ubicaciones;
   QgsVectorLayer *capa = tabla( project, CAPA_RESPUESTAS );
   if ( capa && !registro.isEmpty() )
   {
@@ -190,7 +201,18 @@ QVariantMap QfPreguntasCampo::guardado( QgsProject *project, const QString &regi
     } );
     for ( const QgsFeature &fila : std::as_const( filas ) )
     {
-      if ( texto( fila, QStringLiteral( "tipo" ) ) == QLatin1String( "nota" ) )
+      const QString tipo = texto( fila, QStringLiteral( "tipo" ) );
+      if ( esUbicacion( tipo ) )
+      {
+        QVariantMap lugar;
+        lugar[QStringLiteral( "valor" )] = texto( fila, QStringLiteral( "valor" ) );
+        lugar[QStringLiteral( "pregunta" )] = texto( fila, QStringLiteral( "pregunta" ) );
+        lugar[QStringLiteral( "autor" )] = texto( fila, QStringLiteral( "capturado_por" ) );
+        lugar[QStringLiteral( "hora" )] = texto( fila, QStringLiteral( "capturado_en" ) );
+        if ( !lugar[QStringLiteral( "valor" )].toString().trimmed().isEmpty() )
+          ubicaciones << lugar;
+      }
+      else if ( esNota( tipo ) )
       {
         QVariantMap nota;
         nota[QStringLiteral( "texto" )] = texto( fila, QStringLiteral( "valor" ) );
@@ -208,6 +230,29 @@ QVariantMap QfPreguntasCampo::guardado( QgsProject *project, const QString &regi
   QVariantMap salida;
   salida[QStringLiteral( "respuestas" )] = respuestas;
   salida[QStringLiteral( "notas" )] = notas;
+  salida[QStringLiteral( "ubicaciones" )] = ubicaciones;
+  return salida;
+}
+
+QVariantMap QfPreguntasCampo::ubicacion( const QfGnssPositionInformation &posicion, bool marcada )
+{
+  QVariantMap salida;
+  if ( !posicion.latitudeValid() || !posicion.longitudeValid() )
+    return salida;
+  const double lat = posicion.latitude(), lon = posicion.longitude();
+  if ( !std::isfinite( lat ) || !std::isfinite( lon ) || std::abs( lat ) > 90 || std::abs( lon ) > 180 || ( lat == 0 && lon == 0 ) )
+    return salida;
+  const QDateTime fix = posicion.utcDateTime();
+  // Una posición vieja (el GPS se quedó sin señal) no dice dónde se está ahora.
+  if ( fix.isValid() && std::abs( fix.secsTo( QDateTime::currentDateTimeUtc() ) ) > 600 )
+    return salida;
+
+  QString valor = QStringLiteral( "%1, %2" ).arg( QString::number( lat, 'f', 7 ), QString::number( lon, 'f', 7 ) );
+  if ( posicion.haccValid() && std::isfinite( posicion.hacc() ) )
+    valor += QStringLiteral( " ±%1 m" ).arg( std::lround( posicion.hacc() ) );
+  salida[QStringLiteral( "valor" )] = valor;
+  salida[QStringLiteral( "hora" )] = fix.isValid() ? horaLocal( fix ) : ahora();
+  salida[QStringLiteral( "pregunta" )] = marcada ? QStringLiteral( "Ubicación marcada" ) : QStringLiteral( "Ubicación al crear el registro" );
   return salida;
 }
 
@@ -246,7 +291,7 @@ QString QfPreguntasCampo::crearPregunta( QgsProject *project, QgsVectorLayer *la
   return asentar( capa, yaEditaba ) ? id : QString();
 }
 
-bool QfPreguntasCampo::guardar( QgsProject *project, QgsVectorLayer *layer, const QString &registro, const QVariantMap &respuestas, const QVariantMap &etiquetas, const QStringList &notas, const QString &usuario )
+bool QfPreguntasCampo::guardar( QgsProject *project, QgsVectorLayer *layer, const QString &registro, const QVariantMap &respuestas, const QVariantMap &etiquetas, const QStringList &notas, const QVariantList &ubicaciones, const QString &usuario )
 {
   QgsVectorLayer *capa = tabla( project, CAPA_RESPUESTAS );
   if ( !capa || !layer || registro.isEmpty() )
@@ -259,8 +304,11 @@ bool QfPreguntasCampo::guardar( QgsProject *project, QgsVectorLayer *layer, cons
     QgsFeatureIterator it = capa->getFeatures( QgsFeatureRequest( QgsExpression( QgsExpression::createFieldEqualityExpression( QStringLiteral( "id_registro" ), registro ) ) ) );
     QgsFeature f;
     while ( it.nextFeature( f ) )
-      if ( texto( f, QStringLiteral( "tipo" ) ) != QLatin1String( "nota" ) )
+    {
+      const QString tipo = texto( f, QStringLiteral( "tipo" ) );
+      if ( !esNota( tipo ) && !esUbicacion( tipo ) )
         filas << f;
+    }
     std::sort( filas.begin(), filas.end(), []( const QgsFeature &a, const QgsFeature &b ) {
       return texto( a, QStringLiteral( "capturado_en" ) ) < texto( b, QStringLiteral( "capturado_en" ) );
     } );
@@ -273,7 +321,12 @@ bool QfPreguntasCampo::guardar( QgsProject *project, QgsVectorLayer *layer, cons
     if ( !n.trimmed().isEmpty() )
       notasLimpias << n.trimmed();
 
-  bool hayCambios = !notasLimpias.isEmpty();
+  QList<QVariantMap> ubicacionesLimpias;
+  for ( const QVariant &u : ubicaciones )
+    if ( !u.toMap().value( QStringLiteral( "valor" ) ).toString().trimmed().isEmpty() )
+      ubicacionesLimpias << u.toMap();
+
+  bool hayCambios = !notasLimpias.isEmpty() || !ubicacionesLimpias.isEmpty();
   for ( auto it = respuestas.constBegin(); it != respuestas.constEnd(); ++it )
   {
     const QString valor = it.value().toString().trimmed();
@@ -294,7 +347,7 @@ bool QfPreguntasCampo::guardar( QgsProject *project, QgsVectorLayer *layer, cons
   const int iEn = capa->fields().indexOf( QStringLiteral( "capturado_en" ) );
   bool bien = true;
 
-  auto nueva = [&]( const QString &tipo, const QString &idPregunta, const QString &pregunta, const QString &valor ) {
+  auto nueva = [&]( const QString &tipo, const QString &idPregunta, const QString &pregunta, const QString &valor, const QString &cuando = QString() ) {
     QgsFeature f( capa->fields() );
     f.setAttribute( QStringLiteral( "uuid" ), QUuid::createUuid().toString() );
     f.setAttribute( QStringLiteral( "capa_id" ), claveDeCapa( layer ) );
@@ -307,7 +360,7 @@ bool QfPreguntasCampo::guardar( QgsProject *project, QgsVectorLayer *layer, cons
       f.setAttribute( QStringLiteral( "pregunta" ), pregunta );
     f.setAttribute( QStringLiteral( "valor" ), valor );
     f.setAttribute( QStringLiteral( "capturado_por" ), usuario );
-    f.setAttribute( QStringLiteral( "capturado_en" ), hora );
+    f.setAttribute( QStringLiteral( "capturado_en" ), cuando.isEmpty() ? hora : cuando );
     bien = capa->addFeature( f ) && bien;
   };
 
@@ -335,6 +388,8 @@ bool QfPreguntasCampo::guardar( QgsProject *project, QgsVectorLayer *layer, cons
   }
   for ( const QString &nota : std::as_const( notasLimpias ) )
     nueva( QStringLiteral( "nota" ), QString(), QString(), nota );
+  for ( const QVariantMap &u : std::as_const( ubicacionesLimpias ) )
+    nueva( QStringLiteral( "ubicacion" ), QString(), u.value( QStringLiteral( "pregunta" ) ).toString(), u.value( QStringLiteral( "valor" ) ).toString().trimmed(), u.value( QStringLiteral( "hora" ) ).toString() );
 
   if ( !bien )
   {

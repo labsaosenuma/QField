@@ -6,8 +6,8 @@ import org.qfield.core
 import org.qfield.gui
 
 /**
- * aosenuma: al final del formulario, las preguntas que la brigada agregó en campo para esta capa, las notas del
- * registro y el botón «Agregar pregunta o nota». El estado vive en el formulario (`estado`), porque esta sección solo
+ * aosenuma: al final del formulario, las preguntas que la brigada agregó en campo para esta capa, las notas y las
+ * ubicaciones del teléfono guardadas con el registro, y el botón «Agregar pregunta, nota o ubicación». El estado vive en el formulario (`estado`), porque esta sección solo
  * se arma al llegar a la última pestaña y lo contestado no debe perderse ni saltarse la revisión de obligatorias.
  *
  * \ingroup qml_gui
@@ -41,7 +41,7 @@ Column {
 
   Label {
     width: seccion.ancho
-    visible: estado.lista.length > 0 || estado.notasGuardadas.length > 0 || estado.notasNuevas.length > 0
+    visible: estado.lista.length > 0 || estado.notasGuardadas.length > 0 || estado.notasNuevas.length > 0 || estado.ubicacionesGuardadas.length > 0 || estado.ubicacionesNuevas.length > 0
     text: qsTr("Agregado en campo")
     font: QfTheme.strongFont
     color: QfTheme.mainColor
@@ -139,11 +139,62 @@ Column {
     }
   }
 
+  Repeater {
+    model: estado.ubicacionesGuardadas
+
+    delegate: Column {
+      width: seccion.ancho
+      spacing: 0
+
+      required property var modelData
+
+      Label {
+        width: parent.width
+        text: qsTr("Ubicación del teléfono · %1").arg(modelData.valor)
+        font: QfTheme.defaultFont
+        color: QfTheme.mainTextColor
+        wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+      }
+      Label {
+        width: parent.width
+        text: [modelData.pregunta, modelData.autor, seccion.horaCorta(modelData.hora)].filter(t => !!t).join(" · ")
+        font: QfTheme.tipFont
+        color: QfTheme.secondaryTextColor
+        wrapMode: Text.WordWrap
+      }
+    }
+  }
+
+  Repeater {
+    model: estado.ubicacionesNuevas
+
+    delegate: RowLayout {
+      width: seccion.ancho
+
+      required property var modelData
+      required property int index
+
+      Label {
+        Layout.fillWidth: true
+        text: qsTr("Ubicación del teléfono · %1").arg(modelData.valor) + "  " + qsTr("(nueva, se guarda con el registro)")
+        font: QfTheme.defaultFont
+        color: QfTheme.mainTextColor
+        wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+      }
+      QfToolButton {
+        iconSource: QfTheme.getThemeVectorIcon('ic_close_white_24dp')
+        iconColor: QfTheme.mainTextColor
+        bgcolor: "transparent"
+        onClicked: estado.quitarUbicacion(index)
+      }
+    }
+  }
+
   QfButton {
     id: botonAgregar
     visible: seccion.editable
     width: seccion.ancho
-    text: qsTr("Agregar pregunta o nota")
+    text: qsTr("Agregar pregunta, nota o ubicación")
     bgcolor: "transparent"
     color: QfTheme.mainColor
     borderColor: QfTheme.mainColor
@@ -175,6 +226,16 @@ Column {
       onTriggered: {
         textoNota.text = '';
         dialogoNota.open();
+      }
+    }
+    MenuItem {
+      text: qsTr("Ubicación del teléfono")
+      font: QfTheme.defaultFont
+      height: 48
+      leftPadding: 10
+      onTriggered: {
+        if (estado.marcarUbicacion())
+          displayToast(qsTr("Ubicación marcada: se guarda con el registro"));
       }
     }
   }

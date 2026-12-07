@@ -1011,6 +1011,7 @@ Page {
     master.ignoreChanges = true;
     let isSuccess = false;
     let errorPushed = false;
+    const creando = form.state === 'Add' && !featureCreated;
     if (form.state === 'Add' && !featureCreated) {
       if (!model.featureModel.featureAdditionLocked) {
         isSuccess = model.create();
@@ -1033,8 +1034,12 @@ Page {
     if (!isSuccess && !errorPushed) {
       displayToast(qsTr('Unable to save changes'), 'error');
     }
+    // aosenuma: un registro nuevo lleva la ubicación del teléfono, aunque nadie haya encendido el geoetiquetado.
+    const conUbicacion = isSuccess && creando && preguntasCampo.ubicacionAlCrear();
     if (isSuccess && !preguntasCampo.persistir()) {
       displayToast(qsTr("El registro se guardó, pero no las preguntas ni las notas de campo"), 'error');
+    } else if (isSuccess && creando && preguntasCampo.disponible && !conUbicacion) {
+      displayToast(qsTr("El registro se guardó sin la ubicación del teléfono: enciende el GPS y márcala al final del formulario, en «Ubicación del teléfono»"), 'warning');
     }
     return isSuccess;
   }
@@ -1051,6 +1056,8 @@ Page {
     property var respuestas: ({})
     property var notasGuardadas: []
     property var notasNuevas: []
+    property var ubicacionesGuardadas: []
+    property var ubicacionesNuevas: []
     property string registro: ''
     property string capa: ''
     readonly property string usuario: cloudConnection && cloudConnection.username ? cloudConnection.username : ''
@@ -1074,6 +1081,8 @@ Page {
         respuestas = {};
         notasGuardadas = [];
         notasNuevas = [];
+        ubicacionesGuardadas = [];
+        ubicacionesNuevas = [];
         return;
       }
       lista = QfPreguntasCampo.preguntas(qgisProject, capaAbierta, usuario);
@@ -1081,6 +1090,61 @@ Page {
       respuestas = Object.assign({}, guardado.respuestas);
       notasGuardadas = guardado.notas;
       notasNuevas = [];
+      ubicacionesGuardadas = guardado.ubicaciones;
+      ubicacionesNuevas = [];
+      if (form.state === 'Add')
+        encenderPosicionamiento(qsTr("Se encendió la ubicación (GPS): el registro y las fotos la necesitan"));
+    }
+
+    // La posición se lee de los objetos de la ventana principal; un formulario abierto fuera de ella no la tiene.
+    function posicionamientoEncendido() {
+      return typeof positionSource !== 'undefined' && !!positionSource && positionSource.active;
+    }
+
+    function encenderPosicionamiento(aviso) {
+      if (typeof positioningSettings === 'undefined' || !positioningSettings || positioningSettings.positioningActivated)
+        return false;
+      positioningSettings.positioningActivated = true;
+      displayToast(aviso);
+      return true;
+    }
+
+    // La ubicación actual del teléfono para guardarla ({valor, hora, pregunta}), o null si no hay señal.
+    function ubicacionActual(marcada) {
+      if (!posicionamientoEncendido())
+        return null;
+      const u = QfPreguntasCampo.ubicacion(positionSource.positionInformation, marcada);
+      return u && u.valor ? u : null;
+    }
+
+    // Botón «Ubicación»: queda pendiente y se guarda con el registro, como una nota.
+    function marcarUbicacion() {
+      if (encenderPosicionamiento(qsTr("Se encendió la ubicación: espera la señal y vuelve a tocar «Ubicación del teléfono»")))
+        return false;
+      const u = ubicacionActual(true);
+      if (!u) {
+        displayToast(qsTr("Todavía no hay señal de GPS: espera unos segundos, de preferencia al aire libre"), 'warning');
+        return false;
+      }
+      ubicacionesNuevas = ubicacionesNuevas.concat([u]);
+      return true;
+    }
+
+    function quitarUbicacion(i) {
+      const n = ubicacionesNuevas.slice();
+      n.splice(i, 1);
+      ubicacionesNuevas = n;
+    }
+
+    // Al crear el registro: su ubicación automática. FALSE si no hay señal (el registro se guarda igual).
+    function ubicacionAlCrear() {
+      if (!disponible || QfPreguntasCampo.registroDe(capaActual(), form.model.featureModel.feature) === '')
+        return false;
+      const u = ubicacionActual(false);
+      if (!u)
+        return false;
+      ubicacionesNuevas = ubicacionesNuevas.concat([u]);
+      return true;
     }
 
     function responder(id, valor) {
@@ -1127,8 +1191,8 @@ Page {
           valores[p.id] = respuestas[p.id] || '';
       }
       if (registro === '')
-        return Object.keys(valores).every(k => valores[k] === '') && notasNuevas.length === 0;
-      const bien = QfPreguntasCampo.guardar(qgisProject, capaAbierta, registro, valores, etiquetas, notasNuevas, usuario);
+        return Object.keys(valores).every(k => valores[k] === '') && notasNuevas.length === 0 && ubicacionesNuevas.length === 0;
+      const bien = QfPreguntasCampo.guardar(qgisProject, capaAbierta, registro, valores, etiquetas, notasNuevas, ubicacionesNuevas, usuario);
       if (bien)
         cargar(true);
       return bien;
