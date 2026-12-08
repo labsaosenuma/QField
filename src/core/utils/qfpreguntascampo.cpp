@@ -18,6 +18,7 @@
 #include <QDateTime>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QUuid>
 #include <algorithm>
 #include <cmath>
@@ -87,10 +88,45 @@ namespace
     return false;
   }
 
+  //! La configuración de una pregunta de números, o vacío si \a guardadas no es una.
+  QVariantMap numerosDe( const QString &guardadas )
+  {
+    const QJsonDocument json = QJsonDocument::fromJson( guardadas.toUtf8() );
+    if ( !json.isObject() || json.object().value( QStringLiteral( "tipo" ) ).toString() != QLatin1String( "numeros" ) )
+      return QVariantMap();
+    const QJsonObject o = json.object();
+    QVariantMap salida;
+    for ( const QString &clave : { QStringLiteral( "unidad" ), QStringLiteral( "elemento" ), QStringLiteral( "ayuda" ), QStringLiteral( "calculo" ), QStringLiteral( "campo_base" ) } )
+    {
+      const QString valor = o.value( clave ).toString().trimmed();
+      if ( !valor.isEmpty() )
+        salida[clave] = valor;
+    }
+    for ( const QString &clave : { QStringLiteral( "desde" ), QStringLiteral( "minimo" ), QStringLiteral( "maximo" ) } )
+    {
+      const QJsonValue v = o.value( clave );
+      bool esNumero = v.isDouble();
+      double numero = v.toDouble();
+      if ( v.isString() )
+        numero = v.toString().trimmed().replace( ',', '.' ).toDouble( &esNumero );
+      if ( esNumero && std::isfinite( numero ) )
+        salida[clave] = numero;
+    }
+    if ( !salida.contains( QStringLiteral( "elemento" ) ) )
+      salida[QStringLiteral( "elemento" )] = QStringLiteral( "Valor" );
+    if ( !salida.contains( QStringLiteral( "desde" ) ) )
+      salida[QStringLiteral( "desde" )] = 1;
+    else
+      salida[QStringLiteral( "desde" )] = static_cast<int>( std::lround( salida[QStringLiteral( "desde" )].toDouble() ) );
+    return salida;
+  }
+
   QStringList opcionesDe( const QString &guardadas )
   {
     QStringList salida;
     const QJsonDocument json = QJsonDocument::fromJson( guardadas.toUtf8() );
+    if ( json.isObject() )
+      return salida;
     if ( json.isArray() )
     {
       for ( const QJsonValue &v : json.array() )
@@ -172,7 +208,11 @@ QVariantList QfPreguntasCampo::preguntas( QgsProject *project, QgsVectorLayer *l
     QVariantMap pregunta;
     pregunta[QStringLiteral( "id" )] = texto( p, QStringLiteral( "uuid" ) );
     pregunta[QStringLiteral( "etiqueta" )] = texto( p, QStringLiteral( "etiqueta" ) ).trimmed();
-    pregunta[QStringLiteral( "opciones" )] = opcionesDe( texto( p, QStringLiteral( "opciones" ) ) );
+    const QString opciones = texto( p, QStringLiteral( "opciones" ) );
+    const QVariantMap numeros = numerosDe( opciones );
+    pregunta[QStringLiteral( "tipo" )] = numeros.isEmpty() ? QStringLiteral( "lista" ) : QStringLiteral( "numeros" );
+    pregunta[QStringLiteral( "opciones" )] = numeros.isEmpty() ? opcionesDe( opciones ) : QStringList();
+    pregunta[QStringLiteral( "numeros" )] = numeros;
     pregunta[QStringLiteral( "obligatoria" )] = p.attribute( QStringLiteral( "obligatoria" ) ).toBool();
     pregunta[QStringLiteral( "alcance" )] = texto( p, QStringLiteral( "alcance" ) );
     pregunta[QStringLiteral( "creada_por" )] = texto( p, QStringLiteral( "creada_por" ) );
@@ -256,6 +296,46 @@ QVariantMap QfPreguntasCampo::ubicacion( const QfGnssPositionInformation &posici
   return salida;
 }
 
+namespace
+{
+  QString crear( QgsVectorLayer *capa, QgsVectorLayer *layer, const QString &etiqueta, const QString &opciones, bool obligatoria, const QString &alcance, const QString &usuario )
+  {
+    bool yaEditaba = false;
+    if ( !editar( capa, yaEditaba ) )
+      return QString();
+
+    const QString id = QUuid::createUuid().toString();
+    QgsFeature f( capa->fields() );
+    f.setAttribute( QStringLiteral( "uuid" ), id );
+    f.setAttribute( QStringLiteral( "capa_id" ), QfPreguntasCampo::claveDeCapa( layer ) );
+    f.setAttribute( QStringLiteral( "capa" ), layer->name() );
+    f.setAttribute( QStringLiteral( "etiqueta" ), etiqueta.trimmed() );
+    f.setAttribute( QStringLiteral( "opciones" ), opciones );
+    f.setAttribute( QStringLiteral( "obligatoria" ), obligatoria ? 1 : 0 );
+    f.setAttribute( QStringLiteral( "alcance" ), alcance == QLatin1String( "propio" ) ? QStringLiteral( "propio" ) : QStringLiteral( "todos" ) );
+    f.setAttribute( QStringLiteral( "creada_por" ), usuario );
+    f.setAttribute( QStringLiteral( "creada_en" ), ahora() );
+    f.setAttribute( QStringLiteral( "activa" ), 1 );
+    if ( !capa->addFeature( f ) )
+    {
+      if ( !yaEditaba )
+        capa->rollBack();
+      return QString();
+    }
+    return asentar( capa, yaEditaba ) ? id : QString();
+  }
+
+  //! Un número escrito por la persona (acepta coma decimal), o NaN si no es un número.
+  double numeroDe( const QVariant &v )
+  {
+    if ( QgsVariantUtils::isNull( v ) )
+      return std::nan( "" );
+    bool bien = false;
+    const double numero = v.toString().trimmed().replace( ',', '.' ).toDouble( &bien );
+    return bien && std::isfinite( numero ) ? numero : std::nan( "" );
+  }
+} // namespace
+
 QString QfPreguntasCampo::crearPregunta( QgsProject *project, QgsVectorLayer *layer, const QString &etiqueta, const QStringList &opciones, bool obligatoria, const QString &alcance, const QString &usuario )
 {
   QgsVectorLayer *capa = tabla( project, CAPA_PREGUNTAS );
@@ -265,30 +345,56 @@ QString QfPreguntasCampo::crearPregunta( QgsProject *project, QgsVectorLayer *la
       limpias << o.trimmed();
   if ( !capa || !layer || etiqueta.trimmed().isEmpty() || limpias.isEmpty() )
     return QString();
+  return crear( capa, layer, etiqueta, QString::fromUtf8( QJsonDocument( QJsonArray::fromStringList( limpias ) ).toJson( QJsonDocument::Compact ) ), obligatoria, alcance, usuario );
+}
 
-  bool yaEditaba = false;
-  if ( !editar( capa, yaEditaba ) )
+QString QfPreguntasCampo::crearPreguntaDeNumeros( QgsProject *project, QgsVectorLayer *layer, const QString &etiqueta, const QVariantMap &numeros, bool obligatoria, const QString &alcance, const QString &usuario )
+{
+  QgsVectorLayer *capa = tabla( project, CAPA_PREGUNTAS );
+  if ( !capa || !layer || etiqueta.trimmed().isEmpty() )
     return QString();
 
-  const QString id = QUuid::createUuid().toString();
-  QgsFeature f( capa->fields() );
-  f.setAttribute( QStringLiteral( "uuid" ), id );
-  f.setAttribute( QStringLiteral( "capa_id" ), claveDeCapa( layer ) );
-  f.setAttribute( QStringLiteral( "capa" ), layer->name() );
-  f.setAttribute( QStringLiteral( "etiqueta" ), etiqueta.trimmed() );
-  f.setAttribute( QStringLiteral( "opciones" ), QString::fromUtf8( QJsonDocument( QJsonArray::fromStringList( limpias ) ).toJson( QJsonDocument::Compact ) ) );
-  f.setAttribute( QStringLiteral( "obligatoria" ), obligatoria ? 1 : 0 );
-  f.setAttribute( QStringLiteral( "alcance" ), alcance == QLatin1String( "propio" ) ? QStringLiteral( "propio" ) : QStringLiteral( "todos" ) );
-  f.setAttribute( QStringLiteral( "creada_por" ), usuario );
-  f.setAttribute( QStringLiteral( "creada_en" ), ahora() );
-  f.setAttribute( QStringLiteral( "activa" ), 1 );
-  if ( !capa->addFeature( f ) )
+  QJsonObject config;
+  config[QStringLiteral( "tipo" )] = QStringLiteral( "numeros" );
+  for ( const QString &clave : { QStringLiteral( "unidad" ), QStringLiteral( "elemento" ), QStringLiteral( "ayuda" ) } )
+  {
+    const QString valor = numeros.value( clave ).toString().trimmed();
+    if ( !valor.isEmpty() )
+      config[clave] = valor;
+  }
+  const double minimo = numeroDe( numeros.value( QStringLiteral( "minimo" ) ) );
+  const double maximo = numeroDe( numeros.value( QStringLiteral( "maximo" ) ) );
+  if ( std::isfinite( minimo ) && std::isfinite( maximo ) && minimo > maximo )
+    return QString();
+  if ( std::isfinite( minimo ) )
+    config[QStringLiteral( "minimo" )] = minimo;
+  if ( std::isfinite( maximo ) )
+    config[QStringLiteral( "maximo" )] = maximo;
+  return crear( capa, layer, etiqueta, QString::fromUtf8( QJsonDocument( config ).toJson( QJsonDocument::Compact ) ), obligatoria, alcance, usuario );
+}
+
+bool QfPreguntasCampo::borrarRegistro( QgsProject *project, const QString &registro )
+{
+  QgsVectorLayer *capa = tabla( project, CAPA_RESPUESTAS );
+  if ( !capa || registro.isEmpty() )
+    return false;
+  QgsFeatureIds filas;
+  QgsFeatureIterator it = capa->getFeatures( QgsFeatureRequest( QgsExpression( QgsExpression::createFieldEqualityExpression( QStringLiteral( "id_registro" ), registro ) ) ).setFlags( Qgis::FeatureRequestFlag::NoGeometry ) );
+  QgsFeature f;
+  while ( it.nextFeature( f ) )
+    filas << f.id();
+  if ( filas.isEmpty() )
+    return true;
+  bool yaEditaba = false;
+  if ( !editar( capa, yaEditaba ) )
+    return false;
+  if ( !capa->deleteFeatures( filas ) )
   {
     if ( !yaEditaba )
       capa->rollBack();
-    return QString();
+    return false;
   }
-  return asentar( capa, yaEditaba ) ? id : QString();
+  return asentar( capa, yaEditaba );
 }
 
 bool QfPreguntasCampo::guardar( QgsProject *project, QgsVectorLayer *layer, const QString &registro, const QVariantMap &respuestas, const QVariantMap &etiquetas, const QStringList &notas, const QVariantList &ubicaciones, const QString &usuario )

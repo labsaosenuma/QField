@@ -59,8 +59,14 @@ class QFIELD_CORE_EXPORT QfPreguntasCampo : public QObject
 
     /**
      * Las preguntas vigentes de una capa que ve \a usuario: las de todos y las suyas. Cada una es un mapa con
-     * `id`, `etiqueta`, `opciones` (lista de textos), `obligatoria`, `alcance` (`todos` o `propio`) y `creada_por`,
-     * en el orden en que se crearon.
+     * `id`, `etiqueta`, `tipo` (`lista` o `numeros`), `opciones` (lista de textos; vacía en las de números),
+     * `numeros` (en las de números: `unidad`, `elemento`, `desde`, `minimo`, `maximo`, `ayuda`, `calculo` y
+     * `campo_base`, los que traiga), `obligatoria`, `alcance` (`todos` o `propio`) y `creada_por`, en el orden en que
+     * se crearon.
+     *
+     * En la tabla, `opciones` de una pregunta de lista es una lista JSON; la de una pregunta de números es un objeto
+     * JSON con `"tipo": "numeros"` y su configuración. Su respuesta son los números con punto decimal separados por
+     * «; » (p. ej. «12.5; 8; 7»).
      */
     static Q_INVOKABLE QVariantList preguntas( QgsProject *project, QgsVectorLayer *layer, const QString &usuario );
 
@@ -82,6 +88,15 @@ class QFIELD_CORE_EXPORT QfPreguntasCampo : public QObject
      * Devuelve su id, o vacío si no se pudo.
      */
     static Q_INVOKABLE QString crearPregunta( QgsProject *project, QgsVectorLayer *layer, const QString &etiqueta, const QStringList &opciones, bool obligatoria, const QString &alcance, const QString &usuario );
+
+    /**
+     * Como crearPregunta(), pero la respuesta son uno o varios números. \a numeros trae lo que la persona llenó:
+     * `unidad`, `elemento` (cómo se llama cada valor, p. ej. «Tallo»), `minimo`, `maximo` y `ayuda`; todo opcional.
+     */
+    static Q_INVOKABLE QString crearPreguntaDeNumeros( QgsProject *project, QgsVectorLayer *layer, const QString &etiqueta, const QVariantMap &numeros, bool obligatoria, const QString &alcance, const QString &usuario );
+
+    //! Borra lo agregado en campo a un registro que se borró (respuestas, notas y ubicaciones). FALSE si no se pudo.
+    static Q_INVOKABLE bool borrarRegistro( QgsProject *project, const QString &registro );
 
     /**
      * Guarda las respuestas (id de la pregunta → valor; un valor vacío borra la respuesta) y agrega las notas y las

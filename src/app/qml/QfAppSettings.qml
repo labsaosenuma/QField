@@ -134,7 +134,9 @@ Page {
     // aligera; encendido se guardan tal como salen de la cámara. Lo lee QfFileUtils con esta misma clave.
     property bool aosenumaOriginalPhotos: false
     property bool digitizingVolumeKeys: platformUtilities.capabilities & QfPlatformUtilities.VolumeKeys
-    property bool autoSave: false
+    // aosenuma: el guardado automático va siempre encendido: cada dato se guarda en el teléfono en cuanto se escribe,
+    // así que un registro a medio llenar no se pierde aunque la app se cierre sola. No se puede apagar.
+    property bool autoSave: true
     property bool fingerTapDigitizing: false
     property bool mouseAsTouchScreen: false
     property bool enableInfoCollection: true
@@ -146,7 +148,15 @@ Page {
     // once (the user can still raise it in the settings).
     property bool aosenumaLightCanvasApplied: false
 
+    onAutoSaveChanged: {
+      if (!autoSave) {
+        autoSave = true;
+      }
+    }
+
     Component.onCompleted: {
+      // aosenuma: también en los teléfonos donde alguien lo había apagado.
+      autoSave = true;
       if (!aosenumaLightCanvasApplied) {
         quality = 0.75;
         previewJobsEnabled = false;
@@ -308,6 +318,9 @@ Page {
           setProperty(i, 'isVisible', platformUtilities.capabilities & QfPlatformUtilities.NativeCamera ? true : false);
         } else if (get(i).settingAlias === 'enableInfoCollection') {
           setProperty(i, 'isVisible', platformUtilities.capabilities & QfPlatformUtilities.SentryFramework ? true : false);
+        } else if (get(i).settingAlias === 'autoSave') {
+          // aosenuma: siempre encendido, no se ofrece apagarlo.
+          setProperty(i, 'isVisible', false);
         } else {
           setProperty(i, 'isVisible', true);
         }

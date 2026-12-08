@@ -3452,14 +3452,21 @@ ApplicationWindow {
                 digitizingFeature.geometry.applyRubberband();
                 digitizingFeature.applyGeometry();
               }
+              // aosenuma: si el formulario se quedó creyendo que ya creó un registro que no existe, se corrige antes de
+              // crear el siguiente (si no, el registro nuevo no se guarda ni recibe su ubicación y sus valores por omisión).
+              overlayFeatureFormDrawer.featureForm.corregirCreadoSinRegistro();
               if (!overlayFeatureFormDrawer.featureForm.featureCreated) {
                 overlayFeatureFormDrawer.featureModel.geometry = digitizingFeature.geometry;
                 overlayFeatureFormDrawer.featureModel.applyGeometry();
                 overlayFeatureFormDrawer.featureModel.resetAttributes();
-                if (overlayFeatureFormDrawer.featureForm.model.constraintsHardValid && !overlayFeatureFormDrawer.featureForm.featureAdditionLocked) {
+                if (overlayFeatureFormDrawer.featureForm.model.constraintsHardValid && !overlayFeatureFormDrawer.featureModel.featureAdditionLocked) {
                   // when the constrainst are fulfilled
                   // indirect action, no need to check for success and display a toast, the log is enough
                   overlayFeatureFormDrawer.featureForm.featureCreated = overlayFeatureFormDrawer.featureModel.create();
+                  // aosenuma: lo que el formulario hace al crear un registro (ubicación del teléfono, preguntas de campo).
+                  if (overlayFeatureFormDrawer.featureForm.featureCreated) {
+                    overlayFeatureFormDrawer.featureForm.registroCreado();
+                  }
                 }
               } else {
                 // indirect action, no need to check for success and display a toast, the log is enough
@@ -3471,7 +3478,9 @@ ApplicationWindow {
               if (overlayFeatureFormDrawer.featureForm.featureCreated) {
                 // delete the feature when the geometry gets invalid again
                 // indirect action, no need to check for success and display a toast, the log is enough
-                overlayFeatureFormDrawer.featureForm.featureCreated = !overlayFeatureFormDrawer.featureForm.deleteFeature();
+                // aosenuma: el formulario no tiene deleteFeature() (QField 4.3 lo llamaba ahí, fallaba y el formulario se
+                // quedaba con featureCreated encendido, así que el siguiente registro nuevo ya no se guardaba).
+                overlayFeatureFormDrawer.featureForm.featureCreated = !overlayFeatureFormDrawer.featureForm.borrarRegistroCreado();
               }
             }
           }
@@ -5147,6 +5156,12 @@ ApplicationWindow {
       } else {
         projectInfo.hasInsertRights = true;
         projectInfo.hasEditRights = true;
+      }
+      // aosenuma: el GPS desde que se abre el proyecto, no al abrir el formulario: el registro toma sus coordenadas al
+      // colocar el punto, antes de que el formulario se abra, y el GPS tarda en tener señal.
+      if (!positioningSettings.positioningActivated) {
+        positioningSettings.positioningActivated = true;
+        displayToast(qsTr("Se encendió la ubicación (GPS): los registros y las fotos la necesitan."));
       }
       if (stateMachine.state === "digitize" && !qfieldAuthRequestHandler.hasPendingAuthRequest) {
         dashBoard.ensureEditableLayerSelected();

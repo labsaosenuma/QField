@@ -56,8 +56,51 @@ Page {
   function requestCancel() {
     if (!qfieldSettings.autoSave) {
       cancelDialog.open();
+    } else if (form.state === 'Add' && !setupOnly) {
+      // aosenuma: con el guardado automático, el bote de basura de un registro nuevo lo borraba sin preguntar.
+      Qt.inputMethod.hide();
+      borrarNuevoDialog.open();
     } else {
       cancel();
+    }
+  }
+
+  /**
+   * aosenuma: error de QField 4.3 con el guardado automático. Si el formulario dice que ya creó su registro y el
+   * registro no tiene identificador (no existe), el siguiente guardado intentaría actualizar uno que no existe y el
+   * registro nuevo no se guardaría («No se pueden guardar los cambios»). Se corrige para que se cree. Nunca borra nada.
+   */
+  function corregirCreadoSinRegistro() {
+    if (!featureCreated || form.state !== 'Add' || !model || !model.featureModel)
+      return;
+    const id = Number(model.featureModel.feature.id);
+    if (isFinite(id) && id < 0) {
+      featureCreated = false;
+      console.warn("aosenuma: el formulario decía que ya había creado el registro sin que existiera; se corrigió para que se guarde.");
+    }
+  }
+
+  //! aosenuma: borra el registro nuevo que el guardado automático ya había creado, y lo agregado en campo a él.
+  function borrarRegistroCreado() {
+    const capa = model.featureModel.currentLayer;
+    const registro = capa ? QfPreguntasCampo.registroDe(capa, model.featureModel.feature) : '';
+    const borrado = model.deleteFeature();
+    if (borrado && registro !== '' && preguntasCampo.disponible && !QfPreguntasCampo.borrarRegistro(qgisProject, registro))
+      console.warn("aosenuma: se borró el registro, pero no sus preguntas y notas de campo.");
+    return borrado;
+  }
+
+  /**
+   * aosenuma: lo que sigue a crear un registro nuevo, se haya creado aquí (save) o fuera, al trazar con el guardado
+   * automático: la ubicación del teléfono y lo contestado en las preguntas de campo mientras se capturaba.
+   */
+  function registroCreado() {
+    preguntasCampo.cargar(false);
+    const conUbicacion = preguntasCampo.ubicacionAlCrear();
+    if (!preguntasCampo.persistir()) {
+      displayToast(qsTr("El registro se guardó, pero no las preguntas ni las notas de campo"), 'error');
+    } else if (preguntasCampo.disponible && !conUbicacion) {
+      displayToast(qsTr("El registro se guardó sin la ubicación del teléfono: enciende el GPS y márcala al final del formulario, en «Ubicación del teléfono»"), 'warning');
     }
   }
 
@@ -977,6 +1020,15 @@ Page {
 
     //if this is not handled before (e.g. when this is called because the drawer is closed by tipping on the map)
     if (!model.constraintsHardValid) {
+      // aosenuma: con el guardado automático, un registro nuevo ya guardado no se borra al cerrar el formulario con
+      // una regla obligatoria sin cumplir: se queda como estaba en su último guardado.
+      if (qfieldSettings.autoSave && form.state === 'Add' && featureCreated && !setupOnly) {
+        displayToast(qsTr("El registro quedó guardado sin el último cambio: no cumple una regla obligatoria del formulario"), 'warning');
+        state = 'Edit';
+        featureCreated = false;
+        confirmed();
+        return;
+      }
       displayToast(qsTr('Hard constraints not satisfied'), 'error');
       cancel();
       return;
@@ -987,6 +1039,11 @@ Page {
     if (setupOnly) {
       temporaryStored();
       return;
+    }
+    // aosenuma: el registro se guarda aunque falte una pregunta de campo obligatoria (no se pierde nada); se avisa.
+    const faltanAlCerrar = preguntasCampo.faltantes();
+    if (faltanAlCerrar.length > 0) {
+      displayToast(qsTr("Se guardó, pero falta responder: %1").arg(faltanAlCerrar.join(", ")), 'warning');
     }
     if (!save()) {
       featureCreated = false;
@@ -1001,12 +1058,9 @@ Page {
     if (!model.constraintsHardValid) {
       return false;
     }
-    // aosenuma: las preguntas de campo obligatorias detienen el guardado, como las del formulario.
-    const faltan = preguntasCampo.faltantes();
-    if (faltan.length > 0) {
-      displayToast(qsTr("Falta responder: %1").arg(faltan.join(", ")), 'error');
-      return false;
-    }
+    // aosenuma: las preguntas de campo obligatorias ya no detienen el guardado: con el guardado automático, el
+    // registro tiene que guardarse desde su primer dato. La palomita no cierra el formulario mientras falten.
+    corregirCreadoSinRegistro();
     aboutToSave();
     master.ignoreChanges = true;
     let isSuccess = false;
@@ -1035,11 +1089,10 @@ Page {
       displayToast(qsTr('Unable to save changes'), 'error');
     }
     // aosenuma: un registro nuevo lleva la ubicación del teléfono, aunque nadie haya encendido el geoetiquetado.
-    const conUbicacion = isSuccess && creando && preguntasCampo.ubicacionAlCrear();
-    if (isSuccess && !preguntasCampo.persistir()) {
+    if (isSuccess && creando) {
+      registroCreado();
+    } else if (isSuccess && !preguntasCampo.persistir()) {
       displayToast(qsTr("El registro se guardó, pero no las preguntas ni las notas de campo"), 'error');
-    } else if (isSuccess && creando && preguntasCampo.disponible && !conUbicacion) {
-      displayToast(qsTr("El registro se guardó sin la ubicación del teléfono: enciende el GPS y márcala al final del formulario, en «Ubicación del teléfono»"), 'warning');
     }
     return isSuccess;
   }
@@ -1060,6 +1113,8 @@ Page {
     property var ubicacionesNuevas: []
     property string registro: ''
     property string capa: ''
+    // Sube cada vez que cambia un dato del registro, para que los cálculos de las preguntas se actualicen.
+    property int revisionDatos: 0
     readonly property string usuario: cloudConnection && cloudConnection.username ? cloudConnection.username : ''
 
     function capaActual() {
@@ -1148,6 +1203,14 @@ Page {
     }
 
     function responder(id, valor) {
+      anotar(id, valor);
+      alMomento();
+    }
+
+    // Lo contestado sin guardarlo todavía (mientras se escribe): se guarda con el registro o con responder().
+    function anotar(id, valor) {
+      if ((respuestas[id] || '') === valor && (id in respuestas))
+        return;
       const r = Object.assign({}, respuestas);
       r[id] = valor;
       respuestas = r;
@@ -1155,6 +1218,27 @@ Page {
 
     function agregarNota(texto) {
       notasNuevas = notasNuevas.concat([texto]);
+      alMomento();
+    }
+
+    // Con el guardado automático, lo agregado en campo también se guarda al momento si el registro ya existe. Si aún no
+    // existe, se guarda junto con él (ver registroCreado).
+    function alMomento() {
+      if (!disponible || !qfieldSettings.autoSave || form.setupOnly)
+        return;
+      if (form.state === 'Edit' || (form.state === 'Add' && form.featureCreated)) {
+        if (!persistir())
+          displayToast(qsTr("No se pudieron guardar las preguntas ni las notas de campo"), 'error');
+      }
+    }
+
+    // Un dato del registro abierto (p. ej. el diámetro normal, para el diámetro equivalente).
+    function valorDelRegistro(campo) {
+      if (!campo || !form.model || !form.model.featureModel || !form.model.featureModel.currentLayer)
+        return undefined;
+      if (form.model.featureModel.currentLayer.fields.names.indexOf(campo) < 0)
+        return undefined;
+      return form.model.attribute(campo);
     }
 
     function quitarNota(i) {
@@ -1170,6 +1254,39 @@ Page {
         return false;
       lista = QfPreguntasCampo.preguntas(qgisProject, capaAbierta, usuario);
       return true;
+    }
+
+    function crearNumeros(etiqueta, numeros, obligatoria, alcance) {
+      const capaAbierta = capaActual();
+      const id = QfPreguntasCampo.crearPreguntaDeNumeros(qgisProject, capaAbierta, etiqueta, numeros, obligatoria, alcance, usuario);
+      if (id === '')
+        return false;
+      lista = QfPreguntasCampo.preguntas(qgisProject, capaAbierta, usuario);
+      return true;
+    }
+
+    // Después de guardar: lo guardado sin rehacer la sección si nada cambió (no se pierde lo que se está escribiendo).
+    function refrescar() {
+      const capaAbierta = capaActual();
+      const nuevaLista = QfPreguntasCampo.preguntas(qgisProject, capaAbierta, usuario);
+      if (JSON.stringify(nuevaLista) !== JSON.stringify(lista))
+        lista = nuevaLista;
+      const guardado = QfPreguntasCampo.guardado(qgisProject, registro);
+      const nuevas = Object.assign({}, respuestas, guardado.respuestas);
+      for (const k of Object.keys(nuevas)) {
+        if (!(k in guardado.respuestas))
+          delete nuevas[k];
+      }
+      if (JSON.stringify(nuevas) !== JSON.stringify(respuestas))
+        respuestas = nuevas;
+      if (JSON.stringify(guardado.notas) !== JSON.stringify(notasGuardadas))
+        notasGuardadas = guardado.notas;
+      if (notasNuevas.length > 0)
+        notasNuevas = [];
+      if (JSON.stringify(guardado.ubicaciones) !== JSON.stringify(ubicacionesGuardadas))
+        ubicacionesGuardadas = guardado.ubicaciones;
+      if (ubicacionesNuevas.length > 0)
+        ubicacionesNuevas = [];
     }
 
     function faltantes() {
@@ -1194,7 +1311,7 @@ Page {
         return Object.keys(valores).every(k => valores[k] === '') && notasNuevas.length === 0 && ubicacionesNuevas.length === 0;
       const bien = QfPreguntasCampo.guardar(qgisProject, capaAbierta, registro, valores, etiquetas, notasNuevas, ubicacionesNuevas, usuario);
       if (bien)
-        cargar(true);
+        refrescar();
       return bien;
     }
   }
@@ -1213,11 +1330,78 @@ Page {
 
   onStateChanged: preguntasCampo.cargar(false)
   Component.onCompleted: preguntasCampo.cargar(false)
+  onValueChanged: preguntasCampo.revisionDatos++
+
+  /**
+   * aosenuma: coordenadas del GPS en el propio registro (gnss_lat, gnss_lon, precision_m, altitud_m y
+   * precision_vertical_m). El proyecto las toma de la lectura del GPS al crear el registro; si en ese momento todavía
+   * no había señal quedan vacías, y aquí se llenan en cuanto la hay: solo en un registro nuevo abierto, solo si latitud
+   * y longitud siguen vacías y con una lectura de máximo 30 s. Nunca pisa un valor que ya tiene.
+   */
+  QtObject {
+    id: coordenadasGps
+
+    readonly property int lecturaFresca: 30 * 1000
+
+    function vacio(v) {
+      return v === undefined || v === null || v === "" || (typeof v === "number" && isNaN(v));
+    }
+
+    function llenar() {
+      if (form.state !== 'Add' || form.setupOnly || !form.model || !form.model.featureModel)
+        return;
+      const capa = form.model.featureModel.currentLayer;
+      const nombres = capa && capa.fields ? capa.fields.names : null;
+      if (!nombres || nombres.indexOf("gnss_lat") < 0 || nombres.indexOf("gnss_lon") < 0)
+        return;
+      if (!vacio(form.model.attribute("gnss_lat")) || !vacio(form.model.attribute("gnss_lon")))
+        return;
+      if (typeof positionSource === 'undefined' || !positionSource || !positionSource.active)
+        return;
+      const pi = positionSource.positionInformation;
+      if (!pi || !pi.latitudeValid || !pi.longitudeValid || !isFinite(pi.latitude) || !isFinite(pi.longitude))
+        return;
+      const t = pi.utcDateTime;
+      if (t && !isNaN(t.getTime()) && Date.now() - t.getTime() > lecturaFresca)
+        return;
+      const valores = [["gnss_lat", Math.round(pi.latitude * 1e6) / 1e6], ["gnss_lon", Math.round(pi.longitude * 1e6) / 1e6]];
+      if (pi.haccValid && isFinite(pi.hacc))
+        valores.push(["precision_m", Math.round(pi.hacc * 10) / 10]);
+      if (pi.elevationValid && isFinite(pi.elevation))
+        valores.push(["altitud_m", Math.round(pi.elevation * 100) / 100]);
+      if (pi.vaccValid && isFinite(pi.vacc))
+        valores.push(["precision_vertical_m", Math.round(pi.vacc * 10) / 10]);
+      let llenos = 0;
+      for (const [campo, valor] of valores) {
+        if (nombres.indexOf(campo) >= 0 && vacio(form.model.attribute(campo)) && form.model.changeAttribute(campo, valor))
+          llenos++;
+      }
+      if (llenos === 0)
+        return;
+      // Igual que al cambiar un dato con el guardado automático: se guarda en el momento.
+      if (qfieldSettings.autoSave)
+        form.save();
+      displayToast(qsTr("Se llenaron las coordenadas del GPS") + (pi.haccValid && isFinite(pi.hacc) ? " (±" + Math.round(pi.hacc) + " m)" : "") + ".");
+    }
+  }
+
+  Timer {
+    interval: 2000
+    repeat: true
+    running: form.visible && form.state === 'Add' && !form.setupOnly
+    onTriggered: {
+      try {
+        coordenadasGps.llenar();
+      } catch (e) {
+        console.warn("aosenuma: no se pudieron llenar las coordenadas del GPS: " + e);
+      }
+    }
+  }
 
   function cancel() {
     if (form.state === 'Add' && featureCreated) {
       // indirect action, no need to check for success and display a toast, the log is enough
-      model.deleteFeature();
+      borrarRegistroCreado();
     }
 
     form.state = 'ReadOnly';
@@ -1288,6 +1472,16 @@ Page {
         round: true
 
         onClicked: {
+          // aosenuma: con una pregunta de campo obligatoria sin contestar, la palomita guarda lo capturado pero no
+          // cierra el formulario, y lleva a la pregunta (al final de la última pestaña).
+          const faltan = setupOnly ? [] : preguntasCampo.faltantes();
+          if (faltan.length > 0 && model.constraintsHardValid) {
+            if (qfieldSettings.autoSave)
+              save();
+            displayToast(qsTr("Falta responder: %1").arg(faltan.join(", ")), 'error');
+            tabRow.currentIndex = Math.max(0, tabRow.count - 1);
+            return;
+          }
           if (model.constraintsHardValid) {
             if (!model.constraintsSoftValid) {
               displayToast(qsTr('Soft constraints were not satisified'));
@@ -1431,6 +1625,27 @@ Page {
       leftPadding: QfTheme.menuItemCheckLeftPadding
 
       onTriggered: form.model.deactivateAllRememberValues()
+    }
+  }
+
+  // aosenuma: borrar un registro nuevo pide confirmación (con el guardado automático ya está guardado en el teléfono).
+  QfDialog {
+    id: borrarNuevoDialog
+    parent: mainWindow.contentItem
+    z: 10000
+    width: Math.min(mainWindow.width - 40, 460)
+    title: qsTr("¿Borrar este registro nuevo?")
+    standardButtons: Dialog.Yes | Dialog.No
+    Label {
+      width: parent.width
+      wrapMode: Text.WordWrap
+      font: QfTheme.defaultFont
+      color: QfTheme.mainTextColor
+      text: qsTr("Todo lo capturado en este registro se borra del teléfono y no se puede recuperar.\n\nPara guardarlo y cerrar el formulario, toca la palomita ✓.")
+    }
+    onAccepted: {
+      if (form.state === 'Add')
+        form.cancel();
     }
   }
 
