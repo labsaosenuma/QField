@@ -107,7 +107,10 @@ ColumnLayout {
         detailsStorageMeter.visible = false;
         detailsStorageMeter.value = 0;
       }
-      cloudConnection.getSubscriptionInformation(cloudProject.owner);
+      // aosenuma: solo el plan propio; el de otra cuenta nuestro servidor no lo enseña (responde Forbidden).
+      if (cloudProject.owner === cloudConnection.username) {
+        cloudConnection.getSubscriptionInformation(cloudProject.owner);
+      }
     } else {
       detailsStorageMeter.visible = false;
       detailsStorageMeter.value = 0;

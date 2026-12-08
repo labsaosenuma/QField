@@ -249,6 +249,16 @@ class QfCloudProjectsModel : public QAbstractListModel
     void insertProjects( const QList<QfCloudProject *> &projects );
     void resetProjects();
 
+    /**
+     * aosenuma: vuelve a apuntar el proyecto actual y el archivo de cambios de la capa observada al objeto vigente del
+     * proyecto abierto, cada vez que cambian los objetos de la lista (si no, los cambios se anotaban en un archivo que
+     * ya nadie sube, o en ninguno).
+     */
+    void refrescarProyectoActual();
+
+    //! aosenuma: escribe a disco lo pendiente del archivo de cambios observado antes de borrar los objetos de la lista.
+    void escribirCambiosObservados();
+
     inline QString layerFileName( const QgsMapLayer *layer ) const;
 
     void updateHasTemplates();

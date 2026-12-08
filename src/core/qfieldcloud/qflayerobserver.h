@@ -131,6 +131,12 @@ class QfLayerObserver : public QObject
      */
     void onEditingStopped();
 
+    /**
+     * aosenuma: escribe el archivo de cambios en cuanto se asienta un cambio, aunque la capa siga en edición (con el
+     * guardado automático, un registro se asienta sin cerrar la edición y el cambio se quedaba solo en memoria).
+     */
+    void onAfterCommitChanges();
+
 
   private:
     /**

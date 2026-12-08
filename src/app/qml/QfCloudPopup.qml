@@ -1171,10 +1171,13 @@ Popup {
         storageMeterBar.visible = false;
         storageMeterBar.value = 0;
       }
-      if (isOwnSubscription) {
-        storageMeterBar.loading = true;
-        storageMeterBar.visible = true;
+      // aosenuma: el plan de otra cuenta (p. ej. admin_campo, dueña de los proyectos de campo) nuestro servidor no se
+      // lo enseña a quien captura (responde Forbidden) y aquí solo se usa para el medidor de espacio, que es del dueño.
+      if (!isOwnSubscription) {
+        return;
       }
+      storageMeterBar.loading = true;
+      storageMeterBar.visible = true;
       cloudConnection.getSubscriptionInformation(owner);
     }
   }

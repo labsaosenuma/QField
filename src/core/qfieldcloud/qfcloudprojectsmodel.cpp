@@ -497,6 +497,7 @@ void QfCloudProjectsModel::resetProjects()
 {
   if ( !mProjects.isEmpty() )
   {
+    escribirCambiosObservados();
     beginResetModel();
     qDeleteAll( mProjects );
     mProjects.clear();
@@ -505,6 +506,36 @@ void QfCloudProjectsModel::resetProjects()
 
   // Load locally stored projects
   loadProjects();
+  refrescarProyectoActual();
+}
+
+void QfCloudProjectsModel::refrescarProyectoActual()
+{
+  if ( mCurrentProjectId.isEmpty() )
+  {
+    return;
+  }
+
+  QfCloudProject *project = findProject( mCurrentProjectId );
+  if ( project != mCurrentProject )
+  {
+    mCurrentProject = project;
+    emit currentProjectChanged();
+  }
+
+  if ( mLayerObserver )
+  {
+    mLayerObserver->setDeltaFileWrapper( mCurrentProject ? mCurrentProject->deltaFileWrapper() : nullptr );
+  }
+}
+
+void QfCloudProjectsModel::escribirCambiosObservados()
+{
+  QfDeltaFileWrapper *wrapper = mLayerObserver ? mLayerObserver->deltaFileWrapper() : nullptr;
+  if ( wrapper && wrapper->isDirty() && !wrapper->toFile() )
+  {
+    QgsMessageLog::logMessage( QStringLiteral( "aosenuma: no se pudo escribir el archivo de cambios: %1" ).arg( wrapper->errorString() ), QStringLiteral( "QFieldCloud" ), Qgis::Critical );
+  }
 }
 
 void QfCloudProjectsModel::projectReceived()
@@ -586,6 +617,7 @@ void QfCloudProjectsModel::projectListReceived()
 
   if ( resetModel && projectFetchOffset == 0 )
   {
+    escribirCambiosObservados();
     beginResetModel();
     qDeleteAll( mProjects );
     mProjects.clear();
@@ -727,6 +759,8 @@ void QfCloudProjectsModel::insertProjects( const QList<QfCloudProject *> &projec
     }
     endInsertRows();
   }
+
+  refrescarProyectoActual();
 }
 
 void QfCloudProjectsModel::setupProjectConnections( QfCloudProject *project )

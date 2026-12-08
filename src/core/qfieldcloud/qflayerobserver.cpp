@@ -27,6 +27,17 @@
 #include <qgsmessagelog.h>
 #include <qgsvectorlayereditbuffer.h>
 
+namespace
+{
+  //! aosenuma: un cambio en una capa de la nube que no queda en el archivo de cambios no se sube nunca; que quede en el registro.
+  void avisarSinArchivo( const QgsVectorLayer *vl, const QfDeltaFileWrapper *wrapper )
+  {
+    if ( wrapper )
+      return; // se está aplicando el propio archivo de cambios (revertir): no es una pérdida
+    QgsMessageLog::logMessage( QStringLiteral( "aosenuma: cambio en «%1» sin archivo de cambios: no se subirá a la nube" ).arg( vl ? vl->name() : QString() ), QStringLiteral( "QFieldCloud" ), Qgis::Critical );
+  }
+} // namespace
+
 
 QfLayerObserver::QfLayerObserver( const QgsProject *project )
   : mProject( project )
@@ -52,6 +63,14 @@ void QfLayerObserver::setDeltaFileWrapper( QfDeltaFileWrapper *wrapper )
   {
     return;
   }
+
+  // aosenuma: lo que el archivo anterior tenga en memoria se escribe antes de soltarlo, para no perder cambios.
+  if ( mDeltaFileWrapper && mDeltaFileWrapper->isDirty() && !mDeltaFileWrapper->toFile() )
+  {
+    QgsMessageLog::logMessage( QStringLiteral( "aosenuma: no se pudo escribir el archivo de cambios anterior: %1" ).arg( mDeltaFileWrapper->errorString() ), QStringLiteral( "QFieldCloud" ), Qgis::Warning );
+  }
+
+  qInfo() << QStringLiteral( "aosenuma: archivo de cambios de la capa observada: %1 (%2 cambios)" ).arg( wrapper ? wrapper->fileName() : QStringLiteral( "ninguno" ) ).arg( wrapper ? wrapper->count() : 0 );
 
   mDeltaFileWrapper = wrapper;
   emit deltaFileWrapperChanged();
@@ -127,6 +146,7 @@ void QfLayerObserver::onCommittedFeaturesAdded( const QString &localLayerId, con
 {
   if ( !mDeltaFileWrapper || mDeltaFileWrapper->isDeltaBeingApplied() )
   {
+    avisarSinArchivo( qobject_cast<QgsVectorLayer *>( sender() ), mDeltaFileWrapper );
     return;
   }
 
@@ -139,6 +159,8 @@ void QfLayerObserver::onCommittedFeaturesAdded( const QString &localLayerId, con
   {
     mDeltaFileWrapper->addCreate( mProject, localLayerId, sourceLayerId, localPkAttrPair.second, sourcePkAttrPair.second, newFeature );
   }
+
+  qInfo() << QStringLiteral( "aosenuma: %1 registro(s) nuevo(s) en %2 anotados para subir (%3 cambios pendientes)" ).arg( addedFeatures.size() ).arg( localLayerId ).arg( mDeltaFileWrapper->count() );
 }
 
 
@@ -146,6 +168,7 @@ void QfLayerObserver::onCommittedFeaturesRemoved( const QString &localLayerId, c
 {
   if ( !mDeltaFileWrapper || mDeltaFileWrapper->isDeltaBeingApplied() )
   {
+    avisarSinArchivo( qobject_cast<QgsVectorLayer *>( sender() ), mDeltaFileWrapper );
     return;
   }
 
@@ -172,6 +195,7 @@ void QfLayerObserver::onCommittedAttributeValuesChanges( const QString &localLay
 {
   if ( !mDeltaFileWrapper || mDeltaFileWrapper->isDeltaBeingApplied() )
   {
+    avisarSinArchivo( qobject_cast<QgsVectorLayer *>( sender() ), mDeltaFileWrapper );
     return;
   }
 
@@ -213,6 +237,7 @@ void QfLayerObserver::onCommittedGeometriesChanges( const QString &localLayerId,
 {
   if ( !mDeltaFileWrapper || mDeltaFileWrapper->isDeltaBeingApplied() )
   {
+    avisarSinArchivo( qobject_cast<QgsVectorLayer *>( sender() ), mDeltaFileWrapper );
     return;
   }
 
@@ -279,6 +304,20 @@ void QfLayerObserver::onEditingStopped()
 }
 
 
+void QfLayerObserver::onAfterCommitChanges()
+{
+  if ( !mDeltaFileWrapper || mDeltaFileWrapper->isDeltaBeingApplied() || !mDeltaFileWrapper->isDirty() )
+  {
+    return;
+  }
+
+  if ( !mDeltaFileWrapper->toFile() )
+  {
+    QgsMessageLog::logMessage( QStringLiteral( "aosenuma: no se pudo escribir el archivo de cambios: %1" ).arg( mDeltaFileWrapper->errorString() ), QStringLiteral( "QFieldCloud" ), Qgis::Critical );
+  }
+}
+
+
 void QfLayerObserver::addLayerListeners()
 {
   qInfo() << "Add layer listeners";
@@ -323,6 +362,7 @@ void QfLayerObserver::addLayerListeners()
         disconnect( vl, &QgsVectorLayer::committedGeometriesChanges, this, &QfLayerObserver::onCommittedGeometriesChanges );
         // TODO use the future "afterCommitChanges" signal
         disconnect( vl, &QgsVectorLayer::editingStopped, this, &QfLayerObserver::onEditingStopped );
+        disconnect( vl, &QgsVectorLayer::afterCommitChanges, this, &QfLayerObserver::onAfterCommitChanges );
 
         // for `cloud` projects, we keep track of any change that has occurred
         connect( vl, &QgsVectorLayer::beforeCommitChanges, this, &QfLayerObserver::onBeforeCommitChanges );
@@ -332,6 +372,7 @@ void QfLayerObserver::addLayerListeners()
         connect( vl, &QgsVectorLayer::committedGeometriesChanges, this, &QfLayerObserver::onCommittedGeometriesChanges );
         // TODO use the future "afterCommitChanges" signal
         connect( vl, &QgsVectorLayer::editingStopped, this, &QfLayerObserver::onEditingStopped );
+        connect( vl, &QgsVectorLayer::afterCommitChanges, this, &QfLayerObserver::onAfterCommitChanges );
 
         mObservedLayerIds.insert( vl->id() );
         qInfo() << QStringLiteral( "Listener added on layer \"%1\"" ).arg( vl->name() );
