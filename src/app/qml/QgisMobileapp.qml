@@ -3475,11 +3475,15 @@ ApplicationWindow {
                 overlayFeatureFormDrawer.featureForm.save();
               }
             } else {
-              if (overlayFeatureFormDrawer.featureForm.featureCreated) {
+              // aosenuma: solo mientras se traza una línea o un polígono y el trazo vuelve a quedar inválido (al quitar
+              // un vértice). No al vaciar el trazo después de confirmarlo (el formulario ya está abierto con su
+              // registro) ni en capas de puntos, cuyo trazo nunca es «válido» aquí: ahí se borraría el registro recién
+              // creado. QField 4.3 llamaba featureForm.deleteFeature(), que no existe: fallaba sin borrar nada y el
+              // formulario se quedaba con featureCreated encendido (ver corregirCreadoSinRegistro).
+              const trazando = !digitizingRubberband.model.frozen && digitizingRubberband.model.vertexCount > 0 && digitizingRubberband.model.geometryType !== Qgis.GeometryType.Point;
+              if (overlayFeatureFormDrawer.featureForm.featureCreated && trazando) {
                 // delete the feature when the geometry gets invalid again
                 // indirect action, no need to check for success and display a toast, the log is enough
-                // aosenuma: el formulario no tiene deleteFeature() (QField 4.3 lo llamaba ahí, fallaba y el formulario se
-                // quedaba con featureCreated encendido, así que el siguiente registro nuevo ya no se guardaba).
                 overlayFeatureFormDrawer.featureForm.featureCreated = !overlayFeatureFormDrawer.featureForm.borrarRegistroCreado();
               }
             }
