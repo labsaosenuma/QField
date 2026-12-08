@@ -169,20 +169,43 @@ Column {
       return textosActuales().map(t => numero(t)).filter(n => isFinite(n)).map(n => String(n)).join('; ');
     }
 
+    // Lo escrito se anota al momento y se guarda poco después de dejar de escribir, por el mismo camino que una
+    // respuesta de lista (responder). No se espera a «terminar de editar»: en Android esa señal no siempre llega (al
+    // tocar «+ Agregar» la lista se rehace y la casilla desaparece sin avisar), y lo escrito no se guardaba.
     function anotar() {
       revision++;
       estado.anotar(pregunta.id, valorGuardable());
+      guardarPronto.restart();
     }
 
     function guardar() {
+      guardarPronto.stop();
       revision++;
       estado.responder(pregunta.id, valorGuardable());
     }
 
     function agregar() {
+      guardar();
       enfocarUltimo = true;
       textos = textosActuales().concat(['']);
       revision++;
+    }
+
+    Timer {
+      id: guardarPronto
+      interval: 1200
+      repeat: false
+      onTriggered: campo.guardar()
+    }
+
+    Component.onDestruction: {
+      if (guardarPronto.running) {
+        try {
+          estado.responder(pregunta.id, valorGuardable());
+        } catch (e) {
+          console.warn("aosenuma: no se pudo guardar la respuesta de números al cerrar: " + e);
+        }
+      }
     }
 
     function quitar(i) {

@@ -1089,9 +1089,12 @@ Page {
       displayToast(qsTr('Unable to save changes'), 'error');
     }
     // aosenuma: un registro nuevo lleva la ubicación del teléfono, aunque nadie haya encendido el geoetiquetado.
+    // aosenuma: lo contestado en las preguntas de campo se guarda si el registro existe, aunque el guardado del registro
+    // mismo haya fallado (las respuestas van en otra tabla y no deben perderse por eso).
+    const registroExiste = isSuccess || form.state === 'Edit' || (form.state === 'Add' && featureCreated);
     if (isSuccess && creando) {
       registroCreado();
-    } else if (isSuccess && !preguntasCampo.persistir()) {
+    } else if (registroExiste && !preguntasCampo.persistir()) {
       displayToast(qsTr("El registro se guardó, pero no las preguntas ni las notas de campo"), 'error');
     }
     return isSuccess;
