@@ -1339,15 +1339,33 @@ Page {
    * aosenuma: coordenadas del GPS en el propio registro (gnss_lat, gnss_lon, precision_m, altitud_m y
    * precision_vertical_m). El proyecto las toma de la lectura del GPS al crear el registro; si en ese momento todavía
    * no había señal quedan vacías, y aquí se llenan en cuanto la hay: solo en un registro nuevo abierto, solo si latitud
-   * y longitud siguen vacías y con una lectura de máximo 30 s. Nunca pisa un valor que ya tiene.
+   * y longitud siguen vacías y con una lectura de máximo 30 s. Nunca pisa un valor que ya tiene. En las capas sin
+   * latitud ni longitud propias (puntos de apoyo, registro ocasional, incidente) llena precisión y altitud si la
+   * precisión sigue vacía.
    */
   QtObject {
     id: coordenadasGps
 
     readonly property int lecturaFresca: 30 * 1000
 
+    // Un NULL de un campo numérico llega a JavaScript como 0: latitud, longitud y precisión vacías parecían llenas y
+    // nunca se completaban (probado en el Pixel el 9 dic). Una expresión sobre lo que se está editando sí lo distingue.
+    property QfExpressionEvaluator evaluador: QfExpressionEvaluator {
+      attributeFormModel: form.model
+    }
+
     function vacio(v) {
       return v === undefined || v === null || v === "" || (typeof v === "number" && isNaN(v));
+    }
+
+    function vacioEnFormulario(campo) {
+      const v = form.model.attribute(campo);
+      if (vacio(v))
+        return true;
+      if (v !== 0)
+        return false;
+      // evaluate() devuelve texto (y QGIS da 1/0 en las comparaciones): se pide una palabra.
+      return evaluador.evaluate('if("' + campo.replace(/"/g, '""') + '" IS NULL, \'nulo\', \'\')') === "nulo";
     }
 
     function llenar() {
@@ -1355,9 +1373,14 @@ Page {
         return;
       const capa = form.model.featureModel.currentLayer;
       const nombres = capa && capa.fields ? capa.fields.names : null;
-      if (!nombres || nombres.indexOf("gnss_lat") < 0 || nombres.indexOf("gnss_lon") < 0)
+      if (!nombres)
         return;
-      if (!vacio(form.model.attribute("gnss_lat")) || !vacio(form.model.attribute("gnss_lon")))
+      const conCoordenadas = nombres.indexOf("gnss_lat") >= 0 && nombres.indexOf("gnss_lon") >= 0;
+      // Lo que, vacío, dice que el registro se creó sin señal: latitud y longitud, o la precisión donde no las hay.
+      const testigos = conCoordenadas ? ["gnss_lat", "gnss_lon"] : ["precision_m"];
+      if (testigos.some(campo => nombres.indexOf(campo) < 0))
+        return;
+      if (testigos.some(campo => !vacioEnFormulario(campo)))
         return;
       if (typeof positionSource === 'undefined' || !positionSource || !positionSource.active)
         return;
@@ -1367,7 +1390,7 @@ Page {
       const t = pi.utcDateTime;
       if (t && !isNaN(t.getTime()) && Date.now() - t.getTime() > lecturaFresca)
         return;
-      const valores = [["gnss_lat", Math.round(pi.latitude * 1e6) / 1e6], ["gnss_lon", Math.round(pi.longitude * 1e6) / 1e6]];
+      const valores = conCoordenadas ? [["gnss_lat", Math.round(pi.latitude * 1e6) / 1e6], ["gnss_lon", Math.round(pi.longitude * 1e6) / 1e6]] : [];
       if (pi.haccValid && isFinite(pi.hacc))
         valores.push(["precision_m", Math.round(pi.hacc * 10) / 10]);
       if (pi.elevationValid && isFinite(pi.elevation))
@@ -1376,7 +1399,7 @@ Page {
         valores.push(["precision_vertical_m", Math.round(pi.vacc * 10) / 10]);
       let llenos = 0;
       for (const [campo, valor] of valores) {
-        if (nombres.indexOf(campo) >= 0 && vacio(form.model.attribute(campo)) && form.model.changeAttribute(campo, valor))
+        if (nombres.indexOf(campo) >= 0 && vacioEnFormulario(campo) && form.model.changeAttribute(campo, valor))
           llenos++;
       }
       if (llenos === 0)
@@ -1384,7 +1407,7 @@ Page {
       // Igual que al cambiar un dato con el guardado automático: se guarda en el momento.
       if (qfieldSettings.autoSave)
         form.save();
-      displayToast(qsTr("Se llenaron las coordenadas del GPS") + (pi.haccValid && isFinite(pi.hacc) ? " (±" + Math.round(pi.hacc) + " m)" : "") + ".");
+      displayToast((conCoordenadas ? qsTr("Se llenaron las coordenadas del GPS") : qsTr("Se llenó la precisión del GPS")) + (pi.haccValid && isFinite(pi.hacc) ? " (±" + Math.round(pi.hacc) + " m)" : "") + ".");
     }
   }
 
