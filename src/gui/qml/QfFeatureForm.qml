@@ -917,7 +917,11 @@ Page {
                 if (!AttributeAllowEdit && form.model.featureModel.modelMode == QfFeatureModel.MultiFeatureModel) {
                   AttributeAllowEdit = true;
                 }
-                if (qfieldSettings.autoSave && !setupOnly && !master.ignoreChanges) {
+                // aosenuma: solo con el formulario a la vista. Al preparar la ventana de un registro de una tabla de
+                // detalle (individuos, cuadrantes, cobertura), un widget llena su valor antes de que se abra; con el
+                // guardado automático eso creaba un registro vacío y sin parcela, y al abrirse la ventana el
+                // formulario lo olvidaba y creaba otro (5 filas así en matamoros_sa1 el 7 y 8 dic).
+                if (qfieldSettings.autoSave && !setupOnly && !master.ignoreChanges && form.visible) {
                   // indirect action, no need to check for success and display a toast, the log is enough
                   save();
                 }
