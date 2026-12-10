@@ -1298,6 +1298,29 @@ Page {
       return lista.filter(p => p.obligatoria && (respuestas[p.id] || '') === '').map(p => p.etiqueta);
     }
 
+    // Registros en los que ya se recordó anotar los demás valores, para no repetirlo con cada cambio.
+    property var recordados: ({})
+
+    // Al escribir el dato del que parte una pregunta de números (el diámetro normal), una vez por registro: que hay
+    // dónde anotar los demás (p. ej. los demás tallos). Igual que el complemento de la QField oficial.
+    function recordarNumeros(campo, valor) {
+      if (!disponible || !campo || registro === '' || recordados[registro])
+        return;
+      if (valor === undefined || valor === null || String(valor).trim() === '')
+        return;
+      for (const p of lista) {
+        if (p.tipo === 'numeros' && p.numeros && p.numeros.campo_base === campo) {
+          const r = Object.assign({}, recordados);
+          r[registro] = true;
+          recordados = r;
+          const elemento = p.numeros.elemento || 'Valor';
+          const cuales = elemento !== 'Valor' ? String(elemento).toLowerCase() + 's' : qsTr("valores");
+          displayToast(qsTr("¿Tiene más %1? Anótalos al final del formulario, en «%2».").arg(cuales).arg(p.etiqueta));
+          return;
+        }
+      }
+    }
+
     function persistir() {
       if (!disponible)
         return true;
@@ -1333,7 +1356,10 @@ Page {
 
   onStateChanged: preguntasCampo.cargar(false)
   Component.onCompleted: preguntasCampo.cargar(false)
-  onValueChanged: preguntasCampo.revisionDatos++
+  onValueChanged: (field, oldValue, newValue) => {
+    preguntasCampo.revisionDatos++;
+    preguntasCampo.recordarNumeros(field ? String(field.name) : '', newValue);
+  }
 
   /**
    * aosenuma: coordenadas del GPS en el propio registro (gnss_lat, gnss_lon, precision_m, altitud_m y

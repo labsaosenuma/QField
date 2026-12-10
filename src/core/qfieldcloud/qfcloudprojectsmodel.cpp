@@ -716,6 +716,14 @@ void QfCloudProjectsModel::insertProjects( const QList<QfCloudProject *> &projec
     {
       if ( mProjects[i]->id() == project->id() )
       {
+        // aosenuma: el ajuste de fotos bajo demanda lo decide el servidor. Sin esto, un proyecto que el teléfono ya
+        // conocía se quedaba con el valor viejo hasta tocar «Refrescar lista de proyectos», y cada sincronización
+        // volvía a guardar ese valor.
+        if ( project->checkout() != QfCloudProject::LocalCheckout )
+        {
+          mProjects[i]->setAttachmentsOnDemandEnabled( project->attachmentsOnDemandEnabled() );
+        }
+
         if ( mProjects[i]->checkout() == QfCloudProject::LocalCheckout && project->checkout() != QfCloudProject::LocalCheckout )
         {
           mProjects[i]->setCheckout( QfCloudProject::LocalAndRemoteCheckout );
